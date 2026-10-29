@@ -36,7 +36,7 @@ No extra folder level; no additional Python modules.
 
 | Route | When | Notes |
 |---|---|---|
-| **A. Floor** — copy `tracks/sleep_onset/solvers/median_baseline.py` to `submission.py` | first upload, to prove the platform works | returns a constant; no weights needed |
+| **A. Floor** — `submissions\SO-006-constant35\submission.py` (constant 35 s; replay 60.74) | first upload, to prove the platform works | no weights needed. **Do not use the organizers' `median_baseline.py` as shipped:** Codabench never runs `fit`, so it returns its default 0.0 s and scores ≈ 77.6 |
 | **B. NeuralBench checkpoint** — wrap with `tracks/sleep_onset/submission_templates/neuralbench_eegnet_submission.py` | to submit the EEGNet start-kit model | needs the best checkpoint retained; accepts Lightning `best.ckpt`, exported state dict, or plain state dict |
 | **C. Benchopt solver / own code** | custom models | the solver's `fit` + `save_model` write `tracks/sleep_onset/outputs/<name>/` for you |
 

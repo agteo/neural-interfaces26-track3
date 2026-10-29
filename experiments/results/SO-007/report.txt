@@ -1,0 +1,23 @@
+SO-007  paired bootstrap: time-only predictor vs best constant (W-bMAE, s; D>0 = time-only better)
+540 recordings, 203 subjects; 10 x 5-fold subject-grouped CV; 5000 cluster-bootstrap resamples over subjects
+  CV,    15 s buckets: constant 61.99  time-only 57.22  D = +4.77 [95% CI +2.73, +6.51]  P(D>0) = 1.000  improved 84% of recordings
+      (same out-of-fold D restricted to the 40 official test recordings: +0.01)
+  CV,    30 s buckets: constant 61.99  time-only 57.60  D = +4.39 [95% CI +2.26, +6.22]  P(D>0) = 1.000  improved 84% of recordings
+      (same out-of-fold D restricted to the 40 official test recordings: -0.69)
+  CV,    60 s buckets: constant 61.99  time-only 57.09  D = +4.90 [95% CI +2.89, +6.54]  P(D>0) = 1.000  improved 91% of recordings
+      (same out-of-fold D restricted to the 40 official test recordings: -0.28)
+  CV,   120 s buckets: constant 61.99  time-only 57.07  D = +4.92 [95% CI +2.97, +6.51]  P(D>0) = 1.000  improved 94% of recordings
+      (same out-of-fold D restricted to the 40 official test recordings: -0.02)
+
+Official split: fitted on the 500 train recordings, scored on the 40 test recordings
+     15 s buckets: constant(35 s) 60.74  time-only 60.41  D = +0.33 [95% CI -15.02, +9.73]  P(D>0) = 0.580
+     30 s buckets: constant(35 s) 60.74  time-only 60.97  D = -0.22 [95% CI -15.92, +9.23]  P(D>0) = 0.528
+     60 s buckets: constant(35 s) 60.74  time-only 61.11  D = -0.37 [95% CI -16.11, +9.02]  P(D>0) = 0.511
+    120 s buckets: constant(35 s) 60.74  time-only 60.84  D = -0.09 [95% CI -14.52, +8.79]  P(D>0) = 0.538
+
+Out-of-fold D (30 s buckets): test recordings -0.69 (sd 46.1, n=40, standard error 7.3) vs the other 500 +4.80 (sd 18.2, standard error 0.8).
+
+Recordings where time-only does worst / best vs the constant (out-of-fold D, 30 s buckets):
+  worst: onset 60 s -> D -277 (test); onset 90 s -> D -243 (train); onset 150 s -> D -151 (train); onset 150 s -> D -144 (train); onset 180 s -> D -87 (train); onset 180 s -> D -75 (train)
+  best:  onset 330 s -> D +31 (train); onset 330 s -> D +31 (train); onset 330 s -> D +31 (train); onset 330 s -> D +31 (train); onset 330 s -> D +30 (train); onset 330 s -> D +30 (train)
+  recordings with onset <= 180 s: 6 (1 in test); mean D -162.9 there vs +6.3 elsewhere

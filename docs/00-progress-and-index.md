@@ -20,13 +20,16 @@ table and the log at the end of every working session.
 |---|---|---|---:|---|---|
 | SO-000 | EEGNet `--debug` smoke run (2 epochs, 10-subject subset) | **completed** | 62.08 (not comparable: ≈ 80 training windows, subset test) | pipeline works; shows a ≈ 60 W-bMAE needs no real learning (hypothesis) | [SO-000](../experiments/configs/SO-000.md) |
 | SO-001 | EEGNet full run, seed 33, checkpoint retained | **completed** | **60.20** (ref ≈ 60.6; r = 0.14, R² = −2.5) | reproduced; control for later work. Headline ≈ constant, but worse than the mean on R² | [SO-001](../experiments/configs/SO-001.md) |
-| SO-002 | Median floor ZIP uploaded to Codabench | ZIP built + local check passed; **not uploaded yet** | n/a | verifies packaging + scoring path | `submissions\SO-002-median.zip`, [04](04-submission-playbook.md) |
+| SO-002 | Organizer `median_baseline.py` ZIP | built + Simulated check passed; **not uploaded; do not upload** | expected ≈ 77.6 (it returns 0.0 s as shipped) | superseded by SO-006 | `submissions\SO-002-median.zip` |
 
 | SO-003 | Benchopt `Torch-Linear` (organizer config), packaged | **completed** | **155.80** (bMAE 173.57, MAE 226.65) | reject as a model; far worse than constant. Packaging path works | [SO-003](../experiments/configs/SO-003.md) |
 
 | SO-004 | SO-001 checkpoint + organizer EEGNet template, Benchopt replay | **completed (not uploaded)** | **60.13** (NeuralBench 60.20) | NeuralBench → Codabench route verified | [SO-004](../experiments/configs/SO-004.md) |
 
 | SO-005 | Target exploration + no-EEG baselines (`explore_targets.py`) | **completed** | best constant 35 s = **60.74** (published 60.7); time-only 60.97 test / 57.71 CV | metric rewards low predictions; EEGNet ≈ constant 35 s; constants are the wrong family | [SO-005](../experiments/configs/SO-005.md) |
+
+| SO-006 | Constant 35 s submission (the real floor) | **replayed locally (not uploaded)** | **60.74** (bMAE 171.38, MAE 339.37) | upload candidate; equals the SO-005 reconstruction exactly | [SO-006](../experiments/configs/SO-006.md) |
+| SO-007 | Paired cluster bootstrap: time-only vs best constant | **completed** | CV gain **+4.4 to +4.9 s** (CI ≈ [+2.3, +6.5]); test 40: ≈ 0 (CI ≈ ±12) | gain real on average but fragile (−163 s on early-onset recordings) | [SO-007](../experiments/configs/SO-007.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -107,5 +110,18 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   an oracle per-recording constant is no better than one global constant, so
   only a countdown-style predictor can beat ≈ 60. Time-only lookup: no gain on
   the 40 test recordings, ≈ 4 s gain in grouped CV (inconclusive). See [SO-005](../experiments/configs/SO-005.md).
+- **Correction:** I had said the organizers' median floor would score ≈ 60.7. As
+  shipped it returns 0.0 s (Codabench never runs `fit`), i.e. ≈ 77.6. Built
+  `submissions\SO-006-constant35.zip` instead; its Benchopt replay gives 60.74 /
+  171.38 / 339.37, identical to the SO-005 reconstruction ([SO-006](../experiments/configs/SO-006.md)).
+- SO-007 (`bootstrap_time_only.py`): the time-only gain over the best constant is
+  real on average (+4.4 to +4.9 s, 95% CI ≈ [+2.3, +6.5], 5,000 subject-level
+  resamples all positive, independent of bucket width) but the 40-recording test
+  set cannot show it: one early-onset test recording (onset 60 s) costs ≈ 7 s
+  there. Recordings with onset ≤ 180 s (1.1%) lose ≈ 163 s each; break-even is
+  ≈ 3.7% of the cohort. See [SO-007](../experiments/configs/SO-007.md).
+- Codabench rules read: warm-up 5 submissions/day and 100 total per track, closes
+  Sun Nov 1 23:59 CET; sealed Nov 5–21, 1/day and 5 total; top 3 are audited by
+  re-running the committed training pipeline (Nov 22–30).
 - (earlier plan) Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
   then SO-001.

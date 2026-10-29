@@ -92,11 +92,13 @@ Expect an uploadable synthetic ZIP. Scores have no meaning. If `benchopt` or
 `debug_submission.py` complains about Conda or installs, tell Claude the exact
 message.
 
-## 7. Prove the upload path with the floor (SO-002)
+## 7. Prove the upload path with the floor (SO-006)
 
 Only if your Codabench registration for Track 3 is approved. Follow route A in
-[04](04-submission-playbook.md): copy `tracks\sleep_onset\solvers\median_baseline.py`
-to `submission.py`, zip it flat, upload, and wait for **Finished**. Record the
+[04](04-submission-playbook.md): upload `submissions\SO-006-constant35.zip`
+(select **Warm-up Phase (update 1)**) and wait for **Finished**. Expected score
+60.74 (the local replay). Do not use `median_baseline.py` as shipped: it returns
+0.0 s and scores ≈ 77.6. Record the
 score and the date in the log. This catches platform problems before you have
 anything valuable to upload.
 

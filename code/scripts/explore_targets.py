@@ -120,8 +120,9 @@ class Scorer:
         return float(group_scores(fn, self.y[keep], pred[keep], self.rec[keep]).mean())
 
 
-def time_only_table(scorer: Scorer, rec_mask: np.ndarray, n_buckets: int) -> np.ndarray:
-    bucket = ((scorer.t - WIN_S) // BUCKET_S).astype(int)
+def time_only_table(scorer: Scorer, rec_mask: np.ndarray, n_buckets: int,
+                    bucket_s: float = BUCKET_S) -> np.ndarray:
+    bucket = ((scorer.t - WIN_S) // bucket_s).astype(int)
     keep = rec_mask[scorer.rec]
     table = np.full(n_buckets, np.nan)
     for b in range(n_buckets):

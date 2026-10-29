@@ -27,9 +27,14 @@ Measured on the public data ([SO-005](../experiments/configs/SO-005.md)):
   (61.96 vs 62.02), so only predictors that **count down** over the stream can
   beat ≈ 60. This promotes the structured-output idea (step 8 below) from
   "optional" to the main line.
-- A time-only lookup gives ≈ 4 s in subject-grouped CV (57.71 vs 62.02) but
-  nothing on the 40-recording test set: needs a paired bootstrap before it is
-  believed. Phase C steps 6–8 below are therefore the next work, in that order.
+- A time-only lookup gives ≈ 4.5 s in subject-grouped CV (57.6 vs 62.0) but
+  nothing on the 40-recording test set. The paired bootstrap
+  ([SO-007](../experiments/configs/SO-007.md)) shows the gain is real on average
+  (95% CI ≈ [+2.3, +6.5], every resample positive, bucket-width independent) but
+  fragile: +6.3 s on typical recordings, −163 s on the ~1% whose N2 comes within
+  3 minutes (one of them is in the test set and explains the gap). Elapsed time
+  is therefore one input to use, not the whole model; the early-onset case needs
+  EEG evidence or a more conservative prior. Phase C steps 7–8 are next.
 
 ## What the sealed phase rewards
 
