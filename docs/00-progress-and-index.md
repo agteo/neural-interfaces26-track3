@@ -40,7 +40,7 @@ table and the log at the end of every working session.
 
 | SO-010 | Capacity / regularisation check of the EEG boosting model (is the weak last-90-s precision a capacity problem?) | **completed (full run)** | grouped CV `base` 50.43 (parity OK); variants 50.45 / 51.57 / 50.65; none better | hypothesis rejected: capacity is not the limit; keep SO-008 settings | [SO-010](../experiments/configs/SO-010.md) |
 
-| SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **planned; decision recorded, no script yet** | pending | gate and decision rule written in the record | [SO-011](../experiments/configs/SO-011.md) |
+| SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **script written; the user runs `--test`, then commit, then the full run** | pending | gate and decision rule written in the record | [SO-011](../experiments/configs/SO-011.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,

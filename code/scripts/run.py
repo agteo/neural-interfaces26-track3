@@ -54,6 +54,9 @@ REGISTRY: dict[int, dict] = {
                        "--out", "{scratch}\\package", "--results", "{scratch}"]),
     10: dict(title="Capacity / regularisation check of the EEG boosting model",
              script="so010_capacity_check.py", test_args=["--test"]),
+    11: dict(title="Teacher-student distillation of the countdown predictor",
+             script="so011_teacher_student.py", prereq="so008_extract_features.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
