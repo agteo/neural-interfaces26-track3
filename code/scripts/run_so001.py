@@ -15,6 +15,7 @@ Usage (from the 2026-competition folder, .venv active):
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 import time
@@ -28,6 +29,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--retry", action="store_true")
+    parser.add_argument(
+        "--results-only",
+        action="store_true",
+        help="do not train: read the cached result of an earlier identical run "
+        "(same flags!) and write metrics.json into its latest record folder",
+    )
     parser.add_argument("--seed", type=int, default=33)
     parser.add_argument("--name", default="SO-001", help="record folder name under SAVE_DIR")
     args = parser.parse_args()
@@ -66,13 +73,20 @@ def main() -> None:
         config["data.num_workers"] = 0
     apply_cluster(config, None)
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    record_dir = Path(get_config()["SAVE_DIR"]) / args.name / stamp
-    record_dir.mkdir(parents=True, exist_ok=True)
-    resolved_path = record_dir / "resolved-config.yaml"
-    config.to_yaml(resolved_path)
-    print(f"Resolved configuration: {resolved_path}", flush=True)
-    print(config.to_yaml(), flush=True)
+    name_dir = Path(get_config()["SAVE_DIR"]) / args.name
+    if args.results_only:
+        earlier = sorted(p for p in name_dir.glob("*") if p.is_dir())
+        if not earlier:
+            raise SystemExit(f"No earlier record folder under {name_dir}")
+        record_dir = earlier[-1]
+    else:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        record_dir = name_dir / stamp
+        record_dir.mkdir(parents=True, exist_ok=True)
+        resolved_path = record_dir / "resolved-config.yaml"
+        config.to_yaml(resolved_path)
+        print(f"Resolved configuration: {resolved_path}", flush=True)
+        print(config.to_yaml(), flush=True)
 
     started = time.time()
     aggregator = BenchmarkAggregator(
@@ -81,9 +95,28 @@ def main() -> None:
         device="eeg",
         eval_mode=DEFAULT_EVAL_MODE,
     )
-    aggregator.prepare()
-    minutes = (time.time() - started) / 60
-    print(f"Run finished in {minutes:.1f} min", flush=True)
+    if not args.results_only:
+        aggregator.prepare()
+        minutes = (time.time() - started) / 60
+        print(f"Run finished in {minutes:.1f} min", flush=True)
+
+    # The experiment result (test metrics, timing, memory) is cached by exca and
+    # not otherwise written anywhere readable: save it next to the checkpoint.
+    results = aggregator.collect(cached_only=True)
+    if results:
+        metrics_path = record_dir / "metrics.json"
+        metrics_path.write_text(json.dumps(results[0], indent=2, default=str))
+        print(f"Metrics: {metrics_path}", flush=True)
+        for key, value in sorted(results[0].items()):
+            if key.startswith("test/") or key in (
+                "training_time_s", "peak_gpu_memory_mb", "peak_cpu_memory_mb",
+                "n_total_params",
+            ):
+                print(f"  {key}: {value}", flush=True)
+    else:
+        print("No cached result found for this configuration.", flush=True)
+    if args.results_only:
+        return
 
     # NeuralBench writes the best checkpoint into the experiment's run folder
     # under SAVE_DIR. Copy the newest checkpoint created by this run next to

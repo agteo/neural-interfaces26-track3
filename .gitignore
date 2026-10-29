@@ -10,6 +10,7 @@ __pycache__/
 *.pt
 *.npz
 *.parquet
+!experiments/results/**/*.parquet
 
 # Submission ZIPs are rebuilt from source; keep only the .py sources (via code/).
 submissions/

@@ -17,9 +17,11 @@ table and the log at the end of every working session.
 
 | ID | What | Status | Metric (`test/wbmae_stream_mean`, s) | Decision | Record |
 |---|---|---|---:|---|---|
-| SO-000 | EEGNet `--debug` smoke run (2 epochs, subset) | **pending** | n/a (readiness only) | confirms GPU + pipeline work | [SO-000](../experiments/configs/SO-000.md) |
+| SO-000 | EEGNet `--debug` smoke run (2 epochs, 10-subject subset) | **completed** | 62.08 (not comparable: ≈ 80 training windows, subset test) | pipeline works; shows a ≈ 60 W-bMAE needs no real learning (hypothesis) | [SO-000](../experiments/configs/SO-000.md) |
 | SO-001 | EEGNet full run, seed 33, checkpoint retained | planned | reference ≈ 60.6 | reproduce organizer baseline | [SO-001](../experiments/configs/SO-001.md) |
 | SO-002 | Median floor ZIP uploaded to Codabench | ZIP built + local check passed; **not uploaded yet** | n/a | verifies packaging + scoring path | `submissions\SO-002-median.zip`, [04](04-submission-playbook.md) |
+
+| SO-003 | Benchopt `Torch-Linear` (organizer config), packaged | **completed** | **155.80** (bMAE 173.57, MAE 226.65) | reject as a model; far worse than constant. Packaging path works | [SO-003](../experiments/configs/SO-003.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -71,5 +73,13 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - Put the workspace under git (`github.com/agteo/neural-interfaces26-track3`).
   The organizer checkout is ignored; our scripts are mirrored to `code/` by
   `sync-code.ps1` because a nested repo's files cannot be tracked by the outer one.
-- Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
+- Benchopt `training.yml` run completed (≈ 32 min, CPU-bound loader). Torch-Linear
+  scored W-bMAE 155.80 on the public Muse test — much worse than the constant
+  (≈ 60.7). Packaged as `submissions\SO-003-torch-linear.zip`. See [SO-003](../experiments/configs/SO-003.md).
+- `run_so001.py --debug` completed in ≈ 5 s (SO-000). NeuralBench's result lives
+  only in an exca cache, so the script now also saves `metrics.json` (new
+  `--results-only` flag reads an earlier run). Debug W-bMAE 62.08 with
+  correlation −0.20 and R² −2.5: a near-uninformative model already scores ≈ 60,
+  so the headline metric hides how little the reference models learn.
+- (earlier plan) Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
   then SO-001.

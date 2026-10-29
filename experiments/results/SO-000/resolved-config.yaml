@@ -1,0 +1,166 @@
+seed: 33
+csv_config: null
+wandb_config: null
+infra:
+  cluster: null
+  folder: C:\Users\alext\Documents\BCI\results
+  slurm_partition: ''
+  timeout_min: 1440
+  gpus_per_node: 1
+  cpus_per_task: 2
+  job_name: neuralbench
+  mem_gb: 64
+  slurm_constraint: ''
+  mode: cached
+  tasks_per_node: 1
+  slurm_use_srun: false
+trainer_config:
+  monitor: val/wbmae_stream_mean
+  mode: min
+  patience: 7
+  fast_dev_run: false
+  n_epochs: 2
+  precision: 32-true
+  gradient_clip_val: 1.0
+  limit_train_batches: 5
+  limit_val_batches: 5
+  num_sanity_val_steps: 0
+  strategy: auto
+lightning_optimizer_config:
+  optimizer:
+    name: AdamW
+    lr: 0.0001
+    kwargs.weight_decay: 0.05
+  scheduler: null
+  interval: step
+data:
+  study:
+    source:
+      path: C:\Users\alext\Documents\BCI\data
+      infra:
+        backend: Cached
+        folder: C:\Users\alext\Documents\BCI\cache
+      name: Interaxon2026Muse
+      query: subject_index < 10
+    split:
+      name: Chain
+      steps:
+        valid_group:
+          name: CreateColumn
+          column: valid_group
+          query_row: ~subject.isin(subject.where(split == 'test'))
+          query_column_name: subject
+        split:
+          name: PredefinedSplit
+          test_split_query: null
+          col_name: split
+          valid_split_by: valid_group
+          valid_split_ratio: 0.2
+          valid_random_state: 33
+        keep_test_sleepers_in_train:
+          name: CreateColumn
+          column: split
+          query_row: split.isna()
+          query_value: train
+          on_column_exists: ignore
+    annotate_sleep_onset.name: AddSleepOnsetTargets
+  neuro:
+    infra:
+      cluster: null
+      folder: C:\Users\alext\Documents\BCI\cache
+      keep_in_ram: true
+      slurm_partition: ''
+      timeout_min: 180
+      gpus_per_node: 1
+      cpus_per_task: 10
+      min_samples_per_job: 8
+    name: EegExtractor
+    picks:
+    - eeg
+    frequency: native
+    filter: null
+    notch_filter: null
+    baseline: null
+    scaler: null
+    clamp: null
+    scale_factor: 1000000.0
+  target:
+    name: SleepOnsetTargetExtractor
+    event_types: SleepOnsetMarker
+    aggregation: trigger
+    cap_s: 600.0
+  batch_size: 8
+  num_workers: 0
+  seed: 33
+  channel_positions:
+    n_spatial_dims: 3
+    include_ref_eeg: false
+    layout_or_montage_name: standard_1020
+  trigger_event_type: SleepOnsetMarker
+  start: 0.0
+  duration: 5.0
+  stride: 5.0
+  sampler:
+    name: RegressionBinSampler
+    bin_edges:
+    - 0.0
+    - 40.0
+    - 90.0
+    - 300.0
+    - 600.0
+  summary_columns:
+  - n2_onset
+  test_batch_size: 1
+  stream_by:
+  - timeline
+loss:
+  name: MultiLoss
+  losses.mse.name: MSELoss
+  weights.mse: 0.0001
+metrics:
+- log_name: rmse
+  name: MeanSquaredError
+  kwargs:
+    num_outputs: 1
+    squared: false
+- log_name: mae
+  name: MeanAbsoluteError
+  kwargs.num_outputs: 1
+- log_name: pearsonr
+  name: PearsonCorrCoef
+  kwargs.num_outputs: 1
+- log_name: r2_score
+  name: R2Score
+  kwargs: {}
+- log_name: normalized_rmse
+  name: NormalizedRMSE
+  num_outputs: 1
+- log_name: bmae
+  name: BinnedMAE
+  bin_boundaries:
+  - 0.0
+  - 40.0
+  - 90.0
+  - 300.0
+  - 600.0
+- log_name: wbmae_stream_mean
+  name: GroupedMetric
+  metric_name: BinnedMAE
+  kwargs:
+    bin_boundaries:
+    - 0.0
+    - 40.0
+    - 90.0
+    - 300.0
+    - 600.0
+    bin_weights:
+    - 10.0
+    - 5.0
+    - 3.0
+    - 1.0
+  reduction: mean
+test_full_retrieval_metrics: []
+brain_model_config.name: EEGNet
+brain_model_output_size: 1
+task_name: _sleep_onset_stream
+delete_checkpoints_on_exit: false
