@@ -1,0 +1,26 @@
+{
+  "test/loss": 14.943861961364746,
+  "test/loss_mse": 149438.796875,
+  "test/rmse": 386.5731506347656,
+  "test/mae": 330.3883361816406,
+  "test/pearsonr": 0.14059099883279083,
+  "test/r2_score": -2.5054264068603516,
+  "test/normalized_rmse": 1.872278094291687,
+  "test/bmae": 167.9348907470703,
+  "test/wbmae_stream_mean": 60.20167922973633,
+  "n_total_params": 1489,
+  "n_trainable_params": 1489,
+  "training_time_s": 948.9285952999999,
+  "peak_gpu_memory_mb": 22.43310546875,
+  "peak_cpu_memory_mb": 1928.88671875,
+  "task_name": "_sleep_onset_stream",
+  "dataset_name": "Interaxon2026Muse",
+  "space_name": null,
+  "brain_model_name": "EEGNet",
+  "model_variant": "cfg=kwargs={},name=EEGNet,from_pretrained_name=None-254c3b4a",
+  "loss": {
+    "name": "MultiLoss"
+  },
+  "seed": 33,
+  "eval_mode": "default"
+}

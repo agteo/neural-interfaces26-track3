@@ -19,10 +19,14 @@ table and the log at the end of every working session.
 | ID | What | Status | Metric (`test/wbmae_stream_mean`, s) | Decision | Record |
 |---|---|---|---:|---|---|
 | SO-000 | EEGNet `--debug` smoke run (2 epochs, 10-subject subset) | **completed** | 62.08 (not comparable: ≈ 80 training windows, subset test) | pipeline works; shows a ≈ 60 W-bMAE needs no real learning (hypothesis) | [SO-000](../experiments/configs/SO-000.md) |
-| SO-001 | EEGNet full run, seed 33, checkpoint retained | planned | reference ≈ 60.6 | reproduce organizer baseline | [SO-001](../experiments/configs/SO-001.md) |
+| SO-001 | EEGNet full run, seed 33, checkpoint retained | **completed** | **60.20** (ref ≈ 60.6; r = 0.14, R² = −2.5) | reproduced; control for later work. Headline ≈ constant, but worse than the mean on R² | [SO-001](../experiments/configs/SO-001.md) |
 | SO-002 | Median floor ZIP uploaded to Codabench | ZIP built + local check passed; **not uploaded yet** | n/a | verifies packaging + scoring path | `submissions\SO-002-median.zip`, [04](04-submission-playbook.md) |
 
 | SO-003 | Benchopt `Torch-Linear` (organizer config), packaged | **completed** | **155.80** (bMAE 173.57, MAE 226.65) | reject as a model; far worse than constant. Packaging path works | [SO-003](../experiments/configs/SO-003.md) |
+
+| SO-004 | SO-001 checkpoint + organizer EEGNet template, Benchopt replay | **completed (not uploaded)** | **60.13** (NeuralBench 60.20) | NeuralBench → Codabench route verified | [SO-004](../experiments/configs/SO-004.md) |
+
+| SO-005 | Target exploration + no-EEG baselines (`explore_targets.py`) | **completed** | best constant 35 s = **60.74** (published 60.7); time-only 60.97 test / 57.71 CV | metric rewards low predictions; EEGNet ≈ constant 35 s; constants are the wrong family | [SO-005](../experiments/configs/SO-005.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -89,5 +93,19 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   with a real `os._exit(137)` kill after epoch 0 on a debug run: the identical
   command resumed and finished. Benchopt's organizer solvers are *not*
   resumable. Details and limits: [06](06-crash-recovery.md).
+- SO-001 completed (17.3 min, 13 epochs, best epoch 5): test W-bMAE **60.20**
+  vs reference 60.6 — reproduced. Correlation 0.14, R² −2.5, plain MAE 330 s:
+  the headline hides how little is learned. See [SO-001](../experiments/configs/SO-001.md).
+  Packaged the checkpoint as `submissions\SO-004-eegnet.zip` with the organizer
+  EEGNet template; the local Benchopt replay on the real Muse data scored
+  W-bMAE **60.13** (NeuralBench 60.20), so the packaging route works
+  ([SO-004](../experiments/configs/SO-004.md)). Not uploaded yet.
+- SO-005 (`explore_targets.py`, no EEG): reconstructed windows/targets from the
+  `sessions.tsv` files and reproduced the published constant score (60.74 vs
+  60.7). The last 40 s before N2 carry 53% of the score; best constant is 35 s;
+  SO-001's EEGNet has the same profile as that constant on all three metrics;
+  an oracle per-recording constant is no better than one global constant, so
+  only a countdown-style predictor can beat ≈ 60. Time-only lookup: no gain on
+  the 40 test recordings, ≈ 4 s gain in grouped CV (inconclusive). See [SO-005](../experiments/configs/SO-005.md).
 - (earlier plan) Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
   then SO-001.

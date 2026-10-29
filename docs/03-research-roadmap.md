@@ -13,6 +13,24 @@ a constant, and a W-bMAE-aware L1 + sampling experiment reportedly reaches
 the architecture. The most valuable early work is understanding *why*, not
 trying bigger models.
 
+## What SO-005 changed (2026-10-29)
+
+Measured on the public data ([SO-005](../experiments/configs/SO-005.md)):
+
+- The last 40 s before N2 carry 53% of the score (79% for the last 90 s); the
+  first five minutes carry about 5%. Learning has to mean **recognising the
+  final minute or two**.
+- The best constant is 35 s (60.74, matching the published 60.7), and SO-001's
+  EEGNet has the same score profile: the reference models are effectively
+  constants.
+- A per-recording oracle *constant* is no better than one global constant
+  (61.96 vs 62.02), so only predictors that **count down** over the stream can
+  beat ≈ 60. This promotes the structured-output idea (step 8 below) from
+  "optional" to the main line.
+- A time-only lookup gives ≈ 4 s in subject-grouped CV (57.71 vs 62.02) but
+  nothing on the 40-recording test set: needs a paired bootstrap before it is
+  believed. Phase C steps 6–8 below are therefore the next work, in that order.
+
 ## What the sealed phase rewards
 
 - New nights of seen sleepers **and** unseen sleepers, equally weighted →

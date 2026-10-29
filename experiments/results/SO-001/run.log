@@ -1,0 +1,84 @@
+2026-10-29 14:10:00,332 INFO run_so001: Record folder: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z
+2026-10-29 14:10:00,332 INFO run_so001: Experiment folder: C:\Users\alext\Documents\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e
+2026-10-29 14:10:00,332 INFO run_so001: Resolved configuration: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z\resolved-config.yaml
+2026-10-29 14:10:00,333 INFO run_so001: Starting a fresh run
+2026-10-29 14:10:00,378 INFO neuralbench.main: UID folder: C:\Users\alext\Documents\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e
+2026-10-29 14:10:02,244 INFO neuralbench.data: Dataset summary:
+                                          index  subject  n2_onset  timeline
+study             split type                                                
+Interaxon2026Muse test  Eeg                  40       40         0        40
+                        SleepOnsetMarker     40       40        27        40
+                        SleepStage           40       40         0        40
+                  train Eeg                 412      170         0       412
+                        SleepOnsetMarker    412      170       101       412
+                        SleepStage          412      170         0       412
+                  val   Eeg                  88       33         0        88
+                        SleepOnsetMarker     88       33        45        88
+                        SleepStage           88       33         0        88
+2026-10-29 14:10:02,494 INFO neuralbench.data: Found 4 different channels: ['TP9', 'AF7', 'AF8', 'TP10']
+2026-10-29 14:10:06,385 INFO neuralbench.data: # train segments: 61303 
+
+2026-10-29 14:10:11,246 INFO neuralbench.data: Regression-bin sampler counts: {'[0, 40)': 3296, '[40, 90)': 4120, '[90, 300)': 16896, '[300, 600]': 36991} (out-of-range: 0)
+2026-10-29 14:10:11,689 INFO neuralbench.data: # val segments: 13803 
+
+2026-10-29 14:10:12,036 INFO neuralbench.data: # test segments: 5869 
+
+2026-10-29 14:10:12,140 INFO neuralbench.model_factory: Neuro shape: torch.Size([64, 4, 640])
+2026-10-29 14:10:12,140 INFO neuralbench.model_factory: Target shape: torch.Size([64, 1])
+2026-10-29 14:10:12,242 INFO neuralbench.model_factory: Model summary:
+===================================================================================================================
+Layer (type)                             Output Shape              Param #                   Trainable
+===================================================================================================================
+EEGNet                                   [1, 1]                    --                        True
+├─Ensure4d                               [1, 4, 640, 1]            --                        --
+├─Rearrange                              [1, 1, 4, 640]            --                        --
+├─Conv2d                                 [1, 8, 4, 641]            512                       True
+├─BatchNorm2d                            [1, 8, 4, 641]            16                        True
+├─ParametrizedConv2dWithConstraint       [1, 16, 1, 641]           --                        True
+│    └─ModuleDict                        --                        --                        True
+│    │    └─ParametrizationList          [16, 1, 4, 1]             64                        True
+├─BatchNorm2d                            [1, 16, 1, 641]           32                        True
+├─ELU                                    [1, 16, 1, 641]           --                        --
+├─AvgPool2d                              [1, 16, 1, 160]           --                        --
+├─Dropout                                [1, 16, 1, 160]           --                        --
+├─Conv2d                                 [1, 16, 1, 161]           256                       True
+├─Conv2d                                 [1, 16, 1, 161]           256                       True
+├─BatchNorm2d                            [1, 16, 1, 161]           32                        True
+├─ELU                                    [1, 16, 1, 161]           --                        --
+├─AvgPool2d                              [1, 16, 1, 20]            --                        --
+├─Dropout                                [1, 16, 1, 20]            --                        --
+├─Sequential                             [1, 1]                    --                        True
+│    └─Conv2d                            [1, 1, 1, 1]              321                       True
+│    └─Rearrange                         [1, 1, 1, 1]              --                        --
+│    └─SqueezeFinalOutput                [1, 1]                    --                        --
+│    │    └─Rearrange                    [1, 1, 1]                 --                        --
+===================================================================================================================
+Total params: 1,489
+Trainable params: 1,489
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 1.40
+===================================================================================================================
+Input size (MB): 0.66
+Forward/backward pass size (MB): 0.47
+Params size (MB): 0.01
+Estimated Total Size (MB): 1.13
+===================================================================================================================
+2026-10-29 14:10:12,261 INFO neuralbench.main: Validating once before starting training...
+2026-10-29 14:11:56,586 INFO crashsafe: Resume checkpoint written after epoch 0 -> slot-0.ckpt
+2026-10-29 14:13:13,948 INFO crashsafe: Resume checkpoint written after epoch 1 -> slot-1.ckpt
+2026-10-29 14:14:25,609 INFO crashsafe: Resume checkpoint written after epoch 2 -> slot-0.ckpt
+2026-10-29 14:15:35,361 INFO crashsafe: Resume checkpoint written after epoch 3 -> slot-1.ckpt
+2026-10-29 14:16:45,397 INFO crashsafe: Resume checkpoint written after epoch 4 -> slot-0.ckpt
+2026-10-29 14:17:54,400 INFO crashsafe: Resume checkpoint written after epoch 5 -> slot-1.ckpt
+2026-10-29 14:19:02,598 INFO crashsafe: Resume checkpoint written after epoch 6 -> slot-0.ckpt
+2026-10-29 14:20:10,221 INFO crashsafe: Resume checkpoint written after epoch 7 -> slot-1.ckpt
+2026-10-29 14:21:19,809 INFO crashsafe: Resume checkpoint written after epoch 8 -> slot-0.ckpt
+2026-10-29 14:22:33,035 INFO crashsafe: Resume checkpoint written after epoch 9 -> slot-1.ckpt
+2026-10-29 14:23:45,893 INFO crashsafe: Resume checkpoint written after epoch 10 -> slot-0.ckpt
+2026-10-29 14:24:54,031 INFO crashsafe: Resume checkpoint written after epoch 11 -> slot-1.ckpt
+2026-10-29 14:26:01,100 INFO crashsafe: Resume checkpoint written after epoch 12 -> slot-0.ckpt
+2026-10-29 14:26:01,220 INFO neuralbench.main: Best epoch: 5
+2026-10-29 14:27:18,042 INFO run_so001: Run finished in 17.3 min (this invocation)
+2026-10-29 14:27:18,075 INFO run_so001: Metrics: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z\metrics.json
+2026-10-29 14:27:18,077 INFO run_so001: Checkpoint: C:\Users\alext\Documents\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e\best.ckpt -> C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z\best.ckpt
+2026-10-29 14:27:18,077 INFO run_so001: Record folder: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z

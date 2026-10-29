@@ -1,0 +1,65 @@
+SO-005  Muse sleep-onset targets and no-EEG baselines
+data: C:\bch\neural_compet\Interaxon2026Muse\download\nm000287
+recordings: 540 (train 500, test 40); subjects: 203
+test subjects also in train: 40/40
+recordings per subject: median 3, min 1, max 5
+windows: 80975 total; per recording median 138, min 12, max 300
+
+N2 onset time in seconds (the stream length before the first N2 epoch):
+  all   n=540  min     60  p5    269  p25    450  median    690  p75   1002  p95   1379  max   1500
+  train n=500  min     90  p5    270  p25    480  median    690  p75    990  p95   1368  max   1500
+  test  n= 40  min     60  p5    210  p25    442  median    600  p75   1073  p95   1400  max   1473
+recordings whose onset is >= 605 s (have capped-at-600 windows): 58.0%
+QC qc_50hz_peak_channels > 0: 37.0% of recordings
+QC qc_60hz_peak_channels > 0: 54.4% of recordings
+QC qc_large_amplitude_channels > 0: 23.7% of recordings
+
+Share of windows by true time-to-onset bin, and the share of the score each bin carries:
+  bin         pooled windows  mean per recording  weight in score
+  [0,40)                5.3%                7.1%            52.9%
+  [40,90)               6.7%                8.8%            26.5%
+  [90,300)             27.3%               33.8%            15.8%
+  [300,600]            60.7%               50.3%             4.8%
+target: mean 372 s, median 390 s, windows at the 600 s cap 30.2%
+
+check: fast W-bMAE == benchmark_utils.metrics (binned_mae/group_scores) on the test set: OK
+
+Best single constant prediction (W-bMAE, seconds; lower is better)
+  fitted on train recordings: c = 35 s  -> train 62.09, TEST 60.74
+  best on test (oracle choice): c = 35 s -> test 60.74
+  organizers' constant 35 s     -> test 60.74  (published 60.7)
+  c = 0 s -> test 77.56;  c = 120 s -> 97.50;  c = 300 s -> 238.09;  c = 600 s -> 522.44
+
+Same constants under the other metrics on the test windows (pooled over windows):
+    constant   W-bMAE     bMAE      MAE
+         0 s    77.56   197.84   372.50
+  35 s (best)    60.74   171.38   339.37
+        35 s    60.74   171.38   339.37
+       300 s   238.09   211.89   194.12
+       600 s   522.44   402.16   227.50
+  372 s (mean)   304.44   250.60   185.27
+  (for comparison, SO-001 EEGNet on the test set: W-bMAE 60.20, bMAE 167.93, MAE 330.39)
+
+Time-only predictor (latency looked up by elapsed time, 30 s buckets, fitted on train)
+  train 55.92   TEST 60.97   (best constant on test: 60.74)
+  elapsed (s)  predicted latency (s)   share of windows
+          0                    325               4.0%
+        120                    125               4.0%
+        240                     50               3.8%
+        360                     30               3.4%
+        480                     30               2.8%
+        600                     30               2.3%
+        720                     30               1.9%
+        840                     30               1.5%
+        960                     20               1.1%
+       1080                     45               0.8%
+       1200                     25               0.5%
+       1320                     29               0.3%
+       1440                     20               0.1%
+
+Subject-grouped 5-fold CV over all 540 recordings (held-out subjects = unseen sleepers; mean +/- std over folds)
+  best global constant :  62.02 +/- 0.84
+  time-only lookup     :  57.71 +/- 1.62
+  ORACLE per-recording constant (uses the answer; headroom diagnostic only):  61.96
+
+Per-recording W-bMAE of the best constant on test: median 63.0, p10 54.2, p90 68.8, max 69.1
