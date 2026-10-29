@@ -13,6 +13,7 @@ table and the log at the end of every working session.
 | [04 Submission playbook](04-submission-playbook.md) | ZIP contract, packaging on Windows, checklist, disclosures |
 | [05 Next-session runbook](05-next-session-runbook.md) | exact commands to run next |
 | [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
+| [08 Experiment quick reference](08-experiment-quick-reference.md) | refer to experiments by number; `run.py list / show / soNNN` |
 | [07 Reproducibility and script policy](07-reproducibility-and-script-policy.md) | one script per experiment, freeze rule, provenance files, retroactive provenance, checklist |
 | [explained/](explained/README.md) | plain-language series 001–005: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules |
 
@@ -28,12 +29,12 @@ table and the log at the end of every working session.
 
 | SO-004 | SO-001 checkpoint + organizer EEGNet template, Benchopt replay | **completed (not uploaded)** | **60.13** (NeuralBench 60.20) | NeuralBench → Codabench route verified | [SO-004](../experiments/configs/SO-004.md) |
 
-| SO-005 | Target exploration + no-EEG baselines (`explore_targets.py`) | **completed** | best constant 35 s = **60.74** (published 60.7); time-only 60.97 test / 57.71 CV | metric rewards low predictions; EEGNet ≈ constant 35 s; constants are the wrong family | [SO-005](../experiments/configs/SO-005.md) |
+| SO-005 | Target exploration + no-EEG baselines (`so005_explore_targets.py`) | **completed** | best constant 35 s = **60.74** (published 60.7); time-only 60.97 test / 57.71 CV | metric rewards low predictions; EEGNet ≈ constant 35 s; constants are the wrong family | [SO-005](../experiments/configs/SO-005.md) |
 
 | SO-006 | Constant 35 s submission (the real floor) | **replayed locally (not uploaded)** | **60.74** (bMAE 171.38, MAE 339.37) | upload candidate; equals the SO-005 reconstruction exactly | [SO-006](../experiments/configs/SO-006.md) |
 | SO-007 | Paired cluster bootstrap: time-only vs best constant | **completed** | CV gain **+4.4 to +4.9 s** (CI ≈ [+2.3, +6.5]); test 40: ≈ 0 (CI ≈ ±12) | gain real on average but fragile (−163 s on early-onset recordings) | [SO-007](../experiments/configs/SO-007.md) |
 
-| SO-008 | Countdown predictor: weighted-L1 boosting on causal EEG band-power features | **scripts built + smoke-tested; full run pending (user)** | smoke CV 50.3–50.6 vs constant 61.99 (gain +11.4 to +11.7 s); test 55.1–57.4 (CI ±15) | EEG carries signal; countdown smoothing does not help; last-40-s precision still open | [SO-008](../experiments/configs/SO-008.md) |
+| SO-008 | Countdown predictor: weighted-L1 boosting on causal EEG band-power features | **completed (full run)** | grouped CV **50.02 vs constant 61.99** (gain +11.98 [+9.14, +14.40]); test 55.14 (CI ±14) | EEG carries real signal; countdown smoothing rejected; the last 90 s is still worse than a constant | [SO-008](../experiments/configs/SO-008.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -74,7 +75,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - Built `submissions\SO-002-median.zip` (flat, `submission.py` = the median
   floor, 403 bytes). Local Benchopt Simulated check passed after setting
   `PYTHONPATH` (the `benchmark_utils` symlink is a text file on Windows).
-- Wrote `scripts\run_so001.py` (retains the checkpoint); config building
+- Wrote `scripts\so001_run_eegnet.py` (retains the checkpoint); config building
   dry-checked, training not run.
 - `benchopt prepare ... training.yml` failed with `WinError 3` (264-char cache
   path). First attempted fix (`data_home` in a global benchopt config file) was ignored
@@ -88,7 +89,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - Benchopt `training.yml` run completed (≈ 32 min, CPU-bound loader). Torch-Linear
   scored W-bMAE 155.80 on the public Muse test — much worse than the constant
   (≈ 60.7). Packaged as `submissions\SO-003-torch-linear.zip`. See [SO-003](../experiments/configs/SO-003.md).
-- `run_so001.py --debug` completed in ≈ 5 s (SO-000). NeuralBench's result lives
+- `so001_run_eegnet.py --debug` completed in ≈ 5 s (SO-000). NeuralBench's result lives
   only in an exca cache, so the script now also saves `metrics.json` (new
   `--results-only` flag reads an earlier run). Debug W-bMAE 62.08 with
   correlation −0.20 and R² −2.5: a near-uninformative model already scores ≈ 60,
@@ -96,7 +97,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - Crash safety: NeuralBench saves only `best.ckpt` (weights, on improvement), so
   a killed run could not continue. Added `scripts\crashsafe.py` (per-epoch
   atomic full-state resume checkpoints, auto-resume, auto-cleanup), installed by
-  both `nb.py` and `run_so001.py`, plus a `run.log` per record folder. Verified
+  both `nb.py` and `so001_run_eegnet.py`, plus a `run.log` per record folder. Verified
   with a real `os._exit(137)` kill after epoch 0 on a debug run: the identical
   command resumed and finished. Benchopt's organizer solvers are *not*
   resumable. Details and limits: [06](06-crash-recovery.md).
@@ -107,7 +108,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   EEGNet template; the local Benchopt replay on the real Muse data scored
   W-bMAE **60.13** (NeuralBench 60.20), so the packaging route works
   ([SO-004](../experiments/configs/SO-004.md)). Not uploaded yet.
-- SO-005 (`explore_targets.py`, no EEG): reconstructed windows/targets from the
+- SO-005 (`so005_explore_targets.py`, no EEG): reconstructed windows/targets from the
   `sessions.tsv` files and reproduced the published constant score (60.74 vs
   60.7). The last 40 s before N2 carry 53% of the score; best constant is 35 s;
   SO-001's EEGNet has the same profile as that constant on all three metrics;
@@ -118,28 +119,53 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   shipped it returns 0.0 s (Codabench never runs `fit`), i.e. ≈ 77.6. Built
   `submissions\SO-006-constant35.zip` instead; its Benchopt replay gives 60.74 /
   171.38 / 339.37, identical to the SO-005 reconstruction ([SO-006](../experiments/configs/SO-006.md)).
-- SO-007 (`bootstrap_time_only.py`): the time-only gain over the best constant is
+- SO-007 (`so007_bootstrap_time_only.py`): the time-only gain over the best constant is
   real on average (+4.4 to +4.9 s, 95% CI ≈ [+2.3, +6.5], 5,000 subject-level
   resamples all positive, independent of bucket width) but the 40-recording test
   set cannot show it: one early-onset test recording (onset 60 s) costs ≈ 7 s
   there. Recordings with onset ≤ 180 s (1.1%) lose ≈ 163 s each; break-even is
   ≈ 3.7% of the cohort. See [SO-007](../experiments/configs/SO-007.md).
-- SO-008: built `extract_features.py` (band-power features, 36 s for all 540
-  recordings) and `countdown_experiment.py`. Smoke run only (3 folds, 1 repeat):
+- SO-008: built `so008_extract_features.py` (band-power features, 36 s for all 540
+  recordings) and `so008_countdown_experiment.py`. Smoke run only (3 folds, 1 repeat):
   boosting on causal EEG features beats the constant by ≈ +11.4 to +11.7 s in
   grouped CV (CI ≈ [+8.5, +13.9]), correlation 0.43–0.47 vs 0.14 for EEGNet; test
   set 55.1–57.4 (CI ±15). Gains are in the 90–600 s range; the last 40 s is worse
   than the constant; early-onset recordings still lose (−85 to −114 s). Countdown
   smoothing did not help. Full run left to the user. See [SO-008](../experiments/configs/SO-008.md).
+- **SO-008 full run completed** (16:08). Grouped CV (3 x 5-fold, 5,000 bootstrap
+  draws): EEG + time 50.02 vs constant 61.99 (gain +11.98 s [+9.14, +14.40], 88%
+  of recordings improved); EEG only 50.43; correlation 0.43–0.47 (EEGNet 0.14).
+  Official test 55.14 (constant 60.74; CI ±14). Countdown smoothing rejected
+  (neutral at a = 0.3, worse beyond). Gains are in the 90–600 s range; the model is
+  worse than the constant in the last 90 s. Early-onset recordings lose −94
+  (EEG only) / −120 (EEG + time) vs −163 for the time-only table; break-even
+  early-onset share ≈ 10–12% (time-only 3.7%; observed 1.1%). Provenance attached
+  (`a870d2f`, verified). See [SO-008](../experiments/configs/SO-008.md).
+- Numbered handles: `python scripts\run.py list | show so008 | so008` and a
+  one-page [08 quick reference](08-experiment-quick-reference.md); new scripts
+  named `scripts/soNNN_*.py` are picked up automatically. Added the missing
+  [SO-002](../experiments/configs/SO-002.md) record.
 - Added `docs/explained/` (001–005): plain-language notes on setup, task and
   metric, baselines and lessons, the countdown predictor, and submissions/rules.
 - Reproducibility policy ([07](07-reproducibility-and-script-policy.md)): added
-  `provenance.py`, `record_provenance.py`, `scripts/experiments/` with a template
+  `provenance.py`, `record_provenance.py` and an experiment-script template
   (one script per experiment, frozen once reported, refuses to run on uncommitted
   scripts, writes `provenance.json`). Attached verified provenance to SO-001,
   SO-005, SO-007 and the SO-008 smoke run; SO-005 re-run reproduces its stored
-  results exactly. The in-progress SO-008 full run uses `countdown_experiment.py`
+  results exactly. The in-progress SO-008 full run uses `so008_countdown_experiment.py`
   as committed in `a870d2f` (verified); its provenance is attached after it finishes.
+- **Numbered script names** (at the user's request). Renamed: `explore_targets.py` →
+  `so005_explore_targets.py`, `bootstrap_time_only.py` → `so007_bootstrap_time_only.py`,
+  `extract_features.py` → `so008_extract_features.py`, `countdown_experiment.py` →
+  `so008_countdown_experiment.py`, `run_so001.py` → `so001_run_eegnet.py`. Tooling
+  (`nb.py`, `crashsafe.py`, `provenance.py`, `record_provenance.py`, `run.py`) is not
+  numbered. The experiments subfolder was dropped: every `soNNN_*.py` sits in `scripts/`,
+  next to a `_template_experiment.py`. The rename changed only module-name references
+  (≈ 90 in code and docs). After it, SO-005, SO-007 and the SO-008 smoke run were
+  re-run and reproduce their stored results exactly (0 differing report lines,
+  identical JSON), and the renamed SO-001 script ran through `run.py so000`. The
+  provenance files written before the rename keep the old names and commits
+  (see [07](07-reproducibility-and-script-policy.md)).
 - Codabench rules read: warm-up 5 submissions/day and 100 total per track, closes
   Sun Nov 1 23:59 CET; sealed Nov 5–21, 1/day and 5 total; top 3 are audited by
   re-running the committed training pipeline (Nov 22–30).

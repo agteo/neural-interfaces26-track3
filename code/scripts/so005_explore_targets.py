@@ -24,7 +24,7 @@ Predictors compared (all causal, none looks at EEG):
     targets, so it is NOT a valid model).
 
 Usage (from 2026-competition, .venv active):
-    python scripts/explore_targets.py
+    python scripts/so005_explore_targets.py
 Outputs go to ../experiments/results/SO-005/ (summary.json, constant_sweep.csv,
 report.txt, explore.png).
 """

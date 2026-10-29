@@ -14,18 +14,21 @@ version, but nothing connected a result to one.
 
 ## The rules
 
-1. **One script per experiment.** A new experiment gets its own file in
-   `scripts/experiments/`, named by its id (`so009_feature_ablation.py`). Copy
-   `scripts/experiments/_template.py`.
+1. **One numbered script per experiment.** A new experiment gets its own file in
+   `scripts/`, named by its number: `so009_feature_ablation.py`. Copy
+   `scripts/_template_experiment.py`. Run it by number with
+   `python scripts\run.py so009`. Tooling that is not an experiment (`nb.py`,
+   `crashsafe.py`, `provenance.py`, `record_provenance.py`, `run.py`) is not numbered.
 2. **Frozen once reported.** A script that has produced a result in a record is
-   not edited in place. A variant is a new script (or a new flag whose default
-   leaves the old behaviour unchanged).
-3. **Shared modules are libraries.** `explore_targets.py`, `extract_features.py`,
-   `bootstrap_time_only.py`, `crashsafe.py`, `provenance.py` live in `scripts/`
-   and are imported. A change to one must not alter any earlier reported number:
-   re-run its quick check before and after (for example,
-   `python scripts\explore_targets.py --out <scratch>` and compare the report with
-   `experiments/results/SO-005/report.txt`; SO-005 reproduces exactly today).
+   not edited in place. A variant is a new numbered script (or a new flag whose
+   default leaves the old behaviour unchanged).
+3. **Numbered modules other scripts import are libraries.**
+   `so005_explore_targets.py` (windows, targets, scoring), `so007_bootstrap_time_only.py`
+   (`cluster_bootstrap`) and `so008_extract_features.py` (features) are imported by
+   later experiments, as are `crashsafe.py` and `provenance.py`. A change to one
+   must not alter any earlier reported number: re-run its quick check before and
+   after (for example `python scripts\run.py so005 --out <scratch>` and compare the
+   report with `experiments/results/SO-005/report.txt`).
 4. **Commit before a real run.** Run `.\sync-code.ps1`, then
    `git add -A; git commit`, then the experiment. Scripts built from the
    template call `require_committed()` and **refuse to run** if any script they
@@ -43,10 +46,36 @@ version, but nothing connected a result to one.
 |---|---|
 | `scripts/provenance.py` | `require_committed()` before a run, `write_provenance(out_dir, extra=...)` after |
 | `scripts/record_provenance.py` | writes `provenance.json` for results that already exist, **after verifying each named script against the commit you claim** |
-| `scripts/experiments/_template.py` | the starting point for a new experiment script |
+| `scripts/_template_experiment.py` | the starting point for a new experiment script |
+| `scripts/run.py` | `list`, `show soNNN`, and run an experiment by number |
 
 Line endings are normalised before hashing (Windows git converts CRLF/LF), so a
 hash match means the content is identical.
+
+## The rename (2026-10-29)
+
+At the user's request every experiment script now carries its number.
+
+| Old name | New name |
+|---|---|
+| `explore_targets.py` | `so005_explore_targets.py` |
+| `bootstrap_time_only.py` | `so007_bootstrap_time_only.py` |
+| `extract_features.py` | `so008_extract_features.py` |
+| `countdown_experiment.py` | `so008_countdown_experiment.py` |
+| `run_so001.py` | `so001_run_eegnet.py` |
+| `scripts/experiments/_template.py` | `scripts/_template_experiment.py` |
+
+The rename touched only module-name references (about 90, in code and docs); no
+logic changed. To confirm, SO-005, SO-007 and the SO-008 smoke run were re-run
+under the new names and each reproduces its stored results exactly (0 differing
+report lines, identical JSON), and the renamed SO-001 script ran through
+`run.py so000` against its cached result.
+
+**Consequence for old provenance.** The `provenance.json` files written before the
+rename name the scripts as they were called at the commit they cite. They stay
+valid as a record (they carry the hashes), but `record_provenance.py` finds a script
+by its current name, so it can no longer re-verify those old claims; use
+`git log --follow -- code/scripts/<new name>` to follow a file across the rename.
 
 ## Retroactive provenance (what is and is not proven)
 
@@ -54,38 +83,25 @@ hash match means the content is identical.
 the commit you name. That shows the code version, not that a run happened before
 a later edit, so the file says `retroactive: true` and carries a caveat. The
 strongest evidence is a re-run that reproduces the stored result, which we did
-for SO-005 (0 differing report lines, identical constant sweep).
+for SO-005, SO-007 and the SO-008 smoke run.
 
-| Experiment | Provenance file | Commit | Evidence |
-|---|---|---|---|
-| SO-001 | `experiments/results/SO-001/provenance.json` | `aa9c2f7` | scripts verified; launched after this commit, unchanged since |
-| SO-005 | `experiments/results/SO-005/provenance.json` | `879062e` | re-run reproduces the stored results exactly; the original run used the `3556fe1` version, which differs only by a `bucket_s` argument |
-| SO-007 | `experiments/results/SO-007/provenance.json` | `879062e` | scripts verified; not re-run |
-| SO-008 smoke | `experiments/results/SO-008/smoke/provenance.json` | `a870d2f` | scripts verified |
-| SO-008 full | after the run | `a870d2f` | see below |
-| SO-000 | none | `b4ada7a` (training), `f5c3c92` (metrics read) | the debug run used the first version of `run_so001.py`; approximate |
-| SO-002/003/004/006 | none | n/a | built from the organizers' files and commands, not our scripts |
-
-## SO-008 (full run) provenance
-
-`countdown_experiment.py` is frozen at commit `a870d2f` (the run in progress uses
-that version: it was last modified before that commit and before the run started).
-When it finishes, attach provenance:
-
-```powershell
-cd C:\Users\alext\Documents\BCI\neural-interfaces26-track3\2026-competition
-python scripts\record_provenance.py --out ..\experiments\results\SO-008 --commit a870d2f `
-  --script countdown_experiment.py --script explore_targets.py `
-  --script bootstrap_time_only.py --script extract_features.py `
-  --note "Full run (5 folds x 3 repeats, 5000 bootstrap draws) launched by the user"
-```
+| Experiment | Provenance file | Commit | Script name at that commit | Evidence |
+|---|---|---|---|---|
+| SO-001 | `experiments/results/SO-001/provenance.json` | `aa9c2f7` | `run_so001.py`, `nb.py`, `crashsafe.py` | scripts verified; launched after this commit, unchanged since |
+| SO-005 | `experiments/results/SO-005/provenance.json` | `879062e` | `explore_targets.py` | re-run reproduces the stored results exactly (also after the rename); the original run used the `3556fe1` version, which differs only by a `bucket_s` argument |
+| SO-007 | `experiments/results/SO-007/provenance.json` | `879062e` | `bootstrap_time_only.py`, `explore_targets.py` | scripts verified; re-run after the rename reproduces the stored report and JSON exactly |
+| SO-008 smoke | `experiments/results/SO-008/smoke/provenance.json` | `a870d2f` | `countdown_experiment.py` + 3 modules | scripts verified; re-run after the rename reproduces the stored smoke results exactly |
+| SO-008 full | `experiments/results/SO-008/provenance.json` | `a870d2f` | `countdown_experiment.py` + 3 modules | scripts verified against the commit; run launched by the user after the commit; not re-run (the smoke run is) |
+| SO-000 | none | `b4ada7a` (training), `f5c3c92` (metrics read) | `run_so001.py` | the debug run used the first version of the script; approximate |
+| SO-002/003/004/006 | none | n/a | n/a | built from the organizers' files and commands, not our scripts |
 
 ## Adding a new experiment: the checklist
 
 1. Write `experiments/configs/SO-NNN.md` from the template (hypothesis, the single
    change, decision rule).
-2. Copy `_template.py` to `scripts/experiments/soNNN_name.py`; edit it.
-3. Test with `--allow-uncommitted --out <scratch folder>`.
+2. Copy `scripts/_template_experiment.py` to `scripts/soNNN_name.py`; edit it.
+3. Test with `python scripts\run.py soNNN --allow-uncommitted --out <scratch folder>`.
 4. `.\sync-code.ps1`, `git add -A`, `git commit`.
-5. Run for real (no flag). Check that `provenance.json` says all scripts match.
+5. Run for real: `python scripts\run.py soNNN` (no flag). Check that `provenance.json`
+   says all scripts match.
 6. Copy small results to `experiments/results/SO-NNN/`, fill in the record, commit.

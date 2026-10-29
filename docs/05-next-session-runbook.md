@@ -104,7 +104,7 @@ anything valuable to upload.
 
 ## 8. SO-001 — full EEGNet run (after SO-000 works)
 
-The plain CLI cannot retain the checkpoint, so use `scripts\run_so001.py`
+The plain CLI cannot retain the checkpoint, so use `scripts\so001_run_eegnet.py`
 (modelled on Track 1's `run_nb001.py`). It builds the `eegnet` config for
 `_sleep_onset_stream` and keeps only seed 33 (the full preset expands 33/34/35),
 sets `delete_checkpoints_on_exit = False`, `wandb_config = None`,
@@ -113,8 +113,8 @@ sets `delete_checkpoints_on_exit = False`, `wandb_config = None`,
 as `best.ckpt`.
 
 ```powershell
-python scripts\run_so001.py --debug     # first: 2 epochs, checks the script itself
-python scripts\run_so001.py             # then the full seed-33 run
+python scripts\so001_run_eegnet.py --debug     # first: 2 epochs, checks the script itself
+python scripts\so001_run_eegnet.py             # then the full seed-33 run
 ```
 
 Config building was dry-checked (1 config in debug, 3 seeds in full → seed 33
@@ -128,14 +128,15 @@ Before launching make sure no heavy Track 1 job is running, and expect up to
 organizer's reference is ≈ 60.6 s: within a few seconds is a successful
 reproduction.
 
-## 9. SO-008 — the countdown predictor (next experiment; CPU only)
+## 9. SO-008 — the countdown predictor (done 2026-10-29; kept for re-running)
 
-The scripts are written and smoke-tested; the full run is yours to launch. From
-`2026-competition` with `(.venv)` active:
+Completed: see [SO-008](../experiments/configs/SO-008.md). Re-run by number
+(`python scripts\run.py so008`) or directly. From `2026-competition` with
+`(.venv)` active:
 
 ```powershell
-python scripts\extract_features.py        # only if C:\bch\features\muse_bandpower_v1.npz is missing (36 s)
-python scripts\countdown_experiment.py    # 5 folds x 3 repeats, 5000 bootstrap draws; roughly 15-25 min
+python scripts\so008_extract_features.py        # only if C:\bch\features\muse_bandpower_v1.npz is missing (36 s)
+python scripts\so008_countdown_experiment.py    # 5 folds x 3 repeats, 5000 bootstrap draws; roughly 15-25 min
 ```
 
 It uses the CPU only (no GPU), so it competes with a Track 1 job for CPU time:
@@ -145,7 +146,7 @@ NeuralBench run), but it is short and restarts cleanly. Outputs:
 Then read `report.txt`, replace the preliminary table in
 [SO-008](../experiments/configs/SO-008.md) and
 [explained/004](explained/004-countdown-predictor.md), and tell me. Re-draw the
-figure alone with `python scripts\countdown_experiment.py --figure-only`.
+figure alone with `python scripts\so008_countdown_experiment.py --figure-only`.
 
 ## If the computer freezes or you have to force a shutdown
 

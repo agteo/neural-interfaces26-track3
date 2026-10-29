@@ -15,7 +15,7 @@ per-window weights that make it EXACTLY the competition's per-recording W-bMAE):
 Each also gets the countdown post-processing at three smoothing strengths.
 Baselines: best constant, and the 30 s time-only table of SO-007.
 
-EEG features (extract_features.py) are per-window log band powers; this script
+EEG features (so008_extract_features.py) are per-window log band powers; this script
 adds only BACKWARD-looking context: exponential moving averages (half-lives 30 s
 and 120 s) and the difference to the recording's own first-minute baseline. No
 feature uses a later window or the recording length.
@@ -25,8 +25,8 @@ Evaluation matches SO-007: subject-grouped K-fold over all 540 recordings
 the best constant, a subject-level cluster bootstrap, and a separate look at
 the recordings whose N2 comes within 3 minutes (where the time-only table failed).
 
-Usage (after extract_features.py), from 2026-competition, .venv active:
-    python scripts/countdown_experiment.py
+Usage (after so008_extract_features.py), from 2026-competition, .venv active:
+    python scripts/so008_countdown_experiment.py
 Outputs: ../experiments/results/SO-008/{report.txt, summary.json, countdown.png}
 """
 
@@ -42,13 +42,13 @@ import numpy as np
 from scipy.signal import lfilter
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-# benchmark_utils lives at the repo root (explore_targets also adds it).
+# benchmark_utils lives at the repo root (so005_explore_targets also adds it).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from benchmark_utils.metrics import binned_mae  # noqa: E402
-from bootstrap_time_only import cluster_bootstrap
-from explore_targets import (CAP_S, EDGES, REPO, WIN_S, Scorer, build_windows, default_data_dir,
+from so007_bootstrap_time_only import cluster_bootstrap
+from so005_explore_targets import (CAP_S, EDGES, REPO, WIN_S, Scorer, build_windows, default_data_dir,
                              load_sessions, time_only_table)
-from extract_features import default_feature_path
+from so008_extract_features import default_feature_path
 
 ALPHAS = (0.3, 0.1, 0.03)  # countdown smoothing of the onset estimate (1 = none)
 HALF_LIVES_S = (30.0, 120.0)

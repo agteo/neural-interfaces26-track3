@@ -9,7 +9,7 @@ survives, what does not, and how to check.
 1. Re-run the **identical command** (same flags, same seed, same `--debug`).
    The experiment folder is keyed by a hash of the full configuration; a
    different configuration starts a new run and cannot pick up stale files.
-2. Use `python scripts\nb.py ...` or `python scripts\run_so001.py ...`. Both
+2. Use `python scripts\nb.py ...` or `python scripts\so001_run_eegnet.py ...`. Both
    install the resume layer (`scripts\crashsafe.py`). Bare `neuralbench` does
    not (and does not work on Windows anyway).
 3. Look at `run.log` in the record folder (`BCI\results\SO-001\<timestamp>\`)
@@ -25,7 +25,7 @@ survives, what does not, and how to check.
 |---|---|---|
 | `--download` | yes | re-running is documented as safe |
 | `--prepare` / `benchopt prepare` | yes (verified by interrupting it once) | cached items are skipped; the rest are recomputed |
-| NeuralBench training (`nb.py`, `run_so001.py`) | **yes, via `crashsafe.py`** | continues from the last **completed epoch** |
+| NeuralBench training (`nb.py`, `so001_run_eegnet.py`) | **yes, via `crashsafe.py`** | continues from the last **completed epoch** |
 | NeuralBench test phase | partly | if the run died after the last epoch, resume skips training and re-tests (**not tested**) |
 | `benchopt run` with the organizer's solvers (e.g. `Torch-Linear`) | **no** | starts over; the organizer's solver has no checkpointing (30 epochs ≈ 30 min) |
 | Our own future solvers | must be built to be | see "Rule for our own solvers" below |

@@ -1,0 +1,37 @@
+# 08 — Experiment quick reference (refer to experiments by number)
+
+Every experiment has an id `SO-NNN`. Use the number in conversation and on the
+command line. From `2026-competition` with `(.venv)` active:
+
+```powershell
+python scripts\run.py list            # all experiments, status and script
+python scripts\run.py show so008      # what it is, command, record, results
+python scripts\run.py so008           # run it (extra options are passed to the script)
+```
+
+Accepted forms: `so008`, `SO-008`, `008`, `8`. New experiment scripts in
+`scripts/` named `soNNN_name.py` are picked up automatically. Every experiment
+script carries its number in the file name (`scripts/so008_countdown_experiment.py`);
+tooling such as `nb.py` and `provenance.py` is not numbered.
+
+| # | What | Script / how | Headline result | Record |
+|---|---|---|---|---|
+| SO-000 | EEGNet `--debug` smoke run | `run.py so000` | pipeline works (62.08, not comparable) | [SO-000](../experiments/configs/SO-000.md) |
+| SO-001 | EEGNet full run, seed 33 | `run.py so001` | W-bMAE **60.20** (ref 60.6); corr 0.14 | [SO-001](../experiments/configs/SO-001.md) |
+| SO-002 | organizer median ZIP | not a script | returns 0.0 s ⇒ ≈ 77.6; do not upload | [SO-002](../experiments/configs/SO-002.md) |
+| SO-003 | Benchopt `Torch-Linear` | `benchopt run ... training.yml` | 155.80 | [SO-003](../experiments/configs/SO-003.md) |
+| SO-004 | SO-001 checkpoint packaged + replay | `submissions\SO-004-eegnet.zip` | 60.13 | [SO-004](../experiments/configs/SO-004.md) |
+| SO-005 | targets, metric weights, constants | `run.py so005` | best constant 35 s = **60.74**; last 40 s = 53% of the score | [SO-005](../experiments/configs/SO-005.md) |
+| SO-006 | constant 35 s submission | `submissions\SO-006-constant35.zip` | replay **60.74** | [SO-006](../experiments/configs/SO-006.md) |
+| SO-007 | paired bootstrap, time-only vs constant | `run.py so007` | gain +4.4 to +4.9 s, but fragile | [SO-007](../experiments/configs/SO-007.md) |
+| SO-008 | countdown predictor, EEG band power | `so008_extract_features.py` once, then `run.py so008` | CV **50.0 vs 62.0** (+12.0 s); smoothing hurts | [SO-008](../experiments/configs/SO-008.md) |
+
+Each experiment writes small results to `experiments\results\SO-NNN\` (including a
+`provenance.json` naming the commit), and its record explains the hypothesis,
+setup, decision rule and interpretation. Plain-language background is in
+[`explained/`](explained/README.md); the rules for adding experiments are in
+[07](07-reproducibility-and-script-policy.md).
+
+**Next number: SO-009.** Copy `scripts\_template_experiment.py` to
+`scripts\so009_<name>.py` and write
+`experiments\configs\SO-009.md` first.

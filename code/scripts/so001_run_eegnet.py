@@ -9,8 +9,8 @@ deletes it), the resolved configuration and metrics are saved next to it, and
 the run survives an abrupt kill (see ``crashsafe.py``).
 
 Usage (from the 2026-competition folder, .venv active):
-    python scripts/run_so001.py --debug    # 2 epochs, subset: check the script
-    python scripts/run_so001.py            # full seed-33 run
+    python scripts/so001_run_eegnet.py --debug    # 2 epochs, subset: check the script
+    python scripts/so001_run_eegnet.py            # full seed-33 run
 
 If the process dies (freeze, power loss, Ctrl+C), run THE SAME COMMAND again:
 it continues from the last completed epoch. Every invocation appends to
@@ -126,7 +126,7 @@ def main() -> None:
         logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
     )
     logging.getLogger().addHandler(file_handler)
-    log = logging.getLogger("run_so001")
+    log = logging.getLogger("so001_run_eegnet")
 
     if not args.results_only:
         (record_dir / "run-folder.txt").write_text(str(uid_folder))

@@ -1,11 +1,11 @@
 """Window-level EEG band-power features for the Muse sleep-onset recordings.
 
 For every 5 s window (the same windows, in the same order, as
-``explore_targets.build_windows``: contiguous, from the start of a recording to
+``so005_explore_targets.build_windows``: contiguous, from the start of a recording to
 its first N2 epoch) compute causal-safe, per-window spectral features. Nothing
 after the first N2 epoch is read, and no feature looks across windows here
 (temporal context is added later, strictly backwards in time, by
-``countdown_experiment.py``).
+``so008_countdown_experiment.py``).
 
 Per window (4 channels TP9, AF7, AF8, TP10 at 128 Hz, microvolts):
   * Welch PSD (256-sample segments, 50% overlap, constant detrend, 0.5 Hz bins);
@@ -21,7 +21,7 @@ Output: <BENCHOPT_DATA_HOME or C:\\bch>/features/muse_bandpower_v1.npz with
 ``names``. Re-running is a no-op unless --force is given.
 
 Usage (from 2026-competition, .venv active):
-    python scripts/extract_features.py
+    python scripts/so008_extract_features.py
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import welch
 
-from explore_targets import WIN_S, build_windows, default_data_dir, load_sessions
+from so005_explore_targets import WIN_S, build_windows, default_data_dir, load_sessions
 
 FS = 128
 WIN_N = int(WIN_S * FS)

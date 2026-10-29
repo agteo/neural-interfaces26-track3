@@ -27,6 +27,7 @@ neural-interfaces26-track3/
 │   ├── 05-next-session-runbook.md
 │   ├── 06-crash-recovery.md      what to do after a freeze / forced shutdown
 │   ├── 07-reproducibility-and-script-policy.md   one script per experiment, provenance
+│   ├── 08-experiment-quick-reference.md          SO-NNN numbers, how to run each
 │   └── explained/                plain-language series 001-005 (start here to learn)
 ├── experiments/
 │   ├── README.md                 how experiments are named and recorded
@@ -36,17 +37,17 @@ neural-interfaces26-track3/
 ├── submissions/                  built submission folders/ZIPs (git-ignored)
 └── 2026-competition/             organizer repo checkout (do not commit)
     ├── .venv/                    the ONLY Python environment for this track
-    ├── scripts/nb.py             NeuralBench launcher with the Windows shim
-    ├── scripts/crashsafe.py      per-epoch resume checkpoints (see docs/06)
-    ├── scripts/run_so001.py      EEGNet run: keeps checkpoint, metrics.json, run.log, resumable
-    ├── scripts/explore_targets.py       SO-005: targets, metric weights, constants (no EEG)
-    ├── scripts/bootstrap_time_only.py   SO-007: paired subject-level bootstrap
-    ├── scripts/extract_features.py      band-power features for every window
-    ├── scripts/countdown_experiment.py  SO-008: EEG countdown predictor, grouped CV (frozen)
-    ├── scripts/provenance.py            records commit + script hashes beside results
-    ├── scripts/record_provenance.py     retroactive, verified provenance for old results
-    ├── scripts/experiments/             ONE SCRIPT PER NEW EXPERIMENT (copy _template.py)
-    ├── scripts/check_environment.py
+    ├── scripts/                  EXPERIMENT SCRIPTS ARE NUMBERED: soNNN_name.py (see scripts/README.md)
+    │   ├── so001_run_eegnet.py          SO-001 (and SO-000 with --debug): EEGNet, keeps checkpoint, resumable
+    │   ├── so005_explore_targets.py     SO-005: targets, metric weights, constants (also the shared window/score module)
+    │   ├── so007_bootstrap_time_only.py SO-007: paired subject-level bootstrap
+    │   ├── so008_extract_features.py    SO-008 step 1: band-power features per window
+    │   ├── so008_countdown_experiment.py SO-008 step 2: EEG countdown predictor (frozen)
+    │   ├── _template_experiment.py      copy to so009_<name>.py for the next experiment
+    │   ├── run.py                       run/inspect by number: run.py list | show so008 | so008
+    │   ├── nb.py, crashsafe.py          tooling: NeuralBench launcher + Windows shim, per-epoch resume
+    │   ├── provenance.py, record_provenance.py   tooling: commit + script hashes beside results
+    │   └── check_environment.py, env.ps1         tooling
     ├── requirements/core.txt     pinned packages
     ├── neuralbench_config.json   Track 3 NeuralBench config (N_CPUS = 2)
     └── tracks/sleep_onset/       organizer's objective, solvers, templates

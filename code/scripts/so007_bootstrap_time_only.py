@@ -17,11 +17,11 @@ Method (paired, so shared difficulty cancels):
     40 test recordings;
   * robustness to the one free choice, the elapsed-time bucket width.
 
-No EEG is loaded. Same windows, targets and metric as explore_targets.py (which
+No EEG is loaded. Same windows, targets and metric as so005_explore_targets.py (which
 reproduces the published constant score of 60.7).
 
 Usage (from 2026-competition, .venv active):
-    python scripts/bootstrap_time_only.py
+    python scripts/so007_bootstrap_time_only.py
 Outputs: ../experiments/results/SO-007/{report.txt, bootstrap.json, bootstrap.png}
 """
 
@@ -33,7 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
-from explore_targets import (CAP_S, REPO, WIN_S, Scorer, build_windows, default_data_dir,
+from so005_explore_targets import (CAP_S, REPO, WIN_S, Scorer, build_windows, default_data_dir,
                              load_sessions, time_only_table)
 
 BUCKETS_S = (15.0, 30.0, 60.0, 120.0)
