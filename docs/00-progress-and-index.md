@@ -1,0 +1,75 @@
+# 00 — Progress and index
+
+The portable entry point: current status, decisions, and a dated log. Update the
+table and the log at the end of every working session.
+
+## Documents
+
+| Doc | Purpose |
+|---|---|
+| [01 Environment and Windows notes](01-environment-and-windows-notes.md) | what is installed, why the shim and `N_CPUS` exist, troubleshooting |
+| [02 Task, data and metric primer](02-task-data-and-metric-primer.md) | learn the problem: target, windows, W-bMAE, public vs sealed |
+| [03 Research roadmap](03-research-roadmap.md) | experiment order, hypotheses, decision rules |
+| [04 Submission playbook](04-submission-playbook.md) | ZIP contract, packaging on Windows, checklist, disclosures |
+| [05 Next-session runbook](05-next-session-runbook.md) | exact commands to run next |
+
+## Experiment table
+
+| ID | What | Status | Metric (`test/wbmae_stream_mean`, s) | Decision | Record |
+|---|---|---|---:|---|---|
+| SO-000 | EEGNet `--debug` smoke run (2 epochs, subset) | **pending** | n/a (readiness only) | confirms GPU + pipeline work | [SO-000](../experiments/configs/SO-000.md) |
+| SO-001 | EEGNet full run, seed 33, checkpoint retained | planned | reference ≈ 60.6 | reproduce organizer baseline | [SO-001](../experiments/configs/SO-001.md) |
+| SO-002 | Median floor ZIP uploaded to Codabench | ZIP built + local check passed; **not uploaded yet** | n/a | verifies packaging + scoring path | `submissions\SO-002-median.zip`, [04](04-submission-playbook.md) |
+
+Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
+split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
+CTNet 60.1, fine-tuned REVE 72.9. The README also mentions 57.2 (CTNet) and
+55.9 (REVE) from a separate W-bMAE-aware L1 + sampling experiment whose
+checkpoints are not published. **A learned model that barely beats a constant
+is the headline fact of this track** — see [03](03-research-roadmap.md).
+
+## Open questions
+
+- Does EEGNet reproduce ≈ 60.6 on this machine? (SO-001)
+- What does a "time-since-recording-start only" predictor score? (first
+  research experiment, see [03](03-research-roadmap.md))
+- How should we build a subject-held-out validation proxy, given the public
+  warm-up has no unseen sleepers?
+
+## Session log
+
+### 2026-10-28
+- Got into Track 3. Read the NeuralBench Track 3 guide, track README, Codabench
+  description and Scientific FAQ.
+- Environment: Python 3.12 `.venv` inside `2026-competition`, NeuralBench 0.4.0,
+  torch 2.14.1+cu126 (CUDA visible). See [01](01-environment-and-windows-notes.md).
+- Found that `neuralbench/main.py` does a top-level `import resource` (Unix
+  only). Reused the Track 2 shim approach in `scripts/nb.py`, including its
+  in-process `apply_cluster` patch.
+- `--prepare` was started and then interrupted after a DataLoader warning that
+  10 workers would be created on an 8-CPU machine. Cause: `N_CPUS = 10` in the
+  global `~/.neuralbench/config.json`. Fix: Track 3-local
+  `neuralbench_config.json` with `N_CPUS = 2`.
+
+### 2026-10-29
+- `--prepare` re-running with the 2-worker config; it will finish before the
+  machine is shut down.
+- Created this documentation structure.
+- `--prepare` and the `--debug` run were reported done by the user (metrics not
+  recorded here yet — fill in [SO-000](../experiments/configs/SO-000.md)).
+- Built `submissions\SO-002-median.zip` (flat, `submission.py` = the median
+  floor, 403 bytes). Local Benchopt Simulated check passed after setting
+  `PYTHONPATH` (the `benchmark_utils` symlink is a text file on Windows).
+- Wrote `scripts\run_so001.py` (retains the checkpoint); config building
+  dry-checked, training not run.
+- `benchopt prepare ... training.yml` failed with `WinError 3` (264-char cache
+  path). First attempted fix (`data_home` in a global benchopt config file) was ignored
+  and re-downloaded 1.1 GB into the old path. Working fix:
+  `BENCHOPT_DATA_HOME=C:\bch` via `scripts\env.ps1`; the download lives in
+  `C:\bch\neural_compet\Interaxon2026Muse`; the duplicate was deleted. Prepare
+  re-run to confirm (result pending when this was written).
+- Put the workspace under git (`github.com/agteo/neural-interfaces26-track3`).
+  The organizer checkout is ignored; our scripts are mirrored to `code/` by
+  `sync-code.ps1` because a nested repo's files cannot be tracked by the outer one.
+- Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
+  then SO-001.

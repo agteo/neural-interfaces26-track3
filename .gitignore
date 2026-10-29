@@ -1,0 +1,15 @@
+# The organizer's repository is cloned independently; never commit it.
+2026-competition/
+
+# Environments, caches, data, checkpoints, build products.
+.venv/
+.uv-cache/
+__pycache__/
+*.pyc
+*.ckpt
+*.pt
+*.npz
+*.parquet
+
+# Submission ZIPs are rebuilt from source; keep only the .py sources (via code/).
+submissions/

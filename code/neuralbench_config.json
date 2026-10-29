@@ -1,0 +1,13 @@
+{
+  "USER": "alext",
+  "ENTITY_NAME": "alext",
+  "PROJECT_NAME": "neuralbench",
+  "SLURM_PARTITION": "",
+  "SLURM_CONSTRAINT": "",
+  "N_CPUS": 2,
+  "CLUSTER": "auto",
+  "CACHE_DIR": "C:\\Users\\alext\\Documents\\BCI\\cache",
+  "SAVE_DIR": "C:\\Users\\alext\\Documents\\BCI\\results",
+  "DATA_DIR": "C:\\Users\\alext\\Documents\\BCI\\data",
+  "WANDB_HOST": ""
+}
