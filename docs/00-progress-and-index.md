@@ -12,6 +12,7 @@ table and the log at the end of every working session.
 | [03 Research roadmap](03-research-roadmap.md) | experiment order, hypotheses, decision rules |
 | [04 Submission playbook](04-submission-playbook.md) | ZIP contract, packaging on Windows, checklist, disclosures |
 | [05 Next-session runbook](05-next-session-runbook.md) | exact commands to run next |
+| [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
 
 ## Experiment table
 
@@ -81,5 +82,12 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   `--results-only` flag reads an earlier run). Debug W-bMAE 62.08 with
   correlation −0.20 and R² −2.5: a near-uninformative model already scores ≈ 60,
   so the headline metric hides how little the reference models learn.
+- Crash safety: NeuralBench saves only `best.ckpt` (weights, on improvement), so
+  a killed run could not continue. Added `scripts\crashsafe.py` (per-epoch
+  atomic full-state resume checkpoints, auto-resume, auto-cleanup), installed by
+  both `nb.py` and `run_so001.py`, plus a `run.log` per record folder. Verified
+  with a real `os._exit(137)` kill after epoch 0 on a debug run: the identical
+  command resumed and finished. Benchopt's organizer solvers are *not*
+  resumable. Details and limits: [06](06-crash-recovery.md).
 - (earlier plan) Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
   then SO-001.

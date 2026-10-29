@@ -126,6 +126,13 @@ Before launching make sure no heavy Track 1 job is running, and expect up to
 organizer's reference is ≈ 60.6 s: within a few seconds is a successful
 reproduction.
 
+## If the computer freezes or you have to force a shutdown
+
+Re-run the **identical command**; training continues from the last completed
+epoch (at most one epoch is lost). Details, checklist and limits:
+[06 — Crash recovery](06-crash-recovery.md). Exception: the organizer's
+`benchopt run ... training.yml` (Torch-Linear) is not resumable and starts over.
+
 ## Rules of thumb
 
 - Always run from `2026-competition` with `(.venv)` showing in the prompt.

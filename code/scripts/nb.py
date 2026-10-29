@@ -68,6 +68,12 @@ def main() -> None:
 
     experiment_config.apply_cluster = apply_cluster_in_process
 
+    # Per-epoch resume checkpoints: re-running the same command after a crash
+    # continues from the last completed epoch (see crashsafe.py).
+    import crashsafe
+
+    crashsafe.install()
+
     run_benchmark_cli()
 
 

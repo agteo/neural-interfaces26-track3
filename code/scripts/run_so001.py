@@ -5,17 +5,23 @@ Same task and model as
     python scripts/nb.py eeg _sleep_onset_stream -m eegnet
 
 but through the Python API so the best checkpoint is retained (the CLI always
-deletes it) and the resolved configuration is saved next to it.
+deletes it), the resolved configuration and metrics are saved next to it, and
+the run survives an abrupt kill (see ``crashsafe.py``).
 
 Usage (from the 2026-competition folder, .venv active):
     python scripts/run_so001.py --debug    # 2 epochs, subset: check the script
     python scripts/run_so001.py            # full seed-33 run
+
+If the process dies (freeze, power loss, Ctrl+C), run THE SAME COMMAND again:
+it continues from the last completed epoch. Every invocation appends to
+``run.log`` in the record folder.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import logging
 import shutil
 import sys
 import time
@@ -23,6 +29,27 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from nb import configure_track_environment
+
+
+def _find_record_dir(name_dir: Path, uid_folder: Path, results_only: bool) -> Path:
+    """Record folder for this experiment: reuse the unfinished one when resuming."""
+    existing = sorted(p for p in name_dir.glob("*") if p.is_dir())
+    if results_only:
+        if not existing:
+            raise SystemExit(f"No earlier record folder under {name_dir}")
+        return existing[-1]
+    for path in reversed(existing):
+        marker = path / "run-folder.txt"
+        if (
+            marker.exists()
+            and marker.read_text().strip() == str(uid_folder)
+            and not (path / "metrics.json").exists()
+        ):
+            return path  # an earlier, unfinished attempt of this exact config
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    record_dir = name_dir / stamp
+    record_dir.mkdir(parents=True, exist_ok=True)
+    return record_dir
 
 
 def main() -> None:
@@ -41,10 +68,18 @@ def main() -> None:
 
     configure_track_environment()
 
+    import crashsafe
     from neuralbench.config_manager import get_config
     from neuralbench.experiment_config import apply_cluster, build_experiment_configs
     from neuralbench.main import BenchmarkAggregator
     from neuralbench.plots._constants import DEFAULT_EVAL_MODE
+
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
+    )
+    logging.getLogger("fontTools").setLevel(logging.WARNING)
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.WARNING)
+    crashsafe.install()
 
     configs = build_experiment_configs(
         "eeg",
@@ -73,71 +108,71 @@ def main() -> None:
         config["data.num_workers"] = 0
     apply_cluster(config, None)
 
-    name_dir = Path(get_config()["SAVE_DIR"]) / args.name
-    if args.results_only:
-        earlier = sorted(p for p in name_dir.glob("*") if p.is_dir())
-        if not earlier:
-            raise SystemExit(f"No earlier record folder under {name_dir}")
-        record_dir = earlier[-1]
-    else:
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        record_dir = name_dir / stamp
-        record_dir.mkdir(parents=True, exist_ok=True)
-        resolved_path = record_dir / "resolved-config.yaml"
-        config.to_yaml(resolved_path)
-        print(f"Resolved configuration: {resolved_path}", flush=True)
-        print(config.to_yaml(), flush=True)
-
-    started = time.time()
     aggregator = BenchmarkAggregator(
         experiments=configs,
         debug=args.debug,
         device="eeg",
         eval_mode=DEFAULT_EVAL_MODE,
     )
+    experiment = aggregator.experiments[0]
+    uid_folder = Path(experiment.infra.uid_folder())
+
+    name_dir = Path(get_config()["SAVE_DIR"]) / args.name
+    record_dir = _find_record_dir(name_dir, uid_folder, args.results_only)
+
+    # Log to a file as well: after a freeze it shows how far the run got.
+    file_handler = logging.FileHandler(record_dir / "run.log", encoding="utf-8")
+    file_handler.setFormatter(
+        logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    )
+    logging.getLogger().addHandler(file_handler)
+    log = logging.getLogger("run_so001")
+
+    if not args.results_only:
+        (record_dir / "run-folder.txt").write_text(str(uid_folder))
+        resolved_path = record_dir / "resolved-config.yaml"
+        config.to_yaml(resolved_path)
+        log.info("Record folder: %s", record_dir)
+        log.info("Experiment folder: %s", uid_folder)
+        log.info("Resolved configuration: %s", resolved_path)
+        resuming = crashsafe.find_resume_checkpoint(experiment) is not None
+        log.info("Resuming an interrupted run" if resuming else "Starting a fresh run")
+        print(config.to_yaml(), flush=True)
+
+    started = time.time()
     if not args.results_only:
         aggregator.prepare()
-        minutes = (time.time() - started) / 60
-        print(f"Run finished in {minutes:.1f} min", flush=True)
+        log.info("Run finished in %.1f min (this invocation)", (time.time() - started) / 60)
 
     # The experiment result (test metrics, timing, memory) is cached by exca and
     # not otherwise written anywhere readable: save it next to the checkpoint.
     results = aggregator.collect(cached_only=True)
-    if results:
-        metrics_path = record_dir / "metrics.json"
-        metrics_path.write_text(json.dumps(results[0], indent=2, default=str))
-        print(f"Metrics: {metrics_path}", flush=True)
-        for key, value in sorted(results[0].items()):
-            if key.startswith("test/") or key in (
-                "training_time_s", "peak_gpu_memory_mb", "peak_cpu_memory_mb",
-                "n_total_params",
-            ):
-                print(f"  {key}: {value}", flush=True)
-    else:
-        print("No cached result found for this configuration.", flush=True)
+    if not results:
+        log.warning("No cached result found for this configuration.")
+        return
+
+    metrics_path = record_dir / "metrics.json"
+    metrics_path.write_text(json.dumps(results[0], indent=2, default=str))
+    log.info("Metrics: %s", metrics_path)
+    for key, value in sorted(results[0].items()):
+        if key.startswith("test/") or key in (
+            "training_time_s", "peak_gpu_memory_mb", "peak_cpu_memory_mb",
+            "n_total_params",
+        ):
+            print(f"  {key}: {value}", flush=True)
     if args.results_only:
         return
 
-    # NeuralBench writes the best checkpoint into the experiment's run folder
-    # under SAVE_DIR. Copy the newest checkpoint created by this run next to
-    # the resolved config.
-    save_dir = Path(get_config()["SAVE_DIR"])
-    fresh = [
-        path
-        for path in save_dir.rglob("*.ckpt")
-        if path.stat().st_mtime >= started and record_dir not in path.parents
-    ]
-    if fresh:
-        newest = max(fresh, key=lambda path: path.stat().st_mtime)
-        shutil.copy2(newest, record_dir / "best.ckpt")
-        print(f"Checkpoint: {newest}\nCopied to:  {record_dir / 'best.ckpt'}", flush=True)
+    # The run completed: drop the resume slots (a later --force run in this
+    # folder must not resume a finished state) and keep the best checkpoint.
+    crashsafe.clear_resume(experiment)
+    best = uid_folder / "best.ckpt"
+    if best.exists():
+        shutil.copy2(best, record_dir / "best.ckpt")
+        log.info("Checkpoint: %s -> %s", best, record_dir / "best.ckpt")
     else:
-        print(
-            "No checkpoint found under SAVE_DIR for this run. If it finished "
-            "normally, check delete_checkpoints_on_exit in the resolved config.",
-            flush=True,
-        )
-    print(f"Record folder: {record_dir}", flush=True)
+        log.warning("No best.ckpt in %s", uid_folder)
+    log.info("Record folder: %s", record_dir)
 
 
 if __name__ == "__main__":
