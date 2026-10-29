@@ -3,6 +3,12 @@
     python scripts/run.py list                    # every experiment: number, status, script
     python scripts/run.py show so008              # what it is, command, record, results
     python scripts/run.py so008 [script options]  # run it (extra options go to the script)
+    python scripts/run.py so008 --test            # quick check first: tiny settings, scratch output
+
+``--test`` runs the experiment with small settings (a minute or a few) and writes
+only to ``<BENCHOPT_DATA_HOME or C:\\bch>\\tests\\SO-NNN``, never to
+``experiments/results``; it also allows uncommitted scripts. It shows that the
+script runs end to end on this machine before you start the real run.
 
 Accepted forms of a number: ``so008``, ``SO-008``, ``008``, ``8``.
 
@@ -17,6 +23,7 @@ Tooling that is not an experiment (``nb.py``, ``crashsafe.py``, ``provenance.py`
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -26,15 +33,27 @@ SCRIPTS = Path(__file__).resolve().parent
 WORKSPACE = SCRIPTS.parents[1]
 CONFIGS = WORKSPACE / "experiments" / "configs"
 RESULTS = WORKSPACE / "experiments" / "results"
+TEST_ROOT = Path(os.environ.get("BENCHOPT_DATA_HOME", r"C:\bch")) / "tests"
 
-# Titles, default options and prerequisites for the experiments so far.
+# Titles, default options, prerequisites and the `--test` options ({scratch} is
+# replaced by TEST_ROOT/SO-NNN) for the experiments so far. No `test_args` means
+# the experiment has no quick test mode.
 REGISTRY: dict[int, dict] = {
     0: dict(title="EEGNet --debug smoke run", script="so001_run_eegnet.py", args=["--debug"]),
     1: dict(title="EEGNet full run, seed 33 (keeps checkpoint)", script="so001_run_eegnet.py", args=[]),
-    5: dict(title="Targets, metric weights, constant baselines (no EEG)", script="so005_explore_targets.py"),
-    7: dict(title="Paired bootstrap: time-only vs best constant", script="so007_bootstrap_time_only.py"),
+    5: dict(title="Targets, metric weights, constant baselines (no EEG)", script="so005_explore_targets.py",
+            test_args=["--out", "{scratch}"]),
+    7: dict(title="Paired bootstrap: time-only vs best constant", script="so007_bootstrap_time_only.py",
+            test_args=["--out", "{scratch}", "--repeats", "2", "--boot", "300"]),
     8: dict(title="Countdown predictor on causal EEG band-power features",
-            script="so008_countdown_experiment.py", prereq="so008_extract_features.py"),
+            script="so008_countdown_experiment.py", prereq="so008_extract_features.py",
+            test_args=["--repeats", "1", "--folds", "3", "--boot", "300", "--out", "{scratch}"]),
+    9: dict(title="Streaming Codabench submission of the SO-008 EEG model",
+            script="so009_build_submission.py",
+            test_args=["--allow-uncommitted", "--check-recordings", "3",
+                       "--out", "{scratch}\\package", "--results", "{scratch}"]),
+    10: dict(title="Capacity / regularisation check of the EEG boosting model",
+             script="so010_capacity_check.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
@@ -124,7 +143,18 @@ def main(argv: list[str]) -> int:
         print(describe(number))
         return 2
     item = reg[number]
-    command = [sys.executable, str(SCRIPTS / item["script"]), *item.get("args", []), *argv[1:]]
+    extra = [a for a in argv[1:] if a != "--test"]
+    test_args: list[str] = []
+    if "--test" in argv[1:]:
+        if "test_args" not in item:
+            print(f"SO-{number:03d} has no quick test mode.")
+            return 2
+        scratch = TEST_ROOT / f"SO-{number:03d}"
+        test_args = [a.replace("{scratch}", str(scratch)) for a in item["test_args"]]
+        print(f"TEST MODE: tiny settings; output goes to {scratch} (nothing is written to "
+              "experiments/results). This is a check that the script runs, not a result.", flush=True)
+    command = [sys.executable, str(SCRIPTS / item["script"]), *item.get("args", []),
+               *test_args, *extra]
     print(f"SO-{number:03d}: {' '.join(command)}", flush=True)
     return subprocess.call(command)
 

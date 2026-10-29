@@ -1,0 +1,24 @@
+{
+  "tag": "SO-009-eeg-train",
+  "feature_set": "eeg",
+  "train_on": "train",
+  "offline_test_wbmae": 57.403711272271,
+  "so008_reference_wbmae": 57.403711272271,
+  "tree_max_abs_diff": 0.0,
+  "stream_feature_max_abs_diff": 4.76837158203125e-07,
+  "stream_prediction_max_abs_diff": 1.5235106559430278e-05,
+  "ms_per_window": 1.3747901409134253,
+  "equivalence_recordings": [
+    3,
+    19,
+    39,
+    64,
+    0,
+    1,
+    126,
+    83
+  ],
+  "contract_ok": true,
+  "zip": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\submissions\\SO-009-eeg-train.zip",
+  "zip_kb": 61.4
+}

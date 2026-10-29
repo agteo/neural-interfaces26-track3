@@ -52,6 +52,27 @@ version, but nothing connected a result to one.
 Line endings are normalised before hashing (Windows git converts CRLF/LF), so a
 hash match means the content is identical.
 
+## Test mode: check a script before the real run
+
+`python scripts\run.py soNNN --test` runs the experiment with tiny settings (meant
+to take about a minute or two; if a test takes much longer, its test settings are too
+big and the script should be changed), writes **only** to `C:\bch\tests\SO-NNN` (never to
+`experiments/results`), and allows uncommitted scripts. It shows that the script runs
+end to end on this machine; its numbers are not results. Use it:
+
+- after pulling a new script onto another computer or after any change to a shared module;
+- before launching a long run, so a crash does not cost 25 minutes.
+
+How it is defined: new scripts built from `_template_experiment.py` carry their own
+`--test` flag (the experiment decides what "tiny" means); for the older experiments the
+launcher holds the tiny options in its registry (`test_args` in `run.py`). SO-000 and
+SO-001 have no test mode (SO-000 is already a debug run).
+
+**Who runs it:** the user runs the test (and the real run) manually, because the machine
+is shared with other jobs and a second heavy process can overload it. Claude does not run
+test or smoke runs: it checks scripts statically (compile, reading the code) and says what
+to run and what to expect. A test-mode run is a check that the script works, never a result.
+
 ## The rename (2026-10-29)
 
 At the user's request every experiment script now carries its number.
@@ -100,7 +121,7 @@ for SO-005, SO-007 and the SO-008 smoke run.
 1. Write `experiments/configs/SO-NNN.md` from the template (hypothesis, the single
    change, decision rule).
 2. Copy `scripts/_template_experiment.py` to `scripts/soNNN_name.py`; edit it.
-3. Test with `python scripts\run.py soNNN --allow-uncommitted --out <scratch folder>`.
+3. Check it with `python scripts\run.py soNNN --test` (see "Test mode" below).
 4. `.\sync-code.ps1`, `git add -A`, `git commit`.
 5. Run for real: `python scripts\run.py soNNN` (no flag). Check that `provenance.json`
    says all scripts match.

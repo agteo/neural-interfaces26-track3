@@ -7,7 +7,11 @@ command line. From `2026-competition` with `(.venv)` active:
 python scripts\run.py list            # all experiments, status and script
 python scripts\run.py show so008      # what it is, command, record, results
 python scripts\run.py so008           # run it (extra options are passed to the script)
+python scripts\run.py so008 --test    # quick check first: tiny settings, output in C:\bch\tests\SO-008
 ```
+
+`--test` never writes to `experiments\results` and allows uncommitted scripts; its numbers
+are not results. SO-000 and SO-001 have no test mode.
 
 Accepted forms: `so008`, `SO-008`, `008`, `8`. New experiment scripts in
 `scripts/` named `soNNN_name.py` are picked up automatically. Every experiment
@@ -25,6 +29,7 @@ tooling such as `nb.py` and `provenance.py` is not numbered.
 | SO-006 | constant 35 s submission | `submissions\SO-006-constant35.zip` | replay **60.74** | [SO-006](../experiments/configs/SO-006.md) |
 | SO-007 | paired bootstrap, time-only vs constant | `run.py so007` | gain +4.4 to +4.9 s, but fragile | [SO-007](../experiments/configs/SO-007.md) |
 | SO-008 | countdown predictor, EEG band power | `so008_extract_features.py` once, then `run.py so008` | CV **50.0 vs 62.0** (+12.0 s); smoothing hurts | [SO-008](../experiments/configs/SO-008.md) |
+| SO-009 | SO-008 EEG model as a streaming submission | `run.py so009` (build + checks), then the Benchopt replay | replay **57.40** = offline; `submissions\SO-009-eeg-train.zip` | [SO-009](../experiments/configs/SO-009.md) |
 
 Each experiment writes small results to `experiments\results\SO-NNN\` (including a
 `provenance.json` naming the commit), and its record explains the hypothesis,
@@ -32,6 +37,9 @@ setup, decision rule and interpretation. Plain-language background is in
 [`explained/`](explained/README.md); the rules for adding experiments are in
 [07](07-reproducibility-and-script-policy.md).
 
-**Next number: SO-009.** Copy `scripts\_template_experiment.py` to
-`scripts\so009_<name>.py` and write
-`experiments\configs\SO-009.md` first.
+| SO-010 | capacity / regularisation check of the EEG boosting model | `run.py so010 --test`, then `run.py so010` | pending | [SO-010](../experiments/configs/SO-010.md) |
+
+**Next number: SO-012.** (SO-011, the teacher-student distillation, is planned: the
+record exists, the script does not.) Copy `scripts\_template_experiment.py` to
+`scripts\so012_<name>.py` and write
+`experiments\configs\SO-012.md` first.

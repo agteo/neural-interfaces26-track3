@@ -44,6 +44,7 @@ repository in a state that could be re-run.
 |---|---|---:|---|
 | `SO-006-constant35.zip` | always predict 35 s | **60.74** | **yes (first)**: checks ingestion and that Codabench's score equals ours |
 | `SO-004-eegnet.zip` | organizers' EEGNet with our trained checkpoint | **60.13** | **yes (second)**: checks the NeuralBench route and the worker's packages |
+| `SO-009-eeg-train.zip` | our EEG model (SO-008), streaming features, trees as numpy arrays | **57.40** (same as offline) | **yes, after the two above**: the first submission that is better than a constant; also checks the worker reproduces our score |
 | `SO-002-median.zip` | organizers' `median_baseline.py` | expected ≈ 77.6 (returns 0.0 s as shipped) | no |
 | `SO-003-torch-linear.zip` | organizers' linear model | 155.8 | no |
 

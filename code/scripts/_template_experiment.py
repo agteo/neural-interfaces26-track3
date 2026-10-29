@@ -24,6 +24,7 @@ Usage (from 2026-competition, .venv active):
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 from provenance import require_committed, write_provenance
@@ -31,6 +32,7 @@ from so005_explore_targets import Scorer, build_windows, default_data_dir, load_
 
 EXPERIMENT_ID = "SO-NNN"
 WORKSPACE = Path(__file__).resolve().parents[2]  # scripts -> 2026-competition -> workspace
+TEST_ROOT = Path(os.environ.get("BENCHOPT_DATA_HOME", r"C:\bch")) / "tests"
 
 
 def main() -> None:
@@ -41,7 +43,16 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=33)
     parser.add_argument("--allow-uncommitted", action="store_true",
                         help="run even if scripts differ from the committed copy (test runs only)")
+    parser.add_argument("--test", action="store_true",
+                        help="quick check: tiny settings, output in <C:\\bch>\\tests\\SO-NNN, never in "
+                        "experiments/results, uncommitted scripts allowed")
     args = parser.parse_args()
+    if args.test:
+        # Also shrink the experiment's own settings here (repeats, folds, bootstrap draws, ...).
+        args.out = TEST_ROOT / EXPERIMENT_ID
+        args.allow_uncommitted = True
+        print(f"TEST MODE: output goes to {args.out}; this checks that the script runs, "
+              "it is not a result.", flush=True)
 
     # 1. Refuse to produce reportable results from unsaved code.
     require_committed(args.allow_uncommitted)

@@ -10,12 +10,18 @@ experiment by its number (`SO-008`) and run it with `python scripts\run.py so008
 | `so007_bootstrap_time_only.py` | SO-007: paired subject-level bootstrap. Also provides `cluster_bootstrap` |
 | `so008_extract_features.py` | SO-008 step 1: band-power features per window (also the feature source for later experiments) |
 | `so008_countdown_experiment.py` | SO-008 step 2: the countdown predictor |
-| `_template_experiment.py` | starting point for the next script (copy to `so009_<name>.py`) |
+| `so009_build_submission.py` | SO-009: trains the SO-008 EEG model, checks streaming-vs-offline equivalence, writes the Codabench ZIP |
+| `so009_submission.py` | SO-009: the submission source (copied unchanged to `submission.py`): streaming features + numpy tree evaluation |
+| `so010_capacity_check.py` | SO-010: capacity / regularisation variants of the EEG boosting model (the first script with its own `--test`) |
+| `_template_experiment.py` | starting point for the next script (copy to `so010_<name>.py`) |
 
 **Tooling (not experiments, not numbered):** `nb.py` (NeuralBench launcher with the
 Windows shim), `crashsafe.py` (per-epoch resume), `provenance.py` and
 `record_provenance.py` (reproducibility records), `run.py` (run by number),
 `check_environment.py`, `env.ps1`.
+
+**Test before the real run:** `python scripts\run.py soNNN --test` (tiny settings, output in
+`C:\bch\tests\SO-NNN`, never in `experiments/results`).
 
 Rules: a script that produced a reported result is frozen; a variant is a new
 numbered script; the numbered modules other scripts import must not change any

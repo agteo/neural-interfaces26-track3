@@ -36,6 +36,12 @@ table and the log at the end of every working session.
 
 | SO-008 | Countdown predictor: weighted-L1 boosting on causal EEG band-power features | **completed (full run)** | grouped CV **50.02 vs constant 61.99** (gain +11.98 [+9.14, +14.40]); test 55.14 (CI ±14) | EEG carries real signal; countdown smoothing rejected; the last 90 s is still worse than a constant | [SO-008](../experiments/configs/SO-008.md) |
 
+| SO-009 | Streaming Codabench submission of the SO-008 EEG model (numpy trees, no scikit-learn) | **built + validated; not uploaded** | replay **57.4037** = offline (bMAE 134.15, MAE 254.76); 49 s | ready to upload; expected Codabench warm-up ≈ 57.4 | [SO-009](../experiments/configs/SO-009.md) |
+
+| SO-010 | Capacity / regularisation check of the EEG boosting model (is the weak last-90-s precision a capacity problem?) | **scripts built; the user runs `--test` and then the full run** | pending (no result yet) | decision rule written in the record | [SO-010](../experiments/configs/SO-010.md) |
+
+| SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **planned; decision recorded, no script yet** | pending | gate and decision rule written in the record | [SO-011](../experiments/configs/SO-011.md) |
+
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
 CTNet 60.1, fine-tuned REVE 72.9. The README also mentions 57.2 (CTNet) and
@@ -166,6 +172,36 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   identical JSON), and the renamed SO-001 script ran through `run.py so000`. The
   provenance files written before the rename keep the old names and commits
   (see [07](07-reproducibility-and-script-policy.md)).
+- **SO-009: the EEG model as a streaming submission.** `so009_submission.py`
+  re-implements the causal features as state updated one 5 s window at a time and
+  evaluates the boosted trees with numpy (trees exported to arrays, so no
+  scikit-learn and no pickle on the worker). Checks: parity with SO-008's official
+  score exact (57.4037); numpy trees equal scikit-learn exactly; streaming vs offline
+  features differ by at most 4.8e-7 and predictions not at all (994 windows, 8
+  recordings); `deepcopy` + `reset_state()` OK; 1.4 ms per window. The competition's
+  own Benchopt replay on the 40 test recordings scores **57.4037** (bMAE 134.15, MAE
+  254.76), identical to offline, in 49 s. ZIP: `submissions\SO-009-eeg-train.zip`
+  (61 KB). The validation ran before the scripts were committed (flagged in its
+  provenance); re-run `python scripts\run.py so009` after committing.
+  See [SO-009](../experiments/configs/SO-009.md).
+- **Test mode** (at the user's request): `python scripts\run.py soNNN --test` runs any
+  experiment with tiny settings into `C:\bch\tests\SO-NNN` (never `experiments/results`),
+  allowing uncommitted scripts, so a script can be checked in about a minute or two before
+  the real run. The user runs the tests; Claude does not (the machine is shared and
+  concurrent heavy runs risk overloading it). New scripts get their own `--test` from `_template_experiment.py`; the
+  older experiments define theirs in the launcher registry. See [07](07-reproducibility-and-script-policy.md).
+- **SO-010 planned and built:** record written first (hypothesis: the SO-008 model's
+  last-90-s weakness is a capacity/regularisation problem; control `base` = SO-008 settings;
+  variants `small_leaf`, `deeper`, `longer`; decision rule fixed in advance), script
+  `so010_capacity_check.py`. The user launches the full run after the scripts are committed.
+- **Decision: teacher-student distillation is the next direction (SO-011).** Compared
+  RL environments, speed-only distillation and privileged-information distillation.
+  Adopted the last: a non-causal teacher (sees future windows, training only) labels
+  out-of-fold windows and a causal student learns from a blend of those and the true
+  countdown. RL rejected (supervised target, predictions do not affect later
+  observations); speed-only distillation deferred (fits ≈ 30 s, inference 1.4 ms, so
+  speed is not the bottleneck). Gate: the teacher must beat the SO-008 base by ≥ 5 s in
+  grouped CV, otherwise stop. Runs after SO-010. See [SO-011](../experiments/configs/SO-011.md).
 - Codabench rules read: warm-up 5 submissions/day and 100 total per track, closes
   Sun Nov 1 23:59 CET; sealed Nov 5–21, 1/day and 5 total; top 3 are audited by
   re-running the committed training pipeline (Nov 22–30).
