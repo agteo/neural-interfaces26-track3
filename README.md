@@ -25,7 +25,8 @@ neural-interfaces26-track3/
 │   ├── 03-research-roadmap.md
 │   ├── 04-submission-playbook.md
 │   ├── 05-next-session-runbook.md
-│   └── 06-crash-recovery.md      what to do after a freeze / forced shutdown
+│   ├── 06-crash-recovery.md      what to do after a freeze / forced shutdown
+│   └── explained/                plain-language series 001-005 (start here to learn)
 ├── experiments/
 │   ├── README.md                 how experiments are named and recorded
 │   └── configs/                  one record per experiment (SO-000, SO-001, ...)
@@ -37,6 +38,10 @@ neural-interfaces26-track3/
     ├── scripts/nb.py             NeuralBench launcher with the Windows shim
     ├── scripts/crashsafe.py      per-epoch resume checkpoints (see docs/06)
     ├── scripts/run_so001.py      EEGNet run: keeps checkpoint, metrics.json, run.log, resumable
+    ├── scripts/explore_targets.py       SO-005: targets, metric weights, constants (no EEG)
+    ├── scripts/bootstrap_time_only.py   SO-007: paired subject-level bootstrap
+    ├── scripts/extract_features.py      band-power features for every window
+    ├── scripts/countdown_experiment.py  SO-008: EEG countdown predictor, grouped CV
     ├── scripts/check_environment.py
     ├── requirements/core.txt     pinned packages
     ├── neuralbench_config.json   Track 3 NeuralBench config (N_CPUS = 2)

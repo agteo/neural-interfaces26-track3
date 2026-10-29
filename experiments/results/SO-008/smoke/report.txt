@@ -1,0 +1,46 @@
+SO-008  countdown predictor (weighted-L1 gradient boosting on causal EEG band-power features)
+540 recordings / 203 subjects / 80975 windows; 105 EEG features (+ elapsed time); 1 x 3-fold subject-grouped CV; early-onset (<= 180 s) recordings: 6
+
+Subject-grouped CV over all recordings (W-bMAE in s, lower is better; D = gain over the best constant, 95% CI from a subject-level bootstrap)
+  variant                   W-bMAE       D           95% CI  P(D>0)  improved  D early  D others
+  constant                   61.99   +0.00 [ +0.00, +0.00]   0.000        0%     +0.0      +0.0
+  time_table                 57.24   +4.76 [ +2.84, +6.22]   1.000       83%   -155.3      +6.6
+  hgb_time                   56.71   +5.28 [ +3.54, +6.88]   1.000       85%   -147.8      +7.0
+  hgb_time+cd0.3             58.30   +3.69 [ +1.74, +5.36]   1.000       72%   -153.2      +5.5
+  hgb_time+cd0.1             70.02   -8.03 [ -9.80, -6.23]   0.000       21%   -158.6      -6.3
+  hgb_time+cd0.03            70.34   -8.35 [-10.40, -6.38]   0.000       23%   -159.5      -6.6
+  hgb_eeg                    50.60  +11.39 [ +8.52,+13.30]   1.000       86%    -84.7     +12.5
+  hgb_eeg+cd0.3              51.06  +10.94 [ +8.76,+13.14]   1.000       84%    -91.7     +12.1
+  hgb_eeg+cd0.1              56.01   +5.98 [ +3.51, +8.40]   1.000       67%   -103.2      +7.2
+  hgb_eeg+cd0.03             66.78   -4.78 [ -6.97, -2.70]   0.000       31%   -102.9      -3.7
+  hgb_eeg_time               50.30  +11.69 [ +9.03,+13.90]   1.000       87%   -114.2     +13.1
+  hgb_eeg_time+cd0.3         50.87  +11.12 [ +8.52,+13.81]   1.000       85%   -120.4     +12.6
+  hgb_eeg_time+cd0.1         56.08   +5.91 [ +3.32, +8.60]   1.000       68%   -128.8      +7.4
+  hgb_eeg_time+cd0.03        66.79   -4.80 [ -7.20, -2.42]   0.000       32%   -127.2      -3.4
+
+Pooled diagnostics on out-of-fold windows (repeat 0): MAE per true-time bin, and correlation
+  variant                      bin0     bin1     bin2     bin3     bMAE      MAE    corr
+  constant                     17.2     27.9    156.5    483.1    171.2    338.8     nan
+  time_table                   19.9     30.1    143.9    418.7    153.2    296.6   0.296
+  hgb_eeg                      26.0     32.7     93.7    347.0    124.9    239.8   0.430
+  hgb_eeg_time                 25.9     33.0     93.6    340.5    123.2    235.9   0.470
+  hgb_eeg_time+cd0.3           23.9     34.8     98.8    348.4    126.5    242.1   0.465
+  (bins: [0,40) [40,90) [90,300) [300,600] seconds to onset)
+
+Official split: fitted on the 500 train recordings, scored on the 40 test recordings
+  variant                   W-bMAE       D           95% CI    bMAE     MAE
+  constant                   60.74   +0.00 [  +0.0,  +0.0]   171.4   339.4
+  time_table                 60.97   -0.22 [ -16.5,  +9.1]   155.1   297.5
+  hgb_time                   60.52   +0.22 [ -13.7,  +9.5]   154.7   297.8
+  hgb_time+cd0.3             62.12   -1.38 [ -21.0,  +7.6]   159.9   304.1
+  hgb_time+cd0.1             74.16  -13.42 [ -29.0,  -3.7]   173.8   316.6
+  hgb_time+cd0.03            75.31  -14.57 [ -28.2,  -2.9]   172.7   312.7
+  hgb_eeg                    57.40   +3.34 [ -12.2, +15.9]   134.1   254.8
+  hgb_eeg+cd0.3              57.85   +2.89 [ -13.0, +14.6]   137.7   261.7
+  hgb_eeg+cd0.1              62.23   -1.48 [ -16.7, +10.3]   149.0   280.9
+  hgb_eeg+cd0.03             72.83  -12.08 [ -25.7,  -2.0]   172.4   318.5
+  hgb_eeg_time               55.14   +5.60 [ -13.2, +16.2]   129.9   246.6
+  hgb_eeg_time+cd0.3         55.93   +4.81 [ -10.2, +17.2]   133.4   253.1
+  hgb_eeg_time+cd0.1         61.79   -1.05 [ -17.3, +10.7]   145.1   271.0
+  hgb_eeg_time+cd0.03        72.74  -12.00 [ -24.8,  -1.2]   168.0   307.3
+  (reference: organizers' W-bMAE-aware CTNet / REVE experiments reported 57.2 / 55.9 on this test set)

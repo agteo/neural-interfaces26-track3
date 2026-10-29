@@ -128,6 +128,25 @@ Before launching make sure no heavy Track 1 job is running, and expect up to
 organizer's reference is ≈ 60.6 s: within a few seconds is a successful
 reproduction.
 
+## 9. SO-008 — the countdown predictor (next experiment; CPU only)
+
+The scripts are written and smoke-tested; the full run is yours to launch. From
+`2026-competition` with `(.venv)` active:
+
+```powershell
+python scripts\extract_features.py        # only if C:\bch\features\muse_bandpower_v1.npz is missing (36 s)
+python scripts\countdown_experiment.py    # 5 folds x 3 repeats, 5000 bootstrap draws; roughly 15-25 min
+```
+
+It uses the CPU only (no GPU), so it competes with a Track 1 job for CPU time:
+check Task Manager first. It is **not** covered by crash-safe resume (it is not a
+NeuralBench run), but it is short and restarts cleanly. Outputs:
+`experiments\results\SO-008\{report.txt, summary.json, countdown.png}`.
+Then read `report.txt`, replace the preliminary table in
+[SO-008](../experiments/configs/SO-008.md) and
+[explained/004](explained/004-countdown-predictor.md), and tell me. Re-draw the
+figure alone with `python scripts\countdown_experiment.py --figure-only`.
+
 ## If the computer freezes or you have to force a shutdown
 
 Re-run the **identical command**; training continues from the last completed

@@ -13,6 +13,7 @@ table and the log at the end of every working session.
 | [04 Submission playbook](04-submission-playbook.md) | ZIP contract, packaging on Windows, checklist, disclosures |
 | [05 Next-session runbook](05-next-session-runbook.md) | exact commands to run next |
 | [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
+| [explained/](explained/README.md) | plain-language series 001–005: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules |
 
 ## Experiment table
 
@@ -30,6 +31,8 @@ table and the log at the end of every working session.
 
 | SO-006 | Constant 35 s submission (the real floor) | **replayed locally (not uploaded)** | **60.74** (bMAE 171.38, MAE 339.37) | upload candidate; equals the SO-005 reconstruction exactly | [SO-006](../experiments/configs/SO-006.md) |
 | SO-007 | Paired cluster bootstrap: time-only vs best constant | **completed** | CV gain **+4.4 to +4.9 s** (CI ≈ [+2.3, +6.5]); test 40: ≈ 0 (CI ≈ ±12) | gain real on average but fragile (−163 s on early-onset recordings) | [SO-007](../experiments/configs/SO-007.md) |
+
+| SO-008 | Countdown predictor: weighted-L1 boosting on causal EEG band-power features | **scripts built + smoke-tested; full run pending (user)** | smoke CV 50.3–50.6 vs constant 61.99 (gain +11.4 to +11.7 s); test 55.1–57.4 (CI ±15) | EEG carries signal; countdown smoothing does not help; last-40-s precision still open | [SO-008](../experiments/configs/SO-008.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -120,6 +123,15 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   set cannot show it: one early-onset test recording (onset 60 s) costs ≈ 7 s
   there. Recordings with onset ≤ 180 s (1.1%) lose ≈ 163 s each; break-even is
   ≈ 3.7% of the cohort. See [SO-007](../experiments/configs/SO-007.md).
+- SO-008: built `extract_features.py` (band-power features, 36 s for all 540
+  recordings) and `countdown_experiment.py`. Smoke run only (3 folds, 1 repeat):
+  boosting on causal EEG features beats the constant by ≈ +11.4 to +11.7 s in
+  grouped CV (CI ≈ [+8.5, +13.9]), correlation 0.43–0.47 vs 0.14 for EEGNet; test
+  set 55.1–57.4 (CI ±15). Gains are in the 90–600 s range; the last 40 s is worse
+  than the constant; early-onset recordings still lose (−85 to −114 s). Countdown
+  smoothing did not help. Full run left to the user. See [SO-008](../experiments/configs/SO-008.md).
+- Added `docs/explained/` (001–005): plain-language notes on setup, task and
+  metric, baselines and lessons, the countdown predictor, and submissions/rules.
 - Codabench rules read: warm-up 5 submissions/day and 100 total per track, closes
   Sun Nov 1 23:59 CET; sealed Nov 5–21, 1/day and 5 total; top 3 are audited by
   re-running the committed training pipeline (Nov 22–30).
