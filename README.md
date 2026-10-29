@@ -26,6 +26,7 @@ neural-interfaces26-track3/
 │   ├── 04-submission-playbook.md
 │   ├── 05-next-session-runbook.md
 │   ├── 06-crash-recovery.md      what to do after a freeze / forced shutdown
+│   ├── 07-reproducibility-and-script-policy.md   one script per experiment, provenance
 │   └── explained/                plain-language series 001-005 (start here to learn)
 ├── experiments/
 │   ├── README.md                 how experiments are named and recorded
@@ -41,7 +42,10 @@ neural-interfaces26-track3/
     ├── scripts/explore_targets.py       SO-005: targets, metric weights, constants (no EEG)
     ├── scripts/bootstrap_time_only.py   SO-007: paired subject-level bootstrap
     ├── scripts/extract_features.py      band-power features for every window
-    ├── scripts/countdown_experiment.py  SO-008: EEG countdown predictor, grouped CV
+    ├── scripts/countdown_experiment.py  SO-008: EEG countdown predictor, grouped CV (frozen)
+    ├── scripts/provenance.py            records commit + script hashes beside results
+    ├── scripts/record_provenance.py     retroactive, verified provenance for old results
+    ├── scripts/experiments/             ONE SCRIPT PER NEW EXPERIMENT (copy _template.py)
     ├── scripts/check_environment.py
     ├── requirements/core.txt     pinned packages
     ├── neuralbench_config.json   Track 3 NeuralBench config (N_CPUS = 2)

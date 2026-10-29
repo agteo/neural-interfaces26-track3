@@ -13,6 +13,7 @@ table and the log at the end of every working session.
 | [04 Submission playbook](04-submission-playbook.md) | ZIP contract, packaging on Windows, checklist, disclosures |
 | [05 Next-session runbook](05-next-session-runbook.md) | exact commands to run next |
 | [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
+| [07 Reproducibility and script policy](07-reproducibility-and-script-policy.md) | one script per experiment, freeze rule, provenance files, retroactive provenance, checklist |
 | [explained/](explained/README.md) | plain-language series 001–005: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules |
 
 ## Experiment table
@@ -132,6 +133,13 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   smoothing did not help. Full run left to the user. See [SO-008](../experiments/configs/SO-008.md).
 - Added `docs/explained/` (001–005): plain-language notes on setup, task and
   metric, baselines and lessons, the countdown predictor, and submissions/rules.
+- Reproducibility policy ([07](07-reproducibility-and-script-policy.md)): added
+  `provenance.py`, `record_provenance.py`, `scripts/experiments/` with a template
+  (one script per experiment, frozen once reported, refuses to run on uncommitted
+  scripts, writes `provenance.json`). Attached verified provenance to SO-001,
+  SO-005, SO-007 and the SO-008 smoke run; SO-005 re-run reproduces its stored
+  results exactly. The in-progress SO-008 full run uses `countdown_experiment.py`
+  as committed in `a870d2f` (verified); its provenance is attached after it finishes.
 - Codabench rules read: warm-up 5 submissions/day and 100 total per track, closes
   Sun Nov 1 23:59 CET; sealed Nov 5–21, 1/day and 5 total; top 3 are audited by
   re-running the committed training pipeline (Nov 22–30).

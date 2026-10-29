@@ -24,6 +24,9 @@ pre-planned paired comparison).
 | Key config overrides | |
 | Command / script | |
 | Organizer repo commit | `2b53aec91c111f8b5423b6674f096c48cc1a99af` |
+| Script (frozen once reported) | `scripts/experiments/soNNN_name.py` |
+| Our repo commit | (from `provenance.json`; scripts must match this commit) |
+| Provenance file | `experiments/results/SO-NNN/provenance.json` |
 | NeuralBench / torch | 0.4.0 / 2.14.1+cu126 |
 | Hardware | RTX 4060 Ti 16 GB, N_CPUS = 2 |
 | Results dir | |

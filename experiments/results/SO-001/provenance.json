@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "retroactive": true,
+  "recorded_utc": "2026-10-29T08:00:16Z",
+  "claimed_workspace_commit": "aa9c2f74954892b55556d9d53e9e78b079a1f34e",
+  "organizer_commit_now": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
+  "packages_now": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "lightning": "2.6.6",
+    "neuralbench": "0.4.0",
+    "benchopt": "1.10.0",
+    "exca": "0.5.29",
+    "mne": "1.13.2",
+    "braindecode": "1.8.1"
+  },
+  "scripts": [
+    {
+      "path": "run_so001.py",
+      "sha256_on_disk_now": "35fc539f82e8702b001f61c0b3042be0e9f7db984f115e7f583c0150ab78a212",
+      "sha256_at_commit": "35fc539f82e8702b001f61c0b3042be0e9f7db984f115e7f583c0150ab78a212",
+      "verified": true
+    },
+    {
+      "path": "nb.py",
+      "sha256_on_disk_now": "ce0c431fea71c5c7f6928fda2d54114c41bf938b72fdd35e77297d201abc3b16",
+      "sha256_at_commit": "ce0c431fea71c5c7f6928fda2d54114c41bf938b72fdd35e77297d201abc3b16",
+      "verified": true
+    },
+    {
+      "path": "crashsafe.py",
+      "sha256_on_disk_now": "8542c040c7a9e38372c3634b3968fda0559a753952b8362d9a3537fdd4b598d5",
+      "sha256_at_commit": "8542c040c7a9e38372c3634b3968fda0559a753952b8362d9a3537fdd4b598d5",
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "note": "Full EEGNet run launched by the user after this commit; the scripts have not changed since.",
+  "caveat": "verified = the script on disk now equals the copy in the claimed commit; this shows the code version, not when the run happened."
+}

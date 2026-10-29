@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "retroactive": true,
+  "recorded_utc": "2026-10-29T08:00:14Z",
+  "claimed_workspace_commit": "879062e921841140a9cffd9fe5a28244e2ed93a3",
+  "organizer_commit_now": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
+  "packages_now": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "lightning": "2.6.6",
+    "neuralbench": "0.4.0",
+    "benchopt": "1.10.0",
+    "exca": "0.5.29",
+    "mne": "1.13.2",
+    "braindecode": "1.8.1"
+  },
+  "scripts": [
+    {
+      "path": "explore_targets.py",
+      "sha256_on_disk_now": "151d036a47d5b4f5fc8953870c2b217a83a79c967a9eca26b14f153ce35faf91",
+      "sha256_at_commit": "151d036a47d5b4f5fc8953870c2b217a83a79c967a9eca26b14f153ce35faf91",
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "note": "Stored report.txt and constant_sweep.csv were reproduced exactly (0 differing report lines, identical CSV) by re-running explore_targets.py at this commit on 2026-10-29. The original run used the version in 3556fe1, which differs only by a bucket_s argument added later to time_only_table.",
+  "caveat": "verified = the script on disk now equals the copy in the claimed commit; this shows the code version, not when the run happened."
+}

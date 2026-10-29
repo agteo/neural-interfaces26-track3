@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "retroactive": true,
+  "recorded_utc": "2026-10-29T08:00:17Z",
+  "claimed_workspace_commit": "a870d2f993de414ea1fa8a0c3ae7b8d7eaf16d97",
+  "organizer_commit_now": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
+  "packages_now": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "lightning": "2.6.6",
+    "neuralbench": "0.4.0",
+    "benchopt": "1.10.0",
+    "exca": "0.5.29",
+    "mne": "1.13.2",
+    "braindecode": "1.8.1"
+  },
+  "scripts": [
+    {
+      "path": "countdown_experiment.py",
+      "sha256_on_disk_now": "f1663828a33670506c876a13fb269346af72a5f424de5a1a3b73e239c7eb369f",
+      "sha256_at_commit": "f1663828a33670506c876a13fb269346af72a5f424de5a1a3b73e239c7eb369f",
+      "verified": true
+    },
+    {
+      "path": "explore_targets.py",
+      "sha256_on_disk_now": "151d036a47d5b4f5fc8953870c2b217a83a79c967a9eca26b14f153ce35faf91",
+      "sha256_at_commit": "151d036a47d5b4f5fc8953870c2b217a83a79c967a9eca26b14f153ce35faf91",
+      "verified": true
+    },
+    {
+      "path": "bootstrap_time_only.py",
+      "sha256_on_disk_now": "2b8c45abc65360d414db6c5130dbc9165733f83c1c43af01ca758370946f0d07",
+      "sha256_at_commit": "2b8c45abc65360d414db6c5130dbc9165733f83c1c43af01ca758370946f0d07",
+      "verified": true
+    },
+    {
+      "path": "extract_features.py",
+      "sha256_on_disk_now": "d143f6821df9efbd994a9c4b58ef9370f04f73b1ebb9785fa547bd1fca22e1f1",
+      "sha256_at_commit": "d143f6821df9efbd994a9c4b58ef9370f04f73b1ebb9785fa547bd1fca22e1f1",
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "note": "Smoke run (--repeats 1 --folds 3 --boot 300); the scripts on disk were not modified after the last smoke run.",
+  "caveat": "verified = the script on disk now equals the copy in the claimed commit; this shows the code version, not when the run happened."
+}

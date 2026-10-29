@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "retroactive": true,
+  "recorded_utc": "2026-10-29T08:00:15Z",
+  "claimed_workspace_commit": "879062e921841140a9cffd9fe5a28244e2ed93a3",
+  "organizer_commit_now": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
+  "packages_now": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "lightning": "2.6.6",
+    "neuralbench": "0.4.0",
+    "benchopt": "1.10.0",
+    "exca": "0.5.29",
+    "mne": "1.13.2",
+    "braindecode": "1.8.1"
+  },
+  "scripts": [
+    {
+      "path": "bootstrap_time_only.py",
+      "sha256_on_disk_now": "2b8c45abc65360d414db6c5130dbc9165733f83c1c43af01ca758370946f0d07",
+      "sha256_at_commit": "2b8c45abc65360d414db6c5130dbc9165733f83c1c43af01ca758370946f0d07",
+      "verified": true
+    },
+    {
+      "path": "explore_targets.py",
+      "sha256_on_disk_now": "151d036a47d5b4f5fc8953870c2b217a83a79c967a9eca26b14f153ce35faf91",
+      "sha256_at_commit": "151d036a47d5b4f5fc8953870c2b217a83a79c967a9eca26b14f153ce35faf91",
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "note": "Results were produced by the final version of bootstrap_time_only.py, committed unchanged in this commit. Not re-run to verify.",
+  "caveat": "verified = the script on disk now equals the copy in the claimed commit; this shows the code version, not when the run happened."
+}
