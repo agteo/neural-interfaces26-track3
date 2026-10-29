@@ -1,0 +1,32 @@
+SO-010  capacity / regularisation check (EEG-only boosting, SO-008 features and folds)
+540 recordings / 203 subjects / 80975 windows / 105 features; 3 x 5-fold subject-grouped CV; 4 variants; early-onset recordings: 6
+
+PARITY: base CV W-bMAE 50.4278 vs SO-008 EEG-only 50.4278 -> OK
+
+Subject-grouped CV over all recordings (W-bMAE in s; D = gain over the constant, Dbase = gain over `base`; 95% CI from a subject-level bootstrap)
+  variant      W-bMAE       D   Dbase   95% CI of Dbase  D early  fit s
+  base          50.43  +11.56   +0.00         (control)    -94.4     23
+  small_leaf    50.45  +11.54   -0.02   [ -0.22, +0.17]    -95.8     22
+  deeper        51.57  +10.42   -1.14   [ -1.65, -0.65]   -102.5     25
+  longer        50.65  +11.34   -0.22   [ -0.50, +0.04]   -101.5     29
+
+MAE per true-time bin on out-of-fold windows (repeat 0); the hypothesis is about the first two
+  variant        0-40   40-90  90-300  300-600
+  constant       17.2    27.9   156.5    483.1
+  base           25.8    32.3    94.3    349.1
+  small_leaf     25.7    32.1    95.3    349.6
+  deeper         29.7    33.7    88.6    338.2
+  longer         26.7    33.0    91.7    343.6
+
+Official split: fitted on the 500 train recordings, scored on the 40 test recordings
+  constant 35 s: 60.74
+  variant      W-bMAE   Dbase            95% CI    bMAE     MAE
+  base          57.40   +0.00         (control)   134.1   254.8
+  small_leaf    56.11   +1.29   [  -0.1,  +2.9]   134.3   256.6
+  deeper        56.88   +0.53   [  -0.8,  +1.8]   130.4   246.6
+  longer        55.71   +1.70   [  +0.6,  +3.0]   131.9   251.1
+
+Decision rule (SO-010 record): adopt a variant only if (a) the CI of Dbase excludes 0, (b) MAE improves in the 0-40 and 40-90 s bins, (c) early-onset loss is not >20 s worse than base
+  small_leaf  (a) no   (b) yes  (c) yes  -> do not adopt
+  deeper      (a) no   (b) no   (c) yes  -> do not adopt
+  longer      (a) no   (b) no   (c) yes  -> do not adopt

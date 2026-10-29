@@ -38,7 +38,7 @@ table and the log at the end of every working session.
 
 | SO-009 | Streaming Codabench submission of the SO-008 EEG model (numpy trees, no scikit-learn) | **built + validated; not uploaded** | replay **57.4037** = offline (bMAE 134.15, MAE 254.76); 49 s | ready to upload; expected Codabench warm-up ≈ 57.4 | [SO-009](../experiments/configs/SO-009.md) |
 
-| SO-010 | Capacity / regularisation check of the EEG boosting model (is the weak last-90-s precision a capacity problem?) | **scripts built; the user runs `--test` and then the full run** | pending (no result yet) | decision rule written in the record | [SO-010](../experiments/configs/SO-010.md) |
+| SO-010 | Capacity / regularisation check of the EEG boosting model (is the weak last-90-s precision a capacity problem?) | **completed (full run)** | grouped CV `base` 50.43 (parity OK); variants 50.45 / 51.57 / 50.65; none better | hypothesis rejected: capacity is not the limit; keep SO-008 settings | [SO-010](../experiments/configs/SO-010.md) |
 
 | SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **planned; decision recorded, no script yet** | pending | gate and decision rule written in the record | [SO-011](../experiments/configs/SO-011.md) |
 
@@ -194,6 +194,12 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   last-90-s weakness is a capacity/regularisation problem; control `base` = SO-008 settings;
   variants `small_leaf`, `deeper`, `longer`; decision rule fixed in advance), script
   `so010_capacity_check.py`. The user launches the full run after the scripts are committed.
+- **SO-010 full run completed; hypothesis rejected.** Parity with SO-008 exact (50.4278).
+  No variant beat `base` in grouped CV (`small_leaf` −0.02, `longer` −0.22, `deeper`
+  −1.14 with a CI excluding zero on the wrong side). More capacity improves the 90–600 s
+  bins but worsens the last 90 s. `longer` looks better on the 40-recording split
+  (+1.70) but that contradicts the CV and is not used. Provenance verified at `311a370`.
+  Next: SO-011. See [SO-010](../experiments/configs/SO-010.md).
 - **Decision: teacher-student distillation is the next direction (SO-011).** Compared
   RL environments, speed-only distillation and privileged-information distillation.
   Adopted the last: a non-causal teacher (sees future windows, training only) labels
