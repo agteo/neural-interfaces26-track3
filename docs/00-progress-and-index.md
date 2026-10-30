@@ -47,7 +47,7 @@ table and the log at the end of every working session.
 
 | SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 features | **planned; record only, no scripts; waits for SO-011 and SO-012** | pending | decision rule and feasibility check written in the record | [SO-013](../experiments/configs/SO-013.md) |
 
-| SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **record + script written; the user runs `--test`, commit, then the full run** | pending (expected replay = offline 55.1370) | four-check rule in the record; whether to spend a sealed upload is decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
+| SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,

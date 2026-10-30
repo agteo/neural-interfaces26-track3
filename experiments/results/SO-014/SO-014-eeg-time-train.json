@@ -1,0 +1,24 @@
+{
+  "tag": "SO-009-eeg-time-train",
+  "feature_set": "eeg_time",
+  "train_on": "train",
+  "offline_test_wbmae": 55.1369523581558,
+  "so008_reference_wbmae": 55.1369523581558,
+  "tree_max_abs_diff": 0.0,
+  "stream_feature_max_abs_diff": 4.76837158203125e-07,
+  "stream_prediction_max_abs_diff": 1.5136308604724036e-05,
+  "ms_per_window": 1.1850415492817756,
+  "equivalence_recordings": [
+    3,
+    19,
+    39,
+    64,
+    0,
+    1,
+    126,
+    83
+  ],
+  "contract_ok": true,
+  "zip": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\submissions\\SO-014-eeg-time-train.zip",
+  "zip_kb": 61.3
+}

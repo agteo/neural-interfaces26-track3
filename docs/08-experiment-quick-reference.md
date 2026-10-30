@@ -40,6 +40,6 @@ setup, decision rule and interpretation. Plain-language background is in
 | SO-010 | capacity / regularisation check of the EEG boosting model | `run.py so010 --test`, then `run.py so010` | pending | [SO-010](../experiments/configs/SO-010.md) |
 
 **Next number: SO-015.** (SO-013, frozen REVE embeddings, is a record only; SO-014, the
-EEG + time streaming package, is written and waits for its `--test`.) Copy
+EEG + time streaming package, is done: replay 55.1370 = offline.) Copy
 `scripts\_template_experiment.py` to `scripts\so015_<name>.py` and write
 `experiments\configs\SO-015.md` first.
