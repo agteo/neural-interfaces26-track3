@@ -1,0 +1,92 @@
+SO-016  richer per-window features added to the SO-008 EEG + time model
+540 recordings / 203 subjects / 80975 windows; 3 x 5-fold CV per protocol; new blocks: finebands 45 cols, shape 30 cols, burst 15 cols, hemi 30 cols (120 total); NaN share of the new features 0.00%
+  repeat 1/3 protocol U fold 1/5 (255 s)
+  repeat 1/3 protocol U fold 2/5 (524 s)
+  repeat 1/3 protocol U fold 3/5 (793 s)
+  repeat 1/3 protocol U fold 4/5 (1033 s)
+  repeat 1/3 protocol U fold 5/5 (1317 s)
+  repeat 1/3 protocol S fold 1/5 (1548 s)
+  repeat 1/3 protocol S fold 2/5 (1760 s)
+  repeat 1/3 protocol S fold 3/5 (1963 s)
+  repeat 1/3 protocol S fold 4/5 (2163 s)
+  repeat 1/3 protocol S fold 5/5 (2364 s)
+  repeat 2/3 protocol U fold 1/5 (2562 s)
+  repeat 2/3 protocol U fold 2/5 (2775 s)
+  repeat 2/3 protocol U fold 3/5 (2970 s)
+  repeat 2/3 protocol U fold 4/5 (3170 s)
+  repeat 2/3 protocol U fold 5/5 (3366 s)
+  repeat 2/3 protocol S fold 1/5 (3570 s)
+  repeat 2/3 protocol S fold 2/5 (3770 s)
+  repeat 2/3 protocol S fold 3/5 (3972 s)
+  repeat 2/3 protocol S fold 4/5 (4170 s)
+  repeat 2/3 protocol S fold 5/5 (4381 s)
+  repeat 3/3 protocol U fold 1/5 (4578 s)
+  repeat 3/3 protocol U fold 2/5 (4776 s)
+  repeat 3/3 protocol U fold 3/5 (4971 s)
+  repeat 3/3 protocol U fold 4/5 (5173 s)
+  repeat 3/3 protocol U fold 5/5 (5378 s)
+  repeat 3/3 protocol S fold 1/5 (5579 s)
+  repeat 3/3 protocol S fold 2/5 (5778 s)
+  repeat 3/3 protocol S fold 3/5 (5978 s)
+  repeat 3/3 protocol S fold 4/5 (6179 s)
+  repeat 3/3 protocol S fold 5/5 (6379 s)
+PARITY control unseen (SO-008): 50.0169 vs 50.0169 -> OK
+PARITY control unseen (SO-012): 50.0169 vs 50.0169 -> OK
+PARITY control seen: 47.8151 vs 47.8151 -> OK
+PARITY control macro: 48.9160 vs 48.9160 -> OK
+
+W-bMAE in seconds (lower is better)
+  variant               cols   unseen     seen    macro
+  constant                 0    61.99    61.99    61.99
+  eeg_time               107    50.02    47.82    48.92
+  eeg_time_finebands     152    49.90    47.52    48.71
+  eeg_time_shape         137    49.29    47.35    48.32
+  eeg_time_burst         122    49.51    47.66    48.58
+  eeg_time_hemi          137    50.75    48.15    49.45
+  eeg_time_extra         227    48.93    46.94    47.94
+  extra_only             122    49.60    47.91    48.76
+
+Gain over the best constant (s; positive = better), 95% sleeper-level bootstrap CI
+  variant                              unseen                   seen                  macro
+  eeg_time             +11.98 [ +9.19,+14.40] +14.18 [+11.82,+16.25] +13.08 [+10.56,+15.26]
+  eeg_time_finebands   +12.09 [ +9.35,+14.51] +14.47 [+12.13,+16.53] +13.28 [+10.78,+15.44]
+  eeg_time_shape       +12.70 [ +9.95,+15.14] +14.65 [+12.26,+16.71] +13.68 [+11.19,+15.86]
+  eeg_time_burst       +12.49 [ +9.72,+14.87] +14.33 [+11.98,+16.41] +13.41 [+10.94,+15.59]
+  eeg_time_hemi        +11.25 [ +8.35,+13.76] +13.85 [+11.54,+15.92] +12.55 [ +9.99,+14.80]
+  eeg_time_extra       +13.06 [+10.27,+15.47] +15.05 [+12.64,+17.10] +14.06 [+11.56,+16.24]
+  extra_only           +12.39 [ +9.73,+14.72] +14.08 [+11.65,+16.19] +13.24 [+10.74,+15.34]
+
+Gain over the control `eeg_time` (s; positive = the new features help). Single blocks: the family-wise macro interval (4 comparisons) is the last column.
+  variant                              unseen                   seen                  macro   macro, family-wise CI
+  eeg_time_finebands    +0.11 [ -0.20, +0.44]  +0.29 [ -0.00, +0.58]  +0.20 [ -0.05, +0.46]   [ -0.12, +0.53]
+  eeg_time_shape        +0.73 [ +0.17, +1.29]  +0.47 [ -0.05, +0.99]  +0.60 [ +0.09, +1.11]   [ -0.06, +1.25]
+  eeg_time_burst        +0.51 [ +0.00, +1.04]  +0.15 [ -0.24, +0.54]  +0.33 [ -0.08, +0.74]   [ -0.22, +0.84]
+  eeg_time_hemi         -0.73 [ -1.17, -0.30]  -0.33 [ -0.78, +0.09]  -0.53 [ -0.91, -0.17]   [ -1.02, -0.07]
+  eeg_time_extra        +1.09 [ +0.40, +1.75]  +0.87 [ +0.29, +1.44]  +0.98 [ +0.39, +1.56]
+  extra_only            +0.42 [ -0.78, +1.66]  -0.10 [ -0.98, +0.75]  +0.16 [ -0.83, +1.13]
+
+Early-onset recordings (onset <= 180 s): W-bMAE change vs the control (s; positive = worse)
+  eeg_time_finebands   unseen  -3.07  seen  -2.42  mean  -2.75
+  eeg_time_shape       unseen  +4.35  seen  -3.66  mean  +0.34
+  eeg_time_burst       unseen  -9.55  seen -13.56  mean -11.55
+  eeg_time_hemi        unseen  +5.34  seen  -4.93  mean  +0.20
+  eeg_time_extra       unseen -14.70  seen -17.99  mean -16.35
+  extra_only           unseen  -6.36  seen -16.84  mean -11.60
+
+MAE per true-time bin (s), mean of the two protocols
+  variant                  [0,40)    [40,90)   [90,300)  [300,600]
+  constant                   17.2       27.9      156.4      483.3
+  eeg_time                   23.6       31.1       94.5      343.3
+  eeg_time_finebands         23.6       30.7       93.9      344.0
+  eeg_time_shape             23.0       31.5       92.0      343.4
+  eeg_time_burst             23.7       31.1       92.9      339.6
+  eeg_time_hemi              24.6       31.6       93.7      343.8
+  eeg_time_extra             23.5       30.9       89.9      339.3
+  extra_only                 24.4       31.3       91.5      339.4
+
+Decision rule on eeg_time_extra (SO-016 record; check 5, streaming cost, is measured at packaging)
+  bin gains (s) [0,40) +0.10, [40,90) +0.23
+  PASS  1 macro gain over control, CI above 0
+  PASS  2 neither group hurt (CI not entirely below 0)
+  PASS  3 error in [0,40) and [40,90) improves
+  PASS  4 early-onset loss not more than 20 s worse
