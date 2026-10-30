@@ -40,7 +40,11 @@ table and the log at the end of every working session.
 
 | SO-010 | Capacity / regularisation check of the EEG boosting model (is the weak last-90-s precision a capacity problem?) | **completed (full run)** | grouped CV `base` 50.43 (parity OK); variants 50.45 / 51.57 / 50.65; none better | hypothesis rejected: capacity is not the limit; keep SO-008 settings | [SO-010](../experiments/configs/SO-010.md) |
 
-| SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **script written; the user runs `--test`, then commit, then the full run** | pending | gate and decision rule written in the record | [SO-011](../experiments/configs/SO-011.md) |
+| SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **completed (full run)** | teacher 43.64 (non-causal) vs base 50.43; students 51.43 / 52.87 | gate passed, both students worse than base: hypothesis rejected | [SO-011](../experiments/configs/SO-011.md) |
+
+| SO-012 | Seen / unseen sleepers: sealed-style macro-average of the SO-008 models (adds a recording-grouped CV for the seen half) | **record + script written; waits for SO-011 to finish, then `--test`, commit, full run** | pending | decision rule written in the record | [SO-012](../experiments/configs/SO-012.md) |
+
+| SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 features | **planned; record only, no scripts; waits for SO-011 and SO-012** | pending | decision rule and feasibility check written in the record | [SO-013](../experiments/configs/SO-013.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -208,6 +212,28 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   observations); speed-only distillation deferred (fits ≈ 30 s, inference 1.4 ms, so
   speed is not the bottleneck). Gate: the teacher must beat the SO-008 base by ≥ 5 s in
   grouped CV, otherwise stop. Runs after SO-010. See [SO-011](../experiments/configs/SO-011.md).
+- **SO-011 full run completed; hypothesis rejected.** Parity exact (50.4278). The gate
+  passed (non-causal teacher 43.64 vs base 50.43, +6.79 s) but the causal students were
+  worse than `base` in grouped CV (−1.00 and −2.44, intervals below zero); the teacher's
+  advantage comes from future context and does not transfer. Provenance verified at
+  `e6df763`. See [SO-011](../experiments/configs/SO-011.md).
+- **Direction agreed:** SO-012 (seen/unseen) then SO-013 (frozen REVE embeddings), then
+  discuss options again. The user does not want to drop distillation entirely: revisit it after
+  SO-013 (for example a teacher with the same inputs as the student, or distillation into a
+  causal sequence model, since SO-011's teacher gained from future context that a causal
+  student cannot use). SO-012 `--test` passed (seen protocol: 490 held-out recordings from
+  153 sleepers; preview numbers only).
+- **Rules re-read from the primary source** (the Codabench page sources in the organizer repo:
+  `codabench/pages/terms.md`, `scientific_faq_sleep.md`, `competition_sleep.md`). The sealed
+  score is the macro-average of seen-sleeper and unseen-sleeper W-bMAE; the warm-up test is
+  seen-only and "indicative only" (the organizers warn about overlap and leakage), so the
+  near-zero warm-up leaderboard scores (seen 2026-10-30) are not a target. External public
+  data is allowed if declared (Rule 4); evaluation is 60 min on one A100 (Rule 5); the
+  model gets no subject or recording identifiers. Recorded in
+  [explained/005](explained/005-submission-and-rules.md).
+- **SO-012 planned** (record and script written, not run): seen/unseen evaluation of the
+  SO-008 models, because our subject-grouped CV measures only the unseen half. Waits for
+  SO-011 to finish; nothing was synced or committed while SO-011 is running.
 - Codabench rules read: warm-up 5 submissions/day and 100 total per track, closes
   Sun Nov 1 23:59 CET; sealed Nov 5–21, 1/day and 5 total; top 3 are audited by
   re-running the committed training pipeline (Nov 22–30).

@@ -57,6 +57,9 @@ REGISTRY: dict[int, dict] = {
     11: dict(title="Teacher-student distillation of the countdown predictor",
              script="so011_teacher_student.py", prereq="so008_extract_features.py",
              test_args=["--test"]),
+    12: dict(title="Seen / unseen sleepers: sealed-style macro-average of the SO-008 models",
+             script="so012_seen_unseen.py", prereq="so008_extract_features.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {

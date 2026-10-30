@@ -31,7 +31,31 @@ and evaluation must finish within 60 minutes on one A100.
 | What ranks | only the best eligible *sealed* score; warm-up never counts |
 | Audit | after Nov 21 the top three teams' training pipelines are re-run from the committed configuration and rescored; results must fall within ±2σ |
 | Disclosure | declare every external dataset and a compute estimate in the method description |
-| Data | public datasets allowed if their terms permit it; the sealed test split and closed clinical data are not |
+| Data (Rule 4) | public datasets (NSRR under an active licence, other public sleep data) are allowed if their original terms permit competition use; the sealed test split and non-permitted closed clinical data are not. Training data is "suggested to stay within the track" |
+| Compute (Rule 5) | training compute uncapped; the evaluation pass must finish within **60 minutes on one A100**; 15 GB of submission storage per profile |
+| Cheating (Rule 6) | using non-permitted clinical data, accessing the sealed split, or modifying the scoring harness: immediate disqualification. Memorising public labels is not named |
+| After the audit (Rule 8) | winners that pass the audit also need a method description, training and inference code, and pre-training disclosures (announced at the NeurIPS workshop, Dec 11–12) |
+
+Source: the Codabench pages in the organizer repo (`codabench/pages/terms.md`,
+`scientific_faq_sleep.md`, `competition_sleep.md`), read 2026-10-30. The Codabench site
+itself could not be fetched (JavaScript page).
+
+## What the sealed score is (and why the warm-up leaderboard does not predict it)
+
+- Sealed W-bMAE is computed **separately for seen sleepers** (new recordings from people
+  present in the public training data) **and unseen sleepers**, then **macro-averaged**:
+  each group counts equally.
+- The warm-up test is **seen only**: every one of its 40 participants is in the 500
+  training recordings. The organizers warn that "training overlap, overfitting, or leakage
+  is possible" and that "warm-up scores are indicative only". Near-zero warm-up leaderboard
+  scores (seen 2026-10-30) are consistent with overfitting the public data; we cannot see
+  how they were obtained and do not rely on that.
+- Our grouped cross-validation holds out whole *subjects*, so it measures only the unseen
+  half. SO-012 adds the seen half.
+- The model receives only the EEG tensor: no subject or recording identifiers, no recording
+  length. The number of windows received so far (elapsed time) is explicitly valid causal
+  context; our time features use only that.
+- Sealed logs and prediction files are hidden, so validate packaging locally and in warm-up.
 
 Two consequences: the 100 warm-up uploads are cheap, so use them to debug
 packaging; the 5 sealed uploads are scarce, so only use them on models validated
@@ -81,4 +105,7 @@ The result row (W-bMAE, bMAE, MAE) is written under `tracks\sleep_onset\outputs\
 - The experiment record (`experiments/configs/`) states exactly which files and
   checkpoint were packaged.
 - For a sealed upload: the model beat the constant under grouped cross-validation
-  with a bootstrap interval that excludes zero, not just on the public test.
+  with a bootstrap interval that excludes zero, not just on the public test. From SO-012
+  on, the check is the seen/unseen macro-average, not only the subject-grouped score.
+- Any external corpus or pretrained model used for training is declared (with a compute
+  estimate) in the method description; keep a running list in the experiment records.
