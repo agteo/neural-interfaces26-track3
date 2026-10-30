@@ -22,14 +22,19 @@ that SO-016 imports.
 Usage (after so008_extract_features.py), from 2026-competition, .venv active:
     python scripts/run.py so015 --test        # tiny settings, a few minutes
     python scripts/run.py so015               # CPU only; about 3 h (estimate: 17 variants x 30 fits)
+
+Crash-safe: every finished fold is saved under C:\\bch\\resume\\<fingerprint>; after a freeze or
+shutdown run the identical command again and it continues (see ``cv_scores``, docs/06).
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -47,6 +52,7 @@ from so008_extract_features import default_feature_path  # noqa: E402
 from so012_seen_unseen import PARAMS, seen_folds  # noqa: E402
 
 TEST_ROOT = Path(os.environ.get("BENCHOPT_DATA_HOME", r"C:\bch")) / "tests"
+RESUME_ROOT = TEST_ROOT.parent / "resume"  # saved folds of interrupted runs (docs/06)
 FAST = {"step": 1, "iter_cap": None}  # `--test` shrinks the training cost only
 SUFFIX = re.compile(r"(_ema30_minus_ema120|_minus_baseline|_ema120|_ema30)$")
 BANDS = ("delta", "theta", "alpha", "sigma", "beta")
@@ -87,14 +93,61 @@ def load_setup(data, features) -> SimpleNamespace:
         bin_idx=np.digitize(y, EDGES[1:-1]), grid=np.arange(0.0, CAP_S + 1.0))
 
 
-def cv_scores(S, inputs: dict, repeats: int, folds: int, seed: int, say) -> SimpleNamespace:
-    """Both protocols for every variant in ``inputs`` (name -> matrix) and the best constant."""
+def resume_key(S, inputs: dict, repeats: int, folds: int, seed: int) -> str:
+    """Fingerprint of everything a saved fold depends on; any change gives a new cache folder."""
+    h = hashlib.blake2b(digest_size=8)
+    h.update(repr((repeats, folds, seed, sorted(PARAMS.items()), FAST["step"], FAST["iter_cap"])).encode())
+    for arr in (S.y, S.w, S.rec, S.subject_idx):
+        h.update(np.ascontiguousarray(arr).data)
+    for v, X in inputs.items():
+        h.update(v.encode())
+        h.update(repr(X.shape).encode())
+        h.update(np.ascontiguousarray(X).data)
+    return h.hexdigest()
+
+
+def load_chunk(path: Path, keys: list[str], n: int) -> dict | None:
+    """A saved fold, or None if it is missing, unreadable (killed mid-write) or the wrong shape."""
+    try:
+        with np.load(path, allow_pickle=False) as z:
+            chunk = {k: z[k] for k in keys}
+    except Exception:
+        return None
+    return chunk if all(len(a) == n for a in chunk.values()) else None
+
+
+def save_chunk(path: Path, chunk: dict) -> None:
+    tmp = path.with_name(path.stem + ".tmp.npz")  # temp file + atomic rename: a kill cannot corrupt a saved fold
+    np.savez(tmp, **chunk)
+    os.replace(tmp, path)
+
+
+def clear_resume(res) -> None:
+    """Delete the resume cache once the report is written (so a finished run cannot be reused by mistake)."""
+    if getattr(res, "resume_dir", None) is not None:
+        shutil.rmtree(res.resume_dir, ignore_errors=True)
+
+
+def cv_scores(S, inputs: dict, repeats: int, folds: int, seed: int, say, resume: bool = True) -> SimpleNamespace:
+    """Both protocols for every variant in ``inputs`` (name -> matrix) and the best constant.
+
+    Crash-safe: after every (repeat, protocol, fold) the predictions of all variants are saved to
+    ``RESUME_ROOT/<fingerprint>/``. Re-running the identical command skips the saved folds and gives
+    the same numbers as an uninterrupted run (the fold streams are drawn exactly as before). At most
+    one fold of work (all variants) is lost to a freeze. Call ``clear_resume(res)`` after the report."""
     sweep = np.stack([S.scorer.per_recording(np.full_like(S.y, c)) for c in S.grid])
     rng_u = np.random.default_rng(seed)         # exactly SO-008's fold stream
     rng_s = np.random.default_rng([seed, 12])   # SO-012's seen-protocol folds
     keys = list(inputs) + ["constant"]
     sc = {p: {v: np.zeros((repeats, S.n_rec)) for v in keys} for p in "US"}
     bin_err = {p: {v: np.zeros(4) for v in keys} for p in "US"}
+    cache = None
+    if resume:
+        cache = RESUME_ROOT / resume_key(S, inputs, repeats, folds, seed)
+        cache.mkdir(parents=True, exist_ok=True)
+        done = len(list(cache.glob("r*_f*.npz"))) - len(list(cache.glob("*.tmp.npz")))
+        say(f"resume cache {cache}: {done} of {repeats * 2 * folds} folds already saved "
+            "(re-run the same command after a freeze to continue)")
     started = time.time()
     for rep in range(repeats):
         fold_of_subject = np.empty(S.n_sub, int)
@@ -107,11 +160,20 @@ def cv_scores(S, inputs: dict, repeats: int, folds: int, seed: int, say) -> Simp
             for k in range(folds):
                 te_rec = fold == k
                 tr_w, te_w = (~te_rec)[S.rec], te_rec[S.rec]
-                oof["constant"][te_w] = S.grid[sweep[:, ~te_rec].mean(1).argmin()]
-                for v, X in inputs.items():
-                    oof[v][te_w] = fit_predict(X, S.y, S.w, tr_w, te_w, seed + rep)
+                n_te = int(te_w.sum())
+                path = cache / f"r{rep}_{proto}_f{k}.npz" if cache is not None else None
+                chunk = load_chunk(path, keys, n_te) if path is not None else None
+                cached = chunk is not None
+                if chunk is None:
+                    chunk = {"constant": np.full(n_te, S.grid[sweep[:, ~te_rec].mean(1).argmin()])}
+                    for v, X in inputs.items():
+                        chunk[v] = fit_predict(X, S.y, S.w, tr_w, te_w, seed + rep)
+                    if path is not None:
+                        save_chunk(path, chunk)
+                for v in keys:
+                    oof[v][te_w] = chunk[v]
                 say(f"  repeat {rep + 1}/{repeats} protocol {proto} fold {k + 1}/{folds} "
-                    f"({time.time() - started:.0f} s)")
+                    f"({time.time() - started:.0f} s){'  [from resume cache]' if cached else ''}")
             held = np.ones(len(S.y), bool) if proto == "U" else S.eligible[S.rec]
             for v in keys:
                 sc[proto][v][rep] = S.scorer.per_recording(oof[v])
@@ -119,7 +181,7 @@ def cv_scores(S, inputs: dict, repeats: int, folds: int, seed: int, say) -> Simp
                 bin_err[proto][v] += np.array([err[held & (S.bin_idx == b)].mean() for b in range(4)])
     mean = {p: {v: s.mean(0) for v, s in d.items()} for p, d in sc.items()}
     bins = {p: {v: b / repeats for v, b in d.items()} for p, d in bin_err.items()}
-    return SimpleNamespace(mean=mean, bins=bins)
+    return SimpleNamespace(mean=mean, bins=bins, resume_dir=cache)
 
 
 def make_boot(S, n_boot: int, seed: int):
@@ -308,6 +370,7 @@ def main() -> None:
         say(f"figure skipped ({error!r})")
     write_provenance(args.out, extra={"features": args.features, "seed": args.seed})
     say(f"outputs: {args.out}")
+    clear_resume(res)
 
 
 def make_figure(path, summary, drops) -> None:

@@ -25,6 +25,13 @@ first test modes took 10-20 minutes because they still fitted every variant):
 - if the expensive part is an input cache (embeddings, features), let the test build a *tiny*
   cache (a few recordings) instead of loading the full one, where the code allows it.
 
+**Long runs must resume after a freeze or shutdown.** Any script that takes more than a few
+minutes saves each finished unit of work (a variant, a fold) atomically, keyed by a fingerprint
+of its settings, and skips saved units when the identical command is run again
+([06](06-crash-recovery.md)). The cross-validation harness `cv_scores` in
+`so015_feature_ablation.py` does this per fold; use it, or copy the pattern. The `--test` for such
+a script should include an interrupt-and-resume check (Ctrl+C partway, run again, same numbers).
+
 Accepted forms: `so008`, `SO-008`, `008`, `8`. New experiment scripts in
 `scripts/` named `soNNN_name.py` are picked up automatically. Every experiment
 script carries its number in the file name (`scripts/so008_countdown_experiment.py`);
