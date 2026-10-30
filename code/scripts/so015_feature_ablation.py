@@ -215,12 +215,13 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=33)
     parser.add_argument("--allow-uncommitted", action="store_true")
     parser.add_argument("--test", action="store_true",
-                        help="quick check: 1 repeat x 3 folds, 300 bootstrap draws, every 4th training "
-                        "window, at most 30 trees; output in C:\\bch\\tests\\SO-015, uncommitted allowed")
+                        help="quick check (a few minutes): 1 repeat x 2 folds, 100 bootstrap draws, every 8th "
+                        "training window, at most 10 trees, only 5 of the 17 variants; output in "
+                        "C:\\bch\\tests\\SO-015, uncommitted allowed")
     args = parser.parse_args()
     if args.test:
-        args.repeats, args.folds, args.boot = 1, 3, 300
-        FAST.update(step=4, iter_cap=30)
+        args.repeats, args.folds, args.boot = 1, 2, 100
+        FAST.update(step=8, iter_cap=10)
         args.out = TEST_ROOT / "SO-015"
         args.allow_uncommitted = True
         print(f"TEST MODE: output goes to {args.out}; this checks that the script runs, "
@@ -249,6 +250,9 @@ def main() -> None:
     inputs["raw_ema30"] = np.concatenate([S.X_eeg[:, raw | ema30], S.X_time], axis=1)
     kind.update(only_raw="keep", raw_ema30="keep")
 
+    if args.test:
+        keep = {"eeg_time", "drop_ema120", "drop_frontal", "drop_sigma", "only_raw"}
+        inputs = {v: X for v, X in inputs.items() if v in keep}
     say("SO-015  feature-family ablation of the SO-008 EEG + time model")
     say(f"{S.n_rec} recordings / {S.n_sub} subjects / {len(S.y)} windows; {args.repeats} x {args.folds}-fold CV "
         f"per protocol; {len(inputs)} variants")
@@ -278,7 +282,7 @@ def main() -> None:
         "family helps, negative = it carries information)")
     say(f"  {'variant':18s} {'unseen':>22s} {'seen':>22s} {'macro':>22s}   macro, family-wise CI "
         f"({len(drops)} drops)")
-    for v in drops + ["only_raw", "raw_ema30"]:
+    for v in drops + [k for k in ("only_raw", "raw_ema30") if k in inputs]:
         m = len(drops) if kind[v] == "drop" else 1
         r = boot(mean["U"]["eeg_time"] - mean["U"][v], mean["S"]["eeg_time"] - mean["S"][v], m)
         summary["gain_over_control"][v] = r

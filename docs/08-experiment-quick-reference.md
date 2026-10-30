@@ -13,6 +13,18 @@ python scripts\run.py so008 --test    # quick check first: tiny settings, output
 `--test` never writes to `experiments\results` and allows uncommitted scripts; its numbers
 are not results. SO-000 and SO-001 have no test mode.
 
+**Keep `--test` quick (a few minutes).** Its job is to prove that the script runs end to end
+(files found, shapes line up, report and figure written), not to estimate anything. A test that
+takes as long as a small experiment is not a test. Rules of thumb, from SO-015 and SO-016 (whose
+first test modes took 10-20 minutes because they still fitted every variant):
+
+- cut the *number of fits*, which is what costs time: 1 repeat, 2 folds, only a few variants (the
+  control plus one of each kind), every 8th training window, a handful of trees;
+- keep at least one variant of every code path (each kind of variant, each branch the full run takes);
+- print the work size first (variants x folds x protocols) so a slow test is easy to spot;
+- if the expensive part is an input cache (embeddings, features), let the test build a *tiny*
+  cache (a few recordings) instead of loading the full one, where the code allows it.
+
 Accepted forms: `so008`, `SO-008`, `008`, `8`. New experiment scripts in
 `scripts/` named `soNNN_name.py` are picked up automatically. Every experiment
 script carries its number in the file name (`scripts/so008_countdown_experiment.py`);
