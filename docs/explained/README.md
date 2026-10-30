@@ -9,6 +9,7 @@ A narrative companion to the working notes in `docs/00`–`06`. Read in order:
 | 003 | [Baselines and lessons](003-baselines-and-lessons.md) | SO-000 to SO-007, in order, and what each taught us |
 | 004 | [The countdown predictor](004-countdown-predictor.md) | the EEG-based model, its early results, its caveats, how to run it |
 | 005 | [Submissions and rules](005-submission-and-rules.md) | the ZIP contract, quotas, the audit, what to upload and when |
+| 006 | [Evaluation protocols and glossary](006-evaluation-protocols-and-glossary.md) | folds, repeats, protocols U and S, the bootstrap, and a glossary of acronyms (PCA, EMA, CV, HGB, ...) |
 
 For the exact numbers and decisions per experiment, see
 `experiments/configs/` and the status table in

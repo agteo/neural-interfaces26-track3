@@ -16,7 +16,7 @@ table and the log at the end of every working session.
 | [08 Experiment quick reference](08-experiment-quick-reference.md) | refer to experiments by number; `run.py list / show / soNNN` |
 | [07 Reproducibility and script policy](07-reproducibility-and-script-policy.md) | one script per experiment, freeze rule, provenance files, retroactive provenance, checklist |
 | [09 Retro: teacher-student distillation](09-retro-teacher-student-distillation.md) | what went wrong in the SO-011 setup, a checklist for the next attempt, what is still open |
-| [explained/](explained/README.md) | plain-language series 001–005: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules |
+| [explained/](explained/README.md) | plain-language series 001–006: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules, evaluation protocols and glossary |
 
 ## Experiment table
 
@@ -262,3 +262,5 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   wall-clock time), not a documented definition. SO-013 scripts written
   (`so013_extract_reve.py`, GPU one-off with a position-bank channel check and B=1 timing;
   `so013_reve_boosting.py`, CPU) and registered in `run.py`; nothing run yet.
+- Added [explained/006](explained/006-evaluation-protocols-and-glossary.md): folds, repeats,
+  protocols U and S, the sleeper-level bootstrap and an acronym glossary.
