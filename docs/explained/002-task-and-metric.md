@@ -69,12 +69,34 @@ predicting low.
 This is why "60" is the number to beat, and why reference models near 60 have
 learned almost nothing (see [003](003-baselines-and-lessons.md)).
 
-## Three related numbers you will see
+## The four columns you will see (leaderboard and Benchopt replay)
 
-- **W-bMAE** (`wbmae_stream_mean`): the ranking metric above.
-- **bMAE**: the same bins without weights, pooled over windows.
-- **MAE**: plain mean absolute error over all windows. Reported to diagnose
-  models; it is not what ranks.
+All are computed from the same predictions, all in seconds, and lower is better. For each
+5 s window the error is `|prediction - true countdown|`, where the true countdown is
+`first_N2 - t`, clipped to 0-600 s.
+
+| Column | What it is | Why it matters here |
+|---|---|---|
+| **MAE** | plain mean of the errors over all windows | dominated by the many far-from-onset windows (true countdown 300-600 s, half of all windows); a diagnostic, not the ranking |
+| **bMAE** | MAE inside each true-time bin ([0,40), [40,90), [90,300), [300,600] s), then the non-empty bins averaged with **equal** weight | stops the far-from-onset windows from swamping the near-onset ones |
+| **W-bMAE** | the same bins combined with weights **10, 5, 3, 1**, per recording, then averaged over recordings | **the ranking metric**; the last 40 s carry 53% of it |
+| **Duration** | wall-clock time Codabench took to run the submission on the test set | not a score; the cap is 60 min on one A100 |
+
+The columns differ a lot for the same model because the weights favour the near-onset bins,
+where the model is relatively good, while the far bins have errors of hundreds of seconds.
+SO-014 example: W-bMAE 55.14, bMAE 129.86, MAE 246.61. A lower MAE does not mean a lower
+W-bMAE (a constant 300 s has a better MAE than a constant 35 s but a far worse W-bMAE).
+
+**Duration is an inference, not a documented fact.** It is not defined in our scripts or the
+rules we recorded; the reading "evaluation wall-clock time" fits the numbers: SO-014 took
+**26.63 s** on Codabench, against about 49 s for our own SO-009 Benchopt replay (startup
+included) and about 1.2 ms of model time per window. If the leaderboard page defines it
+differently, trust that page.
+
+**Codabench matched our local replay exactly** (SO-014 warm-up upload, 2026-10-30): W-bMAE
+55.14, bMAE 129.86, MAE 246.61, identical to the Benchopt replay. The worker's numerics,
+the streaming path and the time features therefore behave as offline. The public score is
+still the seen-only, 40-recording, noisy test; the sealed macro-average decides.
 
 ## Why the public test set is a weak judge
 

@@ -47,7 +47,7 @@ table and the log at the end of every working session.
 
 | SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 features | **planned; record only, no scripts; waits for SO-011 and SO-012** | pending | decision rule and feasibility check written in the record | [SO-013](../experiments/configs/SO-013.md) |
 
-| SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
+| SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline = Codabench warm-up 55.14 (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -255,3 +255,10 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   re-running the committed training pipeline (Nov 22–30).
 - (earlier plan) Next: upload the floor ZIP, run `benchopt ... training.yml` (Torch-Linear),
   then SO-001.
+- **2026-10-30, later:** SO-014 validated and uploaded to the warm-up: replay 55.1370 =
+  offline; Codabench returned W-bMAE 55.14, bMAE 129.86, MAE 246.61 (identical to the replay),
+  duration 26.63 s. The four columns (MAE, bMAE, W-bMAE, Duration) are explained in
+  [explained/002](explained/002-task-and-metric.md); "Duration" is our reading (evaluation
+  wall-clock time), not a documented definition. SO-013 scripts written
+  (`so013_extract_reve.py`, GPU one-off with a position-bank channel check and B=1 timing;
+  `so013_reve_boosting.py`, CPU) and registered in `run.py`; nothing run yet.
