@@ -48,6 +48,8 @@ table and the log at the end of every working session.
 | SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 EEG + time model | **completed; rejected** | `eeg_time_reve` macro **-0.78 s** [-1.31, -0.29] vs control; `reve_only` +6.34 vs constant (control +13.08); B=1 inference 28-51 ms, too slow | embeddings carry some signal but less than band power and add noise; rule checks 1-3 and 5 fail | [SO-013](../experiments/configs/SO-013.md) |
 
 | SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline = Codabench warm-up 55.14 (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
+| SO-015 | Feature-family ablation of the SO-008 EEG + time model (context, channel, band families) | **record + script written; the user runs `--test`, commit, then the full run** | pending | family-wise rule in the record; nothing accepted, harmful families go to a later experiment | [SO-015](../experiments/configs/SO-015.md) |
+| SO-016 | Richer per-window features (fine bands, spectral shape, burstiness, symmetry) added to the SO-008 model | **record + scripts written; extraction `--test`, commit, then runs** | pending | five-point rule in the record; single blocks are attribution only | [SO-016](../experiments/configs/SO-016.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -270,3 +272,8 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   per window on the RTX 4060 Ti (rule 5 fails). Extraction took 73 s. Next options are to be
   discussed (near-onset features, feature ablation, causal sequence model, subject-aware
   modelling, distillation variants).
+- **SO-015 and SO-016 planned** (records and scripts written, nothing run): after SO-013 was
+  rejected, the plan is to learn where the information sits (SO-015, ablation of the 105
+  columns by context, channel and band family) and to add new per-window information
+  (SO-016: 24 features for fine bands, spectral shape, burstiness and symmetry). Both reuse the
+  SO-012 protocols and have pre-registered rules.

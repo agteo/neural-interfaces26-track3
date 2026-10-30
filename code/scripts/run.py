@@ -67,6 +67,12 @@ REGISTRY: dict[int, dict] = {
              script="so014_build_submission.py",
              test_args=["--allow-uncommitted", "--check-recordings", "3",
                         "--out", "{scratch}\\package", "--results", "{scratch}"]),
+    15: dict(title="Feature-family ablation of the SO-008 EEG + time model",
+             script="so015_feature_ablation.py", prereq="so008_extract_features.py",
+             test_args=["--test"]),
+    16: dict(title="Richer per-window features (spectral shape, fine bands, burstiness, symmetry)",
+             script="so016_near_onset_features.py", prereq="so016_extract_features.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
