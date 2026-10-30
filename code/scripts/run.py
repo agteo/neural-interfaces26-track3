@@ -60,6 +60,10 @@ REGISTRY: dict[int, dict] = {
     12: dict(title="Seen / unseen sleepers: sealed-style macro-average of the SO-008 models",
              script="so012_seen_unseen.py", prereq="so008_extract_features.py",
              test_args=["--test"]),
+    14: dict(title="Streaming Codabench submission of the SO-008 EEG + time model",
+             script="so014_build_submission.py",
+             test_args=["--allow-uncommitted", "--check-recordings", "3",
+                        "--out", "{scratch}\\package", "--results", "{scratch}"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {

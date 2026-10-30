@@ -15,6 +15,7 @@ table and the log at the end of every working session.
 | [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
 | [08 Experiment quick reference](08-experiment-quick-reference.md) | refer to experiments by number; `run.py list / show / soNNN` |
 | [07 Reproducibility and script policy](07-reproducibility-and-script-policy.md) | one script per experiment, freeze rule, provenance files, retroactive provenance, checklist |
+| [09 Retro: teacher-student distillation](09-retro-teacher-student-distillation.md) | what went wrong in the SO-011 setup, a checklist for the next attempt, what is still open |
 | [explained/](explained/README.md) | plain-language series 001–005: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules |
 
 ## Experiment table
@@ -42,9 +43,11 @@ table and the log at the end of every working session.
 
 | SO-011 | Privileged-information teacher-student distillation (non-causal teacher, causal student) | **completed (full run)** | teacher 43.64 (non-causal) vs base 50.43; students 51.43 / 52.87 | gate passed, both students worse than base: hypothesis rejected | [SO-011](../experiments/configs/SO-011.md) |
 
-| SO-012 | Seen / unseen sleepers: sealed-style macro-average of the SO-008 models (adds a recording-grouped CV for the seen half) | **record + script written; waits for SO-011 to finish, then `--test`, commit, full run** | pending | decision rule written in the record | [SO-012](../experiments/configs/SO-012.md) |
+| SO-012 | Seen / unseen sleepers: sealed-style macro-average of the SO-008 models (adds a recording-grouped CV for the seen half) | **completed (full run)** | macro gain over the constant +12.65 (`eeg`) / +13.08 (`eeg_time`); seen − unseen gap +2.2 s | measurement; seen sleepers gain ~2 s more than unseen; `eeg_time` marginally preferred (+0.43 s macro) | [SO-012](../experiments/configs/SO-012.md) |
 
 | SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 features | **planned; record only, no scripts; waits for SO-011 and SO-012** | pending | decision rule and feasibility check written in the record | [SO-013](../experiments/configs/SO-013.md) |
+
+| SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **record + script written; the user runs `--test`, commit, then the full run** | pending (expected replay = offline 55.1370) | four-check rule in the record; whether to spend a sealed upload is decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -217,6 +220,19 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   worse than `base` in grouped CV (−1.00 and −2.44, intervals below zero); the teacher's
   advantage comes from future context and does not transfer. Provenance verified at
   `e6df763`. See [SO-011](../experiments/configs/SO-011.md).
+- **SO-012 full run completed.** Parity exact (50.4278 / 50.0169; official `eeg` 57.4037).
+  Sealed-style macro W-bMAE: constant 61.99, `eeg` 49.35, `eeg_time` 48.92 (macro gain
+  +12.65 / +13.08, intervals above zero). Seen sleepers gain ~2.2 s more than unseen
+  (interval [+1.15, +3.5] excludes zero). `eeg_time` is marginally preferred over `eeg`
+  (macro +0.43 s, interval [+0.02, +0.79]) so it becomes the SO-013 control. Provenance
+  verified at `ef227b0`. See [SO-012](../experiments/configs/SO-012.md).
+- **SO-014 planned** (record and script written, not run): packages the SO-008 EEG + time
+  model as a streaming submission, reusing the frozen SO-009 packaging code unchanged
+  (`so014_build_submission.py` only sets the defaults and renames the outputs). Expected
+  replay = offline 55.1370. Added [09 Retro](09-retro-teacher-student-distillation.md): why the
+  SO-011 gate passed while the students failed (the teacher's advantage was future
+  information, which cannot be distilled), what was wrong in the setup, and a checklist for the
+  next distillation attempt.
 - **Direction agreed:** SO-012 (seen/unseen) then SO-013 (frozen REVE embeddings), then
   discuss options again. The user does not want to drop distillation entirely: revisit it after
   SO-013 (for example a teacher with the same inputs as the student, or distillation into a

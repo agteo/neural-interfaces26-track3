@@ -1,0 +1,22 @@
+SO-012  seen / unseen sleepers (SO-008 boosting models; sealed-style macro-average)
+540 recordings / 203 subjects / 80975 windows; 3 x 5-fold CV per protocol; recordings of sleepers with >= 2 recordings (held out in the seen protocol): 490 from 153 sleepers
+PARITY (unseen protocol) eeg: 50.4278 vs SO-008 50.4278 -> OK
+PARITY (unseen protocol) eeg_time: 50.0169 vs SO-008 50.0169 -> OK
+
+W-bMAE in seconds (lower is better); seen = recording-grouped CV, unseen = subject-grouped CV
+  model        unseen     seen    macro
+  constant      61.99    61.99    61.99
+  eeg           50.43    48.27    49.35
+  eeg_time      50.02    47.82    48.92
+
+Gain over the best constant (s; positive = better), 95% CI from a sleeper-level bootstrap
+  model                      unseen                   seen                  macro          seen - unseen
+  eeg        +11.56 [ +8.93,+13.87] +13.73 [+11.56,+15.70] +12.65 [+10.32,+14.73]  +2.16 [ +1.15, +3.42]
+  eeg_time   +11.98 [ +9.19,+14.40] +14.18 [+11.82,+16.25] +13.08 [+10.56,+15.26]  +2.20 [ +1.15, +3.53]
+
+`eeg_time` gain over `eeg` (s): unseen +0.41 [-0.07,+0.85], seen +0.45 [+0.05,+0.83], macro +0.43 [+0.02,+0.79]
+
+Official split (500 train / 40 test; every test sleeper is seen): W-bMAE on the 40 test recordings
+  constant 35 s: 60.74
+  eeg        57.4037  (SO-008/SO-009: 57.4037; OK)
+  eeg_time   55.1370
