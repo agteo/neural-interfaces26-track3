@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-30T07:32:53Z",
+  "retroactive": false,
+  "command": [
+    "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\2026-competition\\.venv\\Scripts\\python.exe",
+    "scripts\\so013_extract_reve.py"
+  ],
+  "cwd": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\2026-competition",
+  "python": "3.12.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "lightning": "2.6.6",
+    "neuralbench": "0.4.0",
+    "benchopt": "1.10.0",
+    "exca": "0.5.29",
+    "mne": "1.13.2",
+    "braindecode": "1.8.1"
+  },
+  "workspace_commit": "c5980d9cbe97391cafcb01c5edeae163f0c46b25",
+  "mirror_has_uncommitted_changes": false,
+  "organizer_commit": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
+  "scripts": [
+    {
+      "path": "provenance.py",
+      "sha256": "5f84bb91fc7714f4d8129566c485993fb97030104bf318a9239ab4f702217406",
+      "committed_sha256": "5f84bb91fc7714f4d8129566c485993fb97030104bf318a9239ab4f702217406",
+      "matches_commit": true
+    },
+    {
+      "path": "so005_explore_targets.py",
+      "sha256": "93525b2e6ec936b93e57b611b0d904199f9908e7922b23ccea7ced536dfff95a",
+      "committed_sha256": "93525b2e6ec936b93e57b611b0d904199f9908e7922b23ccea7ced536dfff95a",
+      "matches_commit": true
+    },
+    {
+      "path": "so008_extract_features.py",
+      "sha256": "9a22f2eb496af2f6e78586c6d44deeea3a8814dc0eb1b8a8d3b43872992d4792",
+      "committed_sha256": "9a22f2eb496af2f6e78586c6d44deeea3a8814dc0eb1b8a8d3b43872992d4792",
+      "matches_commit": true
+    },
+    {
+      "path": "so013_extract_reve.py",
+      "sha256": "b3a6cb318148d7f4d8a157d6005004e8dfce1e0375f5dd4abed362cda630d19e",
+      "committed_sha256": "b3a6cb318148d7f4d8a157d6005004e8dfce1e0375f5dd4abed362cda630d19e",
+      "matches_commit": true
+    }
+  ],
+  "all_scripts_match_commit": true,
+  "extra": {
+    "model": "brain-bzh/reve-base",
+    "ms_per_window_b1": 50.698522478342056,
+    "ms_per_window_batched": 0.7001124322414398,
+    "device": "cuda",
+    "projected_min_10x_test": 49.59160473756492,
+    "extract_seconds": 73.25334548950195
+  }
+}

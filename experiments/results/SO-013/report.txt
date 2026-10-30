@@ -1,0 +1,57 @@
+SO-013  frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 EEG + time model
+540 recordings / 203 subjects / 80975 windows; 3 x 5-fold CV per protocol; embeddings (80975, 512)
+PARITY control unseen: 50.0169 vs 50.0169 -> OK
+PARITY control unseen (SO-012): 50.0169 vs 50.0169 -> OK
+PARITY control seen: 47.8151 vs 47.8151 -> OK
+PARITY control macro: 48.9160 vs 48.9160 -> OK
+
+W-bMAE in seconds (lower is better)
+  model            unseen     seen    macro
+  constant          61.99    61.99    61.99
+  eeg_time          50.02    47.82    48.92
+  reve_only         56.01    55.28    55.65
+  eeg_time_reve     50.88    48.51    49.70
+
+Gain over the best constant (s; positive = better), 95% sleeper-level bootstrap CI
+  model                          unseen                   seen                  macro
+  eeg_time       +11.98 [ +9.19,+14.40] +14.18 [+11.82,+16.25] +13.08 [+10.56,+15.26]
+  reve_only       +5.98 [ +3.59, +8.09]  +6.71 [ +4.47, +8.78]  +6.34 [ +4.12, +8.39]
+  eeg_time_reve  +11.11 [ +8.14,+13.71] +13.48 [+10.93,+15.72] +12.30 [ +9.61,+14.62]
+
+Gain over the control `eeg_time` (s; positive = REVE variant better)
+  model                          unseen                   seen                  macro
+  reve_only       -6.00 [ -7.81, -3.98]  -7.47 [ -9.09, -5.84]  -6.73 [ -8.35, -4.99]
+  eeg_time_reve   -0.87 [ -1.52, -0.26]  -0.70 [ -1.20, -0.24]  -0.78 [ -1.31, -0.29]
+
+Mean absolute error per true-time bin (s), averaged over repeats; U = unseen, S = seen
+  model          prot     [0,40)    [40,90)   [90,300)  [300,600]
+  constant          U       17.2       27.9      156.5      483.1
+  constant          S       17.2       27.9      156.4      483.5
+  eeg_time          U       25.2       32.2       94.4      342.8
+  eeg_time          S       22.1       30.0       94.6      343.8
+  reve_only         U       30.0       28.9      110.3      385.1
+  reve_only         S       28.5       27.7      112.1      387.8
+  eeg_time_reve     U       26.4       32.6       94.9      343.5
+  eeg_time_reve     S       23.4       30.1       94.3      344.2
+
+Early-onset recordings (onset <= 180 s): W-bMAE change vs the control (s; positive = worse)
+  reve_only      unseen -12.85  seen  +8.14  mean  -2.35
+  eeg_time_reve  unseen +17.63  seen  +8.94  mean +13.29
+
+Official split (500 train / 40 test; sanity check only)
+  eeg_time       55.1370
+  reve_only      54.9782
+  eeg_time_reve  57.6809
+
+Decision rule (SO-013 record; check 5, feasibility, comes from provenance-extract.json)
+  eeg_time_reve: bin gains (s) [0,40) -1.22, [40,90) -0.22
+    FAIL  1 macro gain over control, CI above 0
+    FAIL  2 neither group hurt (CI not entirely below 0)
+    FAIL  3 error in [0,40) and [40,90) improves
+    PASS  4 early-onset loss not more than 20 s worse
+  reve_only: bin gains (s) [0,40) -5.62, [40,90) +2.84
+    FAIL  1 macro gain over control, CI above 0
+    FAIL  2 neither group hurt (CI not entirely below 0)
+    FAIL  3 error in [0,40) and [40,90) improves
+    PASS  4 early-onset loss not more than 20 s worse
+  reve_only macro gain over the constant: +6.34 [+4.12,+8.39] (REVE columns carry signal alone)

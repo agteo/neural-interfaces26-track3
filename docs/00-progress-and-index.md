@@ -45,7 +45,7 @@ table and the log at the end of every working session.
 
 | SO-012 | Seen / unseen sleepers: sealed-style macro-average of the SO-008 models (adds a recording-grouped CV for the seen half) | **completed (full run)** | macro gain over the constant +12.65 (`eeg`) / +13.08 (`eeg_time`); seen − unseen gap +2.2 s | measurement; seen sleepers gain ~2 s more than unseen; `eeg_time` marginally preferred (+0.43 s macro) | [SO-012](../experiments/configs/SO-012.md) |
 
-| SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 features | **planned; record only, no scripts; waits for SO-011 and SO-012** | pending | decision rule and feasibility check written in the record | [SO-013](../experiments/configs/SO-013.md) |
+| SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 EEG + time model | **completed; rejected** | `eeg_time_reve` macro **-0.78 s** [-1.31, -0.29] vs control; `reve_only` +6.34 vs constant (control +13.08); B=1 inference 28-51 ms, too slow | embeddings carry some signal but less than band power and add noise; rule checks 1-3 and 5 fail | [SO-013](../experiments/configs/SO-013.md) |
 
 | SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline = Codabench warm-up 55.14 (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
 
@@ -264,3 +264,9 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   `so013_reve_boosting.py`, CPU) and registered in `run.py`; nothing run yet.
 - Added [explained/006](explained/006-evaluation-protocols-and-glossary.md): folds, repeats,
   protocols U and S, the sleeper-level bootstrap and an acronym glossary.
+- **SO-013 done (rejected):** frozen REVE embeddings (PCA 32 + causal EMAs) added to the
+  `eeg_time` model make it slightly worse (macro -0.78 s [-1.31, -0.29], both groups); REVE alone
+  beats a constant by +6.3 s but is far behind band power (+13.1 s). B=1 inference was 28-51 ms
+  per window on the RTX 4060 Ti (rule 5 fails). Extraction took 73 s. Next options are to be
+  discussed (near-onset features, feature ablation, causal sequence model, subject-aware
+  modelling, distillation variants).
