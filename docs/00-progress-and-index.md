@@ -48,7 +48,7 @@ table and the log at the end of every working session.
 | SO-013 | Frozen REVE embeddings (PCA 32 + causal EMAs) added to the SO-008 EEG + time model | **completed; rejected** | `eeg_time_reve` macro **-0.78 s** [-1.31, -0.29] vs control; `reve_only` +6.34 vs constant (control +13.08); B=1 inference 28-51 ms, too slow | embeddings carry some signal but less than band power and add noise; rule checks 1-3 and 5 fail | [SO-013](../experiments/configs/SO-013.md) |
 
 | SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline = Codabench warm-up 55.14 (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
-| SO-015 | Feature-family ablation of the SO-008 EEG + time model (context, channel, band families) | **record + script written; the user runs `--test`, commit, then the full run** | pending | family-wise rule in the record; nothing accepted, harmful families go to a later experiment | [SO-015](../experiments/configs/SO-015.md) |
+| SO-015 | Feature-family ablation of the SO-008 EEG + time model (context, channel, band families) | **completed (diagnostic)** | essential: `raw`, `ema30`, `delta`; none harmful; `raw_ema30` (60 cols) = full (48.68 vs 48.92); long memory (`ema120`, `rel_base`, `trend`) adds nothing; frontal adds nothing | nothing to accept; long-memory sequence model not supported; delta/beta and the last 30 s are the leads | [SO-015](../experiments/configs/SO-015.md) |
 | SO-016 | Richer per-window features (fine bands, spectral shape, burstiness, symmetry) added to the SO-008 model | **completed; candidate** | `eeg_time_extra` macro **-0.98 s** better (47.94 vs 48.92), [+0.39, +1.56]; checks 1-4 pass, near-onset bins barely move; hemi block hurts | accepted as a modest gain; check 5 (streaming cost) at packaging | [SO-016](../experiments/configs/SO-016.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
@@ -282,3 +282,9 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   in both seen and unseen groups and on early-onset recordings (-16 s). The near-onset bins
   barely move (+0.10 and +0.23 s), so the hypothesis' mechanism is not confirmed; the gain is in
   the far bins. The hemi block hurts (-0.53). Streaming cost (rule 5) is still to be measured.
+- **SO-015 done (diagnostic):** the ablation ran in 8,430 s (2.3 h; an earlier attempt was lost to
+  a freeze, which led to per-fold resume in `cv_scores`, commit `a81f5ec`). Three families are
+  essential (`raw`, `ema30`, `delta`), none harmful. Instantaneous plus 30 s columns (60) are as
+  good as all 105; the 2 min memory, baseline-relative and trend columns add nothing, and the
+  frontal pair is redundant. Delta (and beta in the seen group) is the lead for new features; a
+  sequence model for long memory is not supported.
