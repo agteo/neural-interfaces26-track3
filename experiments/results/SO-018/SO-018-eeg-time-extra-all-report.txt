@@ -1,0 +1,16 @@
+SO-017  streaming submission 'SO-017-eeg-time-extra-all': 227 features, trained on 540 recordings
+1. trained 150 trees in 80 s
+2. offline W-bMAE on the 40 test recordings: 38.1520 (SO-014 `eeg_time` scored 55.1370; context only, the 40-recording test is noisy)
+3. numpy tree evaluation vs scikit-learn on 3000 rows (2% NaN injected): max |difference| = 0.00e+00 s -> OK
+4. streaming on 8 recordings (994 windows, one at a time):
+   A. logic, streamed row vs batch on the same float32 windows: max |feature diff| = 0.00e+00, windows with a different NaN pattern = 0
+   B. rounding, streamed vs offline model on the cached float64 features: max |feature diff| = 9.54e-07; windows with a feature off by more than 0.001: 0 of 994; NaN-pattern differences 0
+      max |prediction diff| = 0.000 s; windows off by more than 0.05 s: 0; max per-recording |W-bMAE diff| = 0.0000 s
+   A OK (feature tolerance 0.001); B OK (per-recording W-bMAE tolerance 0.05 s)
+   speed: 3.92 ms per window (the 24 new features alone: 2.23 ms); ten times the test set (~58,700 windows) would take 3.8 min of the 60 min budget -> rule 5 PASS (limit 10 ms per window)
+   deepcopy + reset_state contract (12 windows, three runs identical): OK
+5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-018-eeg-time-extra-all.zip (63 KB): submission.py, trees.npz, config.json at the ZIP root
+
+Next: replay it with the competition's own evaluator (expected W-bMAE = the offline test value above, 38.15):
+  . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-018-eeg-time-extra-all"
+  benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-018-eeg-time-extra-all\submission.py" --no-plot
