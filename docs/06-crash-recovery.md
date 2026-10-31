@@ -30,7 +30,7 @@ survives, what does not, and how to check.
 | `benchopt run` with the organizer's solvers (e.g. `Torch-Linear`) | **no** | starts over; the organizer's solver has no checkpointing (30 epochs ≈ 30 min) |
 | Our own future solvers | must be built to be | see "Rule for our own solvers" below |
 | Our cross-validation scripts (SO-015 onward, via `cv_scores` in `so015_feature_ablation.py`) | **yes, per fold** | re-run the identical command; folds already saved in `C:\bch\resume\<fingerprint>\` are skipped, at most one fold (all variants, about 10 min for SO-015) is lost. The folder is deleted when the report is written |
-| SO-008 to SO-014, SO-016 | no | these ran without a resume cache (SO-016 took 6,379 s); a re-run starts over |
+| SO-008 to SO-014, SO-016, SO-017 | no | these ran without a resume cache (SO-016 took 6,379 s); a re-run starts over |
 
 ### How the NeuralBench resume works
 

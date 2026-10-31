@@ -50,6 +50,7 @@ table and the log at the end of every working session.
 | SO-014 | Streaming Codabench submission of the SO-008 EEG + time model (reuses the SO-009 packaging) | **completed** | replay **55.1370** = offline = Codabench warm-up 55.14 (SO-009 EEG-only: 57.4037) | accepted; package `submissions\SO-014-eeg-time-train.zip` ready for warm-up; sealed upload decided after SO-013 | [SO-014](../experiments/configs/SO-014.md) |
 | SO-015 | Feature-family ablation of the SO-008 EEG + time model (context, channel, band families) | **completed (diagnostic)** | essential: `raw`, `ema30`, `delta`; none harmful; `raw_ema30` (60 cols) = full (48.68 vs 48.92); long memory (`ema120`, `rel_base`, `trend`) adds nothing; frontal adds nothing | nothing to accept; long-memory sequence model not supported; delta/beta and the last 30 s are the leads | [SO-015](../experiments/configs/SO-015.md) |
 | SO-016 | Richer per-window features (fine bands, spectral shape, burstiness, symmetry) added to the SO-008 model | **completed; candidate** | `eeg_time_extra` macro **-0.98 s** better (47.94 vs 48.92), [+0.39, +1.56]; checks 1-4 pass, near-onset bins barely move; hemi block hurts | accepted as a modest gain; check 5 (streaming cost) at packaging | [SO-016](../experiments/configs/SO-016.md) |
+| SO-017 | Streaming Codabench package of the SO-016 model (`eeg_time_extra`, 227 columns); SO-016's check 5 | **record + scripts written; the user runs `--test`, commit, then the full run** | pending | five checks in the record: trees, streaming logic, rounding (SEF bin flips), at most 10 ms per window, Benchopt replay = offline | [SO-017](../experiments/configs/SO-017.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -288,3 +289,4 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   good as all 105; the 2 min memory, baseline-relative and trend columns add nothing, and the
   frontal pair is redundant. Delta (and beta in the seen group) is the lead for new features; a
   sequence model for long memory is not supported.
+- **SO-017 planned** (record and scripts written, nothing run): the streaming package of the SO-016 model. `so017_submission.py` computes the 24 extra features one window at a time with a second causal-context block; `so017_build_submission.py` trains, checks (trees, streaming logic on the same float32 windows, rounding against the float64 cache, time per window) and packages. Decision rule in the record.

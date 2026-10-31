@@ -73,6 +73,9 @@ REGISTRY: dict[int, dict] = {
     16: dict(title="Richer per-window features (spectral shape, fine bands, burstiness, symmetry)",
              script="so016_near_onset_features.py", prereq="so016_extract_features.py",
              test_args=["--test"]),
+    17: dict(title="Streaming Codabench submission of the SO-016 model (eeg_time_extra)",
+             script="so017_build_submission.py", prereq="so016_extract_features.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
