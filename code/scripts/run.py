@@ -76,6 +76,9 @@ REGISTRY: dict[int, dict] = {
     17: dict(title="Streaming Codabench submission of the SO-016 model (eeg_time_extra)",
              script="so017_build_submission.py", prereq="so016_extract_features.py",
              test_args=["--test"]),
+    18: dict(title="SO-017 streaming package retrained on all 540 recordings",
+             script="so018_build_submission.py", prereq="so016_extract_features.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {

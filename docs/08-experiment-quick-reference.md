@@ -58,9 +58,8 @@ setup, decision rule and interpretation. Plain-language background is in
 
 | SO-010 | capacity / regularisation check of the EEG boosting model | `run.py so010 --test`, then `run.py so010` | pending | [SO-010](../experiments/configs/SO-010.md) |
 
-**Next number: SO-018.** (SO-017, the streaming package of the SO-016 model, is written and waits
-for its `--test`.) (SO-015, the feature-family ablation, and SO-016, richer per-window
+**Next number: SO-019.** (SO-018, the all-540 retraining of the SO-017 package, is written and waits for its `--test`.) (SO-017, the streaming package of the SO-016 model, is done: replay 53.3495 = offline.) (SO-015, the feature-family ablation, and SO-016, richer per-window
 features, are done.) (SO-013, frozen REVE embeddings, is done and rejected; SO-014, the
 EEG + time streaming package, is done: replay 55.1370 = offline.) Copy
-`scripts\_template_experiment.py` to `scripts\so018_<name>.py` and write
-`experiments\configs\SO-018.md` first.
+`scripts\_template_experiment.py` to `scripts\so019_<name>.py` and write
+`experiments\configs\SO-019.md` first.

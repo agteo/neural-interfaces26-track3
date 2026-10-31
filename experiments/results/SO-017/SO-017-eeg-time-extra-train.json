@@ -1,0 +1,32 @@
+{
+  "tag": "SO-017-eeg-time-extra-train",
+  "train_on": "train",
+  "n_features": 227,
+  "test_mode": false,
+  "offline_test_wbmae": 53.3495316782293,
+  "tree_max_abs_diff": 0.0,
+  "stream_logic_max_abs_diff": 0.0,
+  "stream_cache_max_abs_diff": 9.5367431640625e-07,
+  "windows_checked": 994,
+  "windows_cache_feature_off": 0,
+  "windows_pred_off": 0,
+  "stream_prediction_max_abs_diff": 1.5168517904839973e-05,
+  "max_recording_wbmae_diff": 4.6969034883659333e-07,
+  "ms_per_window": 4.146010965801646,
+  "ms_new_features": 1.6614833333264731,
+  "projected_min_10x": 4.056180728209277,
+  "rule5_pass": true,
+  "equivalence_recordings": [
+    3,
+    19,
+    39,
+    64,
+    0,
+    1,
+    126,
+    83
+  ],
+  "contract_ok": true,
+  "zip": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\submissions\\SO-017-eeg-time-extra-train.zip",
+  "zip_kb": 63.1
+}
