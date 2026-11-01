@@ -82,6 +82,9 @@ REGISTRY: dict[int, dict] = {
     19: dict(title="Shorter-term context (10 s EMA, change from the 30 s average, 30 s variability) on the SO-016 model",
              script="so019_short_context.py", prereq="so016_extract_features.py",
              test_args=["--test"]),
+    20: dict(title="Latent-onset Bayesian filter over per-window class probabilities vs the SO-016 regressor",
+             script="so020_latent_onset_filter.py", prereq="so016_extract_features.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
