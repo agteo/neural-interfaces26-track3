@@ -85,6 +85,9 @@ REGISTRY: dict[int, dict] = {
     20: dict(title="Latent-onset Bayesian filter over per-window class probabilities vs the SO-016 regressor",
              script="so020_latent_onset_filter.py", prereq="so016_extract_features.py",
              test_args=["--test"]),
+    21: dict(title="Post-onset EEG as training information (N2-likeness score, signed target) on the SO-016 model",
+             script="so021_post_onset.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
