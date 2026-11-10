@@ -88,6 +88,9 @@ REGISTRY: dict[int, dict] = {
     21: dict(title="Post-onset EEG as training information (N2-likeness score, signed target) on the SO-016 model",
              script="so021_post_onset.py", prereq="so021_extract_postonset.py",
              test_args=["--test"]),
+    23: dict(title="N2-likeness score (SO-021 post_n2score) on the SO-016 model: full 3 x 5 confirmation",
+             script="so023_n2score.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
