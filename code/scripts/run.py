@@ -91,6 +91,9 @@ REGISTRY: dict[int, dict] = {
     23: dict(title="N2-likeness score (SO-021 post_n2score) on the SO-016 model: full 3 x 5 confirmation",
              script="so023_n2score.py", prereq="so021_extract_postonset.py",
              test_args=["--test"]),
+    24: dict(title="Streaming package of the SO-023 model (post_n2score): 500-train and all-540 versions",
+             script="so024_build_submission.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
