@@ -1,0 +1,177 @@
+SO-023  N2-likeness score on the SO-016 model (full run)
+540 recordings / 203 subjects / 80975 pre-onset windows + 32400 post-onset windows (classifier only); 3 x 5-fold CV per protocol, 5 inner folds
+
+STAGE 0  N2-likeness classifier, one subject-grouped 5-fold pass (65 s)
+  AUC post-onset vs >= 90 s before (what it was trained for): 0.967
+  AUC [0,40) vs [90,300)   (the gate, >= 0.55): 0.875
+  AUC [40,90) vs [90,300): 0.735;  AUC [0,40) vs [40,90): 0.693
+  mean score against time to onset (negative = after onset); logit and probability
+    [ -300, -290) s  n   1080  logit  +3.38  p 0.892
+    [ -290, -280) s  n   1080  logit  +3.29  p 0.883
+    [ -280, -270) s  n   1080  logit  +3.26  p 0.883
+    [ -270, -260) s  n   1080  logit  +3.33  p 0.893
+    [ -260, -250) s  n   1080  logit  +3.27  p 0.886
+    [ -250, -240) s  n   1080  logit  +3.26  p 0.883
+    [ -240, -230) s  n   1080  logit  +3.25  p 0.882
+    [ -230, -220) s  n   1080  logit  +3.21  p 0.886
+    [ -220, -210) s  n   1080  logit  +3.23  p 0.884
+    [ -210, -200) s  n   1080  logit  +3.22  p 0.882
+    [ -200, -190) s  n   1080  logit  +3.15  p 0.880
+    [ -190, -180) s  n   1080  logit  +3.12  p 0.875
+    [ -180, -170) s  n   1080  logit  +3.03  p 0.871
+    [ -170, -160) s  n   1080  logit  +3.03  p 0.876
+    [ -160, -150) s  n   1080  logit  +2.99  p 0.868
+    [ -150, -140) s  n   1080  logit  +2.90  p 0.858
+    [ -140, -130) s  n   1080  logit  +2.90  p 0.856
+    [ -130, -120) s  n   1080  logit  +2.91  p 0.861
+    [ -120, -110) s  n   1080  logit  +2.77  p 0.849
+    [ -110, -100) s  n   1080  logit  +2.73  p 0.848
+    [ -100,  -90) s  n   1080  logit  +2.66  p 0.840
+    [  -90,  -80) s  n   1080  logit  +2.73  p 0.852
+    [  -80,  -70) s  n   1080  logit  +2.60  p 0.836
+    [  -70,  -60) s  n   1080  logit  +2.49  p 0.824
+    [  -60,  -50) s  n   1080  logit  +2.33  p 0.814
+    [  -50,  -40) s  n   1080  logit  +2.20  p 0.796
+    [  -40,  -30) s  n   1080  logit  +2.23  p 0.803
+    [  -30,  -20) s  n   1080  logit  +2.11  p 0.789
+    [  -20,  -10) s  n   1080  logit  +2.07  p 0.789
+    [  -10,   +0) s  n   1080  logit  +1.99  p 0.783
+    [   +0,  +10) s  n   1080  logit  +1.63  p 0.737
+    [  +10,  +20) s  n   1080  logit  +1.25  p 0.685
+    [  +20,  +30) s  n   1080  logit  +1.01  p 0.651
+    [  +30,  +40) s  n   1080  logit  +0.76  p 0.617
+    [  +40,  +50) s  n   1080  logit  +0.31  p 0.550
+    [  +50,  +60) s  n   1080  logit  -0.12  p 0.482
+    [  +60,  +70) s  n   1078  logit  -0.34  p 0.447
+    [  +70,  +80) s  n   1078  logit  -0.60  p 0.413
+    [  +80,  +90) s  n   1078  logit  -0.77  p 0.386
+    [  +90, +100) s  n   1076  logit  -1.07  p 0.345
+    [ +100, +110) s  n   1076  logit  -1.21  p 0.325
+    [ +110, +120) s  n   1076  logit  -1.43  p 0.297
+    [ +120, +130) s  n   1076  logit  -1.57  p 0.279
+    [ +130, +140) s  n   1076  logit  -1.81  p 0.238
+    [ +140, +150) s  n   1076  logit  -1.86  p 0.236
+    [ +150, +160) s  n   1072  logit  -1.80  p 0.242
+    [ +160, +170) s  n   1072  logit  -1.98  p 0.217
+    [ +170, +180) s  n   1072  logit  -2.06  p 0.211
+    [ +180, +190) s  n   1068  logit  -2.21  p 0.192
+    [ +190, +200) s  n   1068  logit  -2.28  p 0.185
+    [ +200, +210) s  n   1068  logit  -2.34  p 0.172
+    [ +210, +220) s  n   1042  logit  -2.43  p 0.165
+    [ +220, +230) s  n   1042  logit  -2.41  p 0.167
+    [ +230, +240) s  n   1042  logit  -2.41  p 0.169
+    [ +240, +250) s  n   1026  logit  -2.50  p 0.155
+    [ +250, +260) s  n   1026  logit  -2.45  p 0.162
+    [ +260, +270) s  n   1026  logit  -2.47  p 0.158
+    [ +270, +280) s  n   1004  logit  -2.54  p 0.154
+    [ +280, +290) s  n   1004  logit  -2.51  p 0.151
+    [ +290, +300) s  n   1004  logit  -2.55  p 0.144
+    [ +300, +310) s  n    984  logit  -2.64  p 0.136
+    [ +310, +320) s  n    984  logit  -2.69  p 0.133
+    [ +320, +330) s  n    984  logit  -2.62  p 0.138
+    [ +330, +340) s  n    952  logit  -2.62  p 0.138
+    [ +340, +350) s  n    952  logit  -2.67  p 0.133
+    [ +350, +360) s  n    952  logit  -2.70  p 0.129
+    [ +360, +370) s  n    920  logit  -2.74  p 0.124
+    [ +370, +380) s  n    920  logit  -2.79  p 0.120
+    [ +380, +390) s  n    920  logit  -2.77  p 0.125
+    [ +390, +400) s  n    880  logit  -2.84  p 0.115
+    [ +400, +410) s  n    880  logit  -2.82  p 0.122
+    [ +410, +420) s  n    880  logit  -2.77  p 0.126
+    [ +420, +430) s  n    844  logit  -2.78  p 0.124
+    [ +430, +440) s  n    844  logit  -2.78  p 0.123
+    [ +440, +450) s  n    844  logit  -2.81  p 0.121
+    [ +450, +460) s  n    806  logit  -2.81  p 0.117
+    [ +460, +470) s  n    806  logit  -2.79  p 0.120
+    [ +470, +480) s  n    806  logit  -2.83  p 0.116
+    [ +480, +490) s  n    768  logit  -2.77  p 0.125
+    [ +490, +500) s  n    768  logit  -2.85  p 0.113
+    [ +500, +510) s  n    768  logit  -2.82  p 0.114
+    [ +510, +520) s  n    728  logit  -2.81  p 0.114
+    [ +520, +530) s  n    728  logit  -2.87  p 0.114
+    [ +530, +540) s  n    728  logit  -2.88  p 0.109
+    [ +540, +550) s  n    694  logit  -2.85  p 0.113
+    [ +550, +560) s  n    694  logit  -2.89  p 0.108
+    [ +560, +570) s  n    694  logit  -2.87  p 0.110
+    [ +570, +580) s  n    654  logit  -2.78  p 0.120
+    [ +580, +590) s  n    654  logit  -2.80  p 0.123
+    [ +590, +600) s  n    654  logit  -2.86  p 0.112
+    [ +600,  inf) s  n  24479  logit  -2.84  p 0.115
+  GATE PASS: AUC [0,40) vs [90,300) 0.875 >= 0.55
+CHECKS: pre-onset control columns and score columns are unchanged by post-onset rows; the first 20 score columns of 12 streams do not change when later scores are replaced -> OK
+
+resume cache C:\bch\resume\so023_9a697cdf5fbce776: 0 folds already saved (re-run the same command after a freeze to continue)
+  timing: one outer fold (2 regressors + 6 classifiers) took 146 s; the run is about 73 min
+  repeat 1/3 protocol U fold 1/5 (146 s)
+  repeat 1/3 protocol U fold 2/5 (295 s)
+  repeat 1/3 protocol U fold 3/5 (441 s)
+  repeat 1/3 protocol U fold 4/5 (588 s)
+  repeat 1/3 protocol U fold 5/5 (738 s)
+  repeat 1/3 protocol S fold 1/5 (889 s)
+  repeat 1/3 protocol S fold 2/5 (1039 s)
+  repeat 1/3 protocol S fold 3/5 (1190 s)
+  repeat 1/3 protocol S fold 4/5 (1337 s)
+  repeat 1/3 protocol S fold 5/5 (1488 s)
+  repeat 2/3 protocol U fold 1/5 (1634 s)
+  repeat 2/3 protocol U fold 2/5 (1787 s)
+  repeat 2/3 protocol U fold 3/5 (1931 s)
+  repeat 2/3 protocol U fold 4/5 (2078 s)
+  repeat 2/3 protocol U fold 5/5 (2223 s)
+  repeat 2/3 protocol S fold 1/5 (2376 s)
+  repeat 2/3 protocol S fold 2/5 (2525 s)
+  repeat 2/3 protocol S fold 3/5 (2675 s)
+  repeat 2/3 protocol S fold 4/5 (2823 s)
+  repeat 2/3 protocol S fold 5/5 (2971 s)
+  repeat 3/3 protocol U fold 1/5 (3117 s)
+  repeat 3/3 protocol U fold 2/5 (3264 s)
+  repeat 3/3 protocol U fold 3/5 (3407 s)
+  repeat 3/3 protocol U fold 4/5 (3556 s)
+  repeat 3/3 protocol U fold 5/5 (3721 s)
+  repeat 3/3 protocol S fold 1/5 (3891 s)
+  repeat 3/3 protocol S fold 2/5 (4041 s)
+  repeat 3/3 protocol S fold 3/5 (4230 s)
+  repeat 3/3 protocol S fold 4/5 (4397 s)
+  repeat 3/3 protocol S fold 5/5 (4568 s)
+REPEAT 1 eeg_time_extra unseen: 49.2181 vs 49.2181 (SO-021 screen) -> OK
+REPEAT 1 eeg_time_extra seen: 46.7964 vs 46.7964 (SO-021 screen) -> OK
+REPEAT 1 eeg_time_extra macro: 48.0073 vs 48.0073 (SO-021 screen) -> OK
+REPEAT 1 post_n2score unseen: 45.1704 vs 45.1704 (SO-021 screen) -> OK
+REPEAT 1 post_n2score seen: 43.8873 vs 43.8873 (SO-021 screen) -> OK
+REPEAT 1 post_n2score macro: 44.5288 vs 44.5288 (SO-021 screen) -> OK
+PARITY control unseen: 48.9313 vs 48.9313 (SO-016) -> OK
+PARITY control seen: 46.9427 vs 46.9427 (SO-016) -> OK
+PARITY control macro: 47.9370 vs 47.9370 (SO-016) -> OK
+
+W-bMAE in seconds (lower is better), all repeats
+  variant            unseen     seen    macro
+  constant            61.99    61.99    61.99
+  eeg_time_extra      48.93    46.94    47.94
+  post_n2score        44.95    43.89    44.42
+
+Per repeat, macro (control / variant / gain)
+  repeat 1:   48.01 /   44.53 /  +3.48   (seen in SO-021)
+  repeat 2:   47.84 /   44.20 /  +3.64
+  repeat 3:   47.96 /   44.54 /  +3.43
+
+Gain (s; positive = better), 95% sleeper-level bootstrap CI
+  comparison                             unseen                   seen                  macro
+  control vs constant    +13.06 [+10.27,+15.47] +15.05 [+12.64,+17.10] +14.06 [+11.56,+16.24]
+  variant vs constant    +17.04 [+14.51,+19.22] +18.10 [+15.76,+20.13] +17.57 [+15.15,+19.65]
+  variant vs control      +3.98 [ +2.94, +5.08]  +3.05 [ +2.20, +3.91]  +3.51 [ +2.62, +4.42]
+
+Early-onset recordings (onset <= 180 s): change vs control (positive = worse) unseen -16.74  seen -6.17  mean -11.45
+
+MAE per true-time bin (s), mean of the two protocols
+  variant              [0,40)    [40,90)   [90,300)  [300,600]
+  constant               17.2       27.9      156.4      483.3
+  eeg_time_extra         23.5       30.9       89.9      339.3
+  post_n2score           19.0       34.1       82.0      318.5
+
+Decision rule (SO-023 record; check 6, streaming cost, is measured at packaging)
+  bin gains (s): [0,40) +4.52, [40,90) -3.22, [90,300) +7.94, [300,600] +20.77   ([40,90) is reported, not gated; see the record)
+  PASS  1 macro gain CI above 0 and gain >= 1.0 s
+  PASS  2 neither group hurt (CI not entirely below 0)
+  PASS  3 macro gain on repeats 2-3 alone >= 1.0 s
+  PASS  4 [0,40) MAE not worse by more than 0.2 s
+  PASS  5 early-onset loss not more than 20 s
+  -> CANDIDATE: package it (check 6 at packaging)
