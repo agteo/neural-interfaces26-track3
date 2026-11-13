@@ -1,6 +1,6 @@
 {
   "stage0": {
-    "seconds": 64.5466079711914,
+    "seconds": 67.42877149581909,
     "auc_post_vs_far": 0.9670909884218005,
     "auc_0_40_vs_90_300": 0.8752993793630677,
     "auc_40_90_vs_90_300": 0.7353185076114441,
@@ -555,7 +555,7 @@
     ],
     "gate_pass": true
   },
-  "fold_seconds": 146.31444597244263,
+  "fold_seconds": 149.29602146148682,
   "checks_of_reproduction": {
     "repeat1_eeg_time_extra_unseen": true,
     "repeat1_eeg_time_extra_seen": true,

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "created_utc": "2026-11-11T10:30:33Z",
+  "created_utc": "2026-11-13T06:47:36Z",
   "retroactive": false,
   "command": [
     "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\2026-competition\\.venv\\Scripts\\python.exe",
@@ -22,7 +22,7 @@
     "mne": "1.13.2",
     "braindecode": "1.8.1"
   },
-  "workspace_commit": "adae199ff5a17469c4ca0e8a7e090da45784618c",
+  "workspace_commit": "6d623c8c65500b9e089841831bfa382b0529b737",
   "mirror_has_uncommitted_changes": false,
   "organizer_commit": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
   "scripts": [
