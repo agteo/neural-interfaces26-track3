@@ -1,0 +1,55 @@
+SO-027  phase recalibration table on SO-026's repeat-1 out-of-fold predictions
+540 recordings / 203 subjects / 80975 windows; 5 sleeper folds x 5 cross-fit seeds; 30 prediction bins x 6 phases, min 40 windows per cell
+onsets on the 30 s grid: 463 / 540
+REPRODUCTION control macro: 44.5288 vs 44.5288 (SO-026 screen) -> OK
+
+W-bMAE in seconds (lower is better); each recording averaged over the cross-fit seeds
+  variant                            unseen     seen    macro   macro over seeds (min-max)
+  control                             45.17    43.89    44.53   
+  control + bins only                 44.55    43.48    44.01   43.93-44.06
+  control + snap                      44.38    43.08    43.73   
+  control + table                     43.43    42.30    42.86   42.84-42.90
+  control + table, wrong phase        46.10    45.06    45.58   45.54-45.65
+  n2_phase                            44.76    43.53    44.15   
+  n2_phase + table                    43.34    42.29    42.81   42.77-42.86
+  n2_phase_nearfar                    44.55    43.15    43.85   
+  n2_phase_nearfar + table            43.24    41.84    42.54   42.51-42.57
+
+Gain (s; positive = better), 95% sleeper-level bootstrap CI
+  comparison                                                   unseen                   seen                  macro
+  control + table vs control                    +1.74 [ +1.27, +2.22]  +1.59 [ +1.10, +2.06]  +1.66 [ +1.21, +2.12]
+  control + bins only vs control                +0.62 [ +0.19, +1.05]  +0.41 [ -0.01, +0.83]  +0.52 [ +0.11, +0.92]
+  control + snap vs control                     +0.79 [ +0.58, +0.99]  +0.81 [ +0.58, +1.03]  +0.80 [ +0.61, +0.97]
+  control + table vs control + bins only        +1.12 [ +0.91, +1.31]  +1.18 [ +0.94, +1.39]  +1.15 [ +0.95, +1.33]
+  control + table, wrong phase vs control       -0.93 [ -1.37, -0.48]  -1.17 [ -1.60, -0.74]  -1.05 [ -1.47, -0.63]
+  n2_phase + table vs control                   +1.83 [ +1.29, +2.38]  +1.60 [ +1.05, +2.16]  +1.71 [ +1.22, +2.22]
+  n2_phase_nearfar + table vs control           +1.93 [ +1.43, +2.44]  +2.05 [ +1.38, +2.72]  +1.99 [ +1.47, +2.51]
+  n2_phase_nearfar + table vs control + table   +0.19 [ -0.20, +0.58]  +0.47 [ -0.01, +0.95]  +0.33 [ -0.03, +0.67]
+
+Subsets, macro (control -> control + table; wrong phase)
+  on-grid     (463 recs):  43.34 ->  41.17 (+2.18); wrong phase  44.35
+  off-grid    ( 77 recs):  51.65 ->  53.07 (-1.42); wrong phase  52.95
+  train split (500 recs):  44.21 ->  42.46 (+1.75); wrong phase  45.16
+  test split  ( 40 recs):  48.32 ->  47.66 (+0.66); wrong phase  50.57
+  early onset (<= 180 s): change vs control (positive = worse) unseen -1.40  seen -2.12
+
+Macro W-bMAE split by true-time bin (rows add up to the totals); [0,40) mean signed error
+  variant                              [0,40)    [40,90)   [90,300)  [300,600]   [0,40) bias
+  control                               10.32       9.18      13.05      11.98      +15.2
+  control + bins only                    8.30       9.33      14.36      12.01      +11.4
+  control + snap                         9.66       9.06      13.03      11.98      +15.3
+  control + table                        7.08       9.45      14.33      12.00       +8.7
+  control + table, wrong phase           9.39       9.83      14.35      12.01       +9.7
+  n2_phase                               9.84       9.26      13.11      11.94      +14.1
+  n2_phase + table                       6.93       9.52      14.37      11.99       +8.7
+  n2_phase_nearfar                       9.74       9.05      13.24      11.82      +13.8
+  n2_phase_nearfar + table               7.02       9.37      14.28      11.87       +8.9
+
+Package table (control, all out-of-fold predictions): 168 of 180 cells filled
+
+Decision rule (SO-027 record)
+  PASS  1 control + table macro gain >= 1.0 s (+1.66)
+  PASS  2 macro interval lower end > 0.5 s (+1.21)
+  PASS  3 both protocols positive (interval lower end > 0)
+  -> CANDIDATE: package the sealed SO-024 model + table.json (upload 1)
+  (reported, not gated: wrong-phase and off-grid rows; the near/far secondary needs repeats 2-3 to package)

@@ -60,7 +60,7 @@ table and the log at the end of every working session.
 | SO-024 | Streaming Codabench package of the SO-023 model (`post_n2score`), 500-train and all-540 versions | **completed** | train: offline 47.77 on the 40 test recordings (control 53.35), replay 47.771794 (6e-6) ✔; all: replay 36.312903 vs 36.3081 (**4.8e-3, over the 1e-3 tolerance**; traced to rounding flips in 2 of 5,869 windows, not the score); 2.9-3.0 ms per window, the score adds 0.04 ms | accepted (all: with the recorded check-7 deviation); `submissions\SO-024-n2score-all.zip` ready for sealed upload 2 | [SO-024](../experiments/configs/SO-024.md) |
 | SO-025 | More state scores built like the N2 score (continuous `depth` from pre- and post-onset windows; `nearfar`) on `post_n2score` | **completed** (stage 0 + screen) | stage 0: far-contrast AUC N2 0.61, depth 0.67, nearfar 0.68 (not redundant); repeat 1: control 44.53 (reproduces SO-021 fold by fold); **`n2_depth` 44.33 (+0.20 [−0.07, +0.46])**; `n2_nearfar` 44.12 (+0.41 [+0.12, +0.70]); the far bins barely move (≤ 0.06 s) | screen FAIL (needs ≥ 0.3 s); nearfar below the 0.5 s bar for its own experiment; better far-side AUC does not reach the regressor's far-bin error | [SO-025](../experiments/configs/SO-025.md) |
 | SO-026 | Epoch phase `(-t) mod 30` on `post_n2score` (86% of onsets sit on the 30 s scoring grid), with epoch-aligned and near/far stacking candidates | **completed (screen) — FAIL** | `n2_phase` 44.15 (+0.38 [+0.18, +0.58]); `n2_phase_nearfar` 43.85; shifted 44.64 | screen ≥ 0.5 s; full: CI > 0 and ≥ 0.5 s, ≥ 0.3 s on repeats 2-3, shifted-phase downside ≤ 1.5 s; stacking variant joins if ≥ 0.3 s over `n2_phase` (family-wise CI > 0) | [SO-026](../experiments/configs/SO-026.md) |
-| SO-027 | Phase recalibration table (prediction bin × `(-t) mod 30`, cross-fitted on sleepers) on SO-026's saved predictions; no training | **planned** (record and script 2026-11-15) | — | gain ≥ 1.0 s, interval lower end > 0.5 s, both protocols > 0 | [SO-027](../experiments/configs/SO-027.md) |
+| SO-027 | Phase recalibration table (prediction bin × `(-t) mod 30`, cross-fitted on sleepers) on SO-026's saved predictions; no training | **completed — PASS** | control + table 42.86 (+1.66 [+1.21, +2.12]); wrong phase 45.58; near/far + table 42.54 | gain ≥ 1.0 s, interval lower end > 0.5 s, both protocols > 0 | [SO-027](../experiments/configs/SO-027.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -381,4 +381,11 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   - Bin count moves the result by about 0.25 s, so the SO-027 design is fixed in its record before the run.
   - Suggested uploads: (1) sealed SO-024 model + table, which also tests the sealed grid; (2) if it holds,
     near/far + table after repeats 2-3; (3) reserve.
-- **SO-027 planned** (record and `scripts/so027_phase_table.py`; no training, minutes). Next number: SO-028.
+- **SO-027 planned** (record and `scripts/so027_phase_table.py`; no training, minutes).
+- **SO-027: PASS.** The fixed-design table on `post_n2score` gives 42.86, +1.66 [+1.21, +2.12] (unseen +1.74, seen
+  +1.59); +1.15 of it is the phase (vs the same bins alone).
+  - On-grid +2.18, off-grid −1.42; public test split only +0.66 (more off-grid recordings).
+  - Wrong phase: −1.05 [−1.47, −0.63], the downside if the sealed grid is broken.
+  - Near/far + table 42.54 (+0.33 over the primary, interval touches zero).
+  - Next: SO-028, streaming package of SO-024's all-540 model + `table.json`; upload 1 tests the sealed grid.
+    Next number: SO-028.
