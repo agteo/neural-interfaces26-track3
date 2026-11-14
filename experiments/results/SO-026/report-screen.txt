@@ -1,0 +1,61 @@
+SO-026  epoch phase on the SO-023 model (screen run)
+540 recordings / 203 subjects / 80975 pre-onset windows; 1 x 5-fold CV per protocol, 5 inner folds
+onsets on the 30 s grid: 463 / 540 (85.7%); off-grid onsets >= 914 s; train 86.4%, test 77.5%
+CHECK: on-grid windows whose (onset - t) mod 30 equals the phase column: 100.0%
+CHECK: the first 20 epoch-column rows of 12 streams do not change when later scores change -> OK
+
+resume cache C:\bch\resume\so026_058adbca2fb4ad6b: 0 folds already saved (re-run the same command after a freeze to continue; stage 2 reuses stage 1)
+  timing: one outer fold (4 regressors + score fits) took 502 s; 10 folds are about 84 min
+  repeat 1/1 protocol U fold 1/5 (502 s)
+  repeat 1/1 protocol U fold 2/5 (1000 s)
+  repeat 1/1 protocol U fold 3/5 (1454 s)
+  repeat 1/1 protocol U fold 4/5 (1887 s)
+  repeat 1/1 protocol U fold 5/5 (2499 s)
+  repeat 1/1 protocol S fold 1/5 (2929 s)
+  repeat 1/1 protocol S fold 2/5 (3381 s)
+  repeat 1/1 protocol S fold 3/5 (3803 s)
+  repeat 1/1 protocol S fold 4/5 (4217 s)
+  repeat 1/1 protocol S fold 5/5 (4646 s)
+CHECK: 10 control folds equal SO-021's saved folds to 1e-06 s -> OK
+REPRODUCTION control unseen: 45.1704 vs 45.1704 (SO-021 screen / SO-023 repeat 1) -> OK
+REPRODUCTION control seen: 43.8873 vs 43.8873 (SO-021 screen / SO-023 repeat 1) -> OK
+REPRODUCTION control macro: 44.5288 vs 44.5288 (SO-021 screen / SO-023 repeat 1) -> OK
+
+W-bMAE in seconds (lower is better), all repeats of this run
+  variant             cols   unseen     seen    macro
+  constant               0    61.99    61.99    61.99
+  post_n2score         233    45.17    43.89    44.53
+  n2_phase             234    44.76    43.53    44.15
+  n2_phase_epoch       238    44.66    43.47    44.06
+  n2_phase_nearfar     240    44.55    43.15    43.85
+  n2_phase_shifted     234    45.23    44.04    44.64
+
+Per repeat, macro gain over the control (n2_phase / n2_phase_epoch / n2_phase_nearfar / shifted)
+  repeat 1: control  44.53  gains +0.38 / +0.46 / +0.68 / -0.11
+
+Gain over the control `post_n2score` (s; positive = better), 95% sleeper-level bootstrap CI
+  comparison                                 unseen                   seen                  macro
+  n2_phase vs control         +0.41 [ +0.13, +0.69]  +0.35 [ +0.08, +0.64]  +0.38 [ +0.18, +0.58]
+  n2_phase_shifted vs control  -0.06 [ -0.35, +0.24]  -0.16 [ -0.43, +0.12]  -0.11 [ -0.32, +0.10]
+Stacking: gain over `n2_phase`; second line family-wise (2 comparisons)
+  n2_phase_epoch vs n2_phase  +0.10 [ -0.17, +0.37]  +0.06 [ -0.24, +0.38]  +0.08 [ -0.14, +0.30]
+    (family-wise)             +0.10 [ -0.21, +0.41]  +0.06 [ -0.30, +0.43]  +0.08 [ -0.16, +0.34]
+  n2_phase_nearfar vs n2_phase  +0.21 [ -0.19, +0.62]  +0.38 [ -0.03, +0.78]  +0.30 [ -0.03, +0.64]
+    (family-wise)             +0.21 [ -0.25, +0.68]  +0.38 [ -0.09, +0.84]  +0.30 [ -0.08, +0.68]
+
+On-grid / off-grid recordings, macro (control -> n2_phase; shifted)
+  on-grid   (463 recs):  43.34 ->  42.91 (+0.43); shifted  43.51
+  off-grid  ( 77 recs):  51.65 ->  51.56 (+0.09); shifted  51.40
+
+Early-onset recordings (onset <= 180 s): n2_phase change vs control (positive = worse) unseen -3.44  seen +0.83  mean -1.31
+
+Macro W-bMAE split by true-time bin (s of the macro score; rows add up to the totals); [0,40) mean signed error
+  variant                [0,40)    [40,90)   [90,300)  [300,600]   [0,40) bias
+  post_n2score            10.32       9.18      13.05      11.98      +15.2
+  n2_phase                 9.84       9.26      13.11      11.94      +14.1
+  n2_phase_epoch           9.57       9.32      13.17      12.01      +13.6
+  n2_phase_nearfar         9.74       9.05      13.24      11.82      +13.8
+  n2_phase_shifted        10.31       9.29      13.10      11.94      +14.8
+
+STAGE 1 screen (repeat 1): n2_phase macro gain +0.38 s (need >= 0.5)
+  -> STOP: record the screen as the result

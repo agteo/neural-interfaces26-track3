@@ -59,7 +59,7 @@ table and the log at the end of every working session.
 | SO-023 | Confirm SO-021's `post_n2score` (N2-likeness score columns) on the full 3 × 5 run | **completed; candidate** | `post_n2score` macro **44.42 vs 47.94** (gain **+3.51 s** [+2.62, +4.42]); repeats 2-3: +3.64, +3.43; both groups; [0,40) +4.5 s, [40,90) -3.2 s; early-onset -11.5 s | checks 1-5 pass; the largest gain so far; check 6 (streaming cost) at packaging: SO-024 | [SO-023](../experiments/configs/SO-023.md) |
 | SO-024 | Streaming Codabench package of the SO-023 model (`post_n2score`), 500-train and all-540 versions | **completed** | train: offline 47.77 on the 40 test recordings (control 53.35), replay 47.771794 (6e-6) ✔; all: replay 36.312903 vs 36.3081 (**4.8e-3, over the 1e-3 tolerance**; traced to rounding flips in 2 of 5,869 windows, not the score); 2.9-3.0 ms per window, the score adds 0.04 ms | accepted (all: with the recorded check-7 deviation); `submissions\SO-024-n2score-all.zip` ready for sealed upload 2 | [SO-024](../experiments/configs/SO-024.md) |
 | SO-025 | More state scores built like the N2 score (continuous `depth` from pre- and post-onset windows; `nearfar`) on `post_n2score` | **completed** (stage 0 + screen) | stage 0: far-contrast AUC N2 0.61, depth 0.67, nearfar 0.68 (not redundant); repeat 1: control 44.53 (reproduces SO-021 fold by fold); **`n2_depth` 44.33 (+0.20 [−0.07, +0.46])**; `n2_nearfar` 44.12 (+0.41 [+0.12, +0.70]); the far bins barely move (≤ 0.06 s) | screen FAIL (needs ≥ 0.3 s); nearfar below the 0.5 s bar for its own experiment; better far-side AUC does not reach the regressor's far-bin error | [SO-025](../experiments/configs/SO-025.md) |
-| SO-026 | Epoch phase `(-t) mod 30` on `post_n2score` (86% of onsets sit on the 30 s scoring grid), with epoch-aligned and near/far stacking candidates | **planned** (record and script 2026-11-14) | — | screen ≥ 0.5 s; full: CI > 0 and ≥ 0.5 s, ≥ 0.3 s on repeats 2-3, shifted-phase downside ≤ 1.5 s; stacking variant joins if ≥ 0.3 s over `n2_phase` (family-wise CI > 0) | [SO-026](../experiments/configs/SO-026.md) |
+| SO-026 | Epoch phase `(-t) mod 30` on `post_n2score` (86% of onsets sit on the 30 s scoring grid), with epoch-aligned and near/far stacking candidates | **completed (screen) — FAIL** | `n2_phase` 44.15 (+0.38 [+0.18, +0.58]); `n2_phase_nearfar` 43.85; shifted 44.64 | screen ≥ 0.5 s; full: CI > 0 and ≥ 0.5 s, ≥ 0.3 s on repeats 2-3, shifted-phase downside ≤ 1.5 s; stacking variant joins if ≥ 0.3 s over `n2_phase` (family-wise CI > 0) | [SO-026](../experiments/configs/SO-026.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -360,3 +360,15 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   - **Variants:** primary `n2_phase` (control + `(-t) mod 30`); stacking candidates `n2_phase_epoch` (epoch-aligned N2-score columns) and `n2_phase_nearfar`.
   - **Downside check:** the `n2_phase` model evaluated with a shifted phase, in case the sealed grid were broken.
   - **Must be disclosed in the method description.** Next number: SO-027.
+
+### 2026-11-15
+
+- **SO-026 screen: FAIL by the pre-registered bar, but the phase effect is real.**
+  - `n2_phase` 44.15 against the control's 44.53: +0.38 [+0.18, +0.58]; both groups gain. The bar was 0.5 s.
+  - The gain is where the mechanism says: on-grid +0.43 against off-grid +0.09, and [0,40) 10.32 → 9.84. A shifted
+    phase gives −0.11 [−0.32, +0.10].
+  - Stacking: `n2_phase_nearfar` 43.85 (+0.30 over `n2_phase`, family-wise interval crosses zero); epoch-aligned
+    columns +0.08.
+  - The [0,40) bias only falls from +15.2 to +14.1 s. As a regressor column, the phase recovers less than the
+    crude cross-fitted table did (0.55-1.47 s).
+  - Next: SO-027, the phase as a cross-fitted recalibration layer on saved out-of-fold predictions.
