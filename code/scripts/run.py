@@ -100,6 +100,9 @@ REGISTRY: dict[int, dict] = {
     25: dict(title="Depth and near/far state scores (learned like the N2 score) on the SO-023 model",
              script="so025_state_scores.py", prereq="so021_extract_postonset.py",
              test_args=["--test"]),
+    26: dict(title="Epoch phase (-t mod 30) on the SO-023 model, with epoch-aligned and near/far stacking candidates",
+             script="so026_phase.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {

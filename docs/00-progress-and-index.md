@@ -59,6 +59,7 @@ table and the log at the end of every working session.
 | SO-023 | Confirm SO-021's `post_n2score` (N2-likeness score columns) on the full 3 × 5 run | **completed; candidate** | `post_n2score` macro **44.42 vs 47.94** (gain **+3.51 s** [+2.62, +4.42]); repeats 2-3: +3.64, +3.43; both groups; [0,40) +4.5 s, [40,90) -3.2 s; early-onset -11.5 s | checks 1-5 pass; the largest gain so far; check 6 (streaming cost) at packaging: SO-024 | [SO-023](../experiments/configs/SO-023.md) |
 | SO-024 | Streaming Codabench package of the SO-023 model (`post_n2score`), 500-train and all-540 versions | **completed** | train: offline 47.77 on the 40 test recordings (control 53.35), replay 47.771794 (6e-6) ✔; all: replay 36.312903 vs 36.3081 (**4.8e-3, over the 1e-3 tolerance**; traced to rounding flips in 2 of 5,869 windows, not the score); 2.9-3.0 ms per window, the score adds 0.04 ms | accepted (all: with the recorded check-7 deviation); `submissions\SO-024-n2score-all.zip` ready for sealed upload 2 | [SO-024](../experiments/configs/SO-024.md) |
 | SO-025 | More state scores built like the N2 score (continuous `depth` from pre- and post-onset windows; `nearfar`) on `post_n2score` | **completed** (stage 0 + screen) | stage 0: far-contrast AUC N2 0.61, depth 0.67, nearfar 0.68 (not redundant); repeat 1: control 44.53 (reproduces SO-021 fold by fold); **`n2_depth` 44.33 (+0.20 [−0.07, +0.46])**; `n2_nearfar` 44.12 (+0.41 [+0.12, +0.70]); the far bins barely move (≤ 0.06 s) | screen FAIL (needs ≥ 0.3 s); nearfar below the 0.5 s bar for its own experiment; better far-side AUC does not reach the regressor's far-bin error | [SO-025](../experiments/configs/SO-025.md) |
+| SO-026 | Epoch phase `(-t) mod 30` on `post_n2score` (86% of onsets sit on the 30 s scoring grid), with epoch-aligned and near/far stacking candidates | **planned** (record and script 2026-11-14) | — | screen ≥ 0.5 s; full: CI > 0 and ≥ 0.5 s, ≥ 0.3 s on repeats 2-3, shifted-phase downside ≤ 1.5 s; stacking variant joins if ≥ 0.3 s over `n2_phase` (family-wise CI > 0) | [SO-026](../experiments/configs/SO-026.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -347,3 +348,15 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   - **The missed windows look far on the EEG:** [0,40) windows predicted ≥ 90 s have a median N2 logit of −1.9, close to far windows (−3.1) and far from correctly placed ones (+1.8).
   - **No fix after the fact:** clipping [0,40) to ≤ 20 s would give 39.3 (an oracle that uses the truth), but the same rule without the truth (set every prediction ≥ 90 s to 30) gives 60.7.
   - **Conclusion:** the near bin is again an information limit, not a fixable bias. The one specific pattern is fast sleepers, where the time prior pushes predictions up while the EEG does not yet look like N2.
+- **External review (Fable, read-only) found what the breakdowns missed: the labels sit on the 30 s scoring-epoch grid.** Checked:
+  - **On the grid:** 463 of 540 onsets (86%) are multiples of 30 s from the recording start. For them, `(onset - t) mod 30 = (-t) mod 30` in every window.
+  - **Off the grid (77):** all have onset ≥ 914 s. Every recording ends exactly 300 s after onset, and the longest onset is 1500 s; the long recordings look start-cropped.
+  - **Splits:** train 86.4% on the grid, test 77.5% (31/40, within noise).
+  - **Sealed:** the scientific FAQ says sealed streams start "at the beginning of each selected recording", with "no random stream start".
+  - **Value:** a cross-fitted prediction-bin × phase table gives 43.06-43.98 against 44.11-45.01 without the phase (3 splits; control 44.53). A placebo 25 s grid gives 44.73.
+  - **Correction:** the "information limit" conclusions above held only for our columns; `t` and `log t` cannot express the phase.
+  - **Process points taken from the review:** look at label structure before modelling; screens of one repeat are underpowered for 0.3-0.5 s bars; stack small gains that have positive intervals instead of discarding them one by one.
+- **SO-026 planned** (record and `scripts/so026_phase.py`).
+  - **Variants:** primary `n2_phase` (control + `(-t) mod 30`); stacking candidates `n2_phase_epoch` (epoch-aligned N2-score columns) and `n2_phase_nearfar`.
+  - **Downside check:** the `n2_phase` model evaluated with a shifted phase, in case the sealed grid were broken.
+  - **Must be disclosed in the method description.** Next number: SO-027.
