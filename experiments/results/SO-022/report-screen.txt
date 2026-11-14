@@ -1,0 +1,55 @@
+SO-022  waking signs and recency on the SO-023 model (screen run)
+540 recordings / 203 subjects / 80975 pre-onset windows; 1 x 5-fold CV per protocol, 5 inner folds; added columns: 12 (prim) + 12 (recency)
+thresholds (first-minute medians): fr_p2p 1.439, sem_pow -0.104, emg_tp 1.219, emg_af 0.795, amp_max 2.264, alpha_frac 0.000
+CHECK: the first 20 rows of the prim and recency columns of 12 recordings do not change when the stream is cut after row 20 -> OK
+
+resume cache C:\bch\resume\so022_21fac57b3c88dcd3: 5 folds already saved (re-run the same command after a freeze to continue; stage 2 reuses stage 1)
+  repeat 1/1 protocol U fold 1/5 (0 s)  [from resume cache]
+  repeat 1/1 protocol U fold 2/5 (0 s)  [from resume cache]
+  repeat 1/1 protocol U fold 3/5 (0 s)  [from resume cache]
+  repeat 1/1 protocol U fold 4/5 (0 s)  [from resume cache]
+  repeat 1/1 protocol U fold 5/5 (0 s)  [from resume cache]
+  timing: one outer fold (3 regressors + 6 classifiers) took 212 s; 10 folds are about 35 min
+  repeat 1/1 protocol S fold 1/5 (212 s)
+  repeat 1/1 protocol S fold 2/5 (438 s)
+  repeat 1/1 protocol S fold 3/5 (663 s)
+  repeat 1/1 protocol S fold 4/5 (902 s)
+  repeat 1/1 protocol S fold 5/5 (1126 s)
+REPEAT 1 control unseen: 45.1704 vs 45.1704 (SO-021 screen / SO-023) -> OK
+REPEAT 1 control seen: 43.8873 vs 43.8873 (SO-021 screen / SO-023) -> OK
+REPEAT 1 control macro: 44.5288 vs 44.5288 (SO-021 screen / SO-023) -> OK
+
+W-bMAE in seconds (lower is better), all repeats of this run
+  variant           cols   unseen     seen    macro
+  constant             0    61.99    61.99    61.99
+  post_n2score       233    45.17    43.89    44.53
+  n2_prim            245    44.98    43.76    44.37
+  n2_recency         257    44.84    43.87    44.35
+
+Per repeat, macro (control / n2_prim / n2_recency)
+  repeat 1:   44.53 /   44.37 /   44.35   (gains +0.16 / +0.18)
+
+Gain over the control `post_n2score` (s; positive = better), 95% sleeper-level bootstrap CI; second line: family-wise (2 comparisons)
+  comparison                             unseen                   seen                  macro
+  n2_prim vs control      +0.19 [ -0.12, +0.50]  +0.13 [ -0.17, +0.43]  +0.16 [ -0.06, +0.37]
+    (family-wise)         +0.19 [ -0.16, +0.55]  +0.13 [ -0.22, +0.47]  +0.16 [ -0.09, +0.40]
+  n2_recency vs control   +0.33 [ +0.00, +0.67]  +0.02 [ -0.32, +0.36]  +0.18 [ -0.08, +0.43]
+    (family-wise)         +0.33 [ -0.04, +0.72]  +0.02 [ -0.37, +0.41]  +0.18 [ -0.11, +0.47]
+  recency vs prim         +0.14 [ -0.11, +0.43]  -0.10 [ -0.38, +0.18]  +0.02 [ -0.18, +0.23]   <- mechanism: recency alone
+
+Early-onset recordings (onset <= 180 s): n2_recency change vs control (positive = worse) unseen -11.71  seen -1.11  mean -6.41
+
+MAE per true-time bin (s), mean of the two protocols
+  variant              [0,40)    [40,90)   [90,300)  [300,600]
+  constant               17.2       27.9      156.4      483.3
+  post_n2score           19.3       34.1       81.7      318.2
+  n2_prim                19.2       34.1       81.4      319.0
+  n2_recency             19.3       33.9       81.5      319.0
+
+Mean signed error per true-time bin (prediction minus truth, s; positive = predicts too far from onset)
+  post_n2score          +15.2       +2.6      -54.9     -318.0
+  n2_prim               +15.1       +2.4      -55.3     -318.7
+  n2_recency            +15.2       +2.5      -55.4     -318.7
+
+STAGE 1 screen (repeat 1): n2_recency macro gain +0.18 s (need >= 0.3)
+  -> STOP: record the screen as the result

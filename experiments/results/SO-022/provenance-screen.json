@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-14T11:51:38Z",
+  "retroactive": false,
+  "command": [
+    "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\2026-competition\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\2026-competition\\scripts\\so022_event_recency.py",
+    "--screen"
+  ],
+  "cwd": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\2026-competition",
+  "python": "3.12.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "lightning": "2.6.6",
+    "neuralbench": "0.4.0",
+    "benchopt": "1.10.0",
+    "exca": "0.5.29",
+    "mne": "1.13.2",
+    "braindecode": "1.8.1"
+  },
+  "workspace_commit": "9c16b6350677b7aae5a0539b1e11130e91f775f8",
+  "mirror_has_uncommitted_changes": false,
+  "organizer_commit": "2b53aec91c111f8b5423b6674f096c48cc1a99af",
+  "scripts": [
+    {
+      "path": "provenance.py",
+      "sha256": "5f84bb91fc7714f4d8129566c485993fb97030104bf318a9239ab4f702217406",
+      "committed_sha256": "5f84bb91fc7714f4d8129566c485993fb97030104bf318a9239ab4f702217406",
+      "matches_commit": true
+    },
+    {
+      "path": "so005_explore_targets.py",
+      "sha256": "93525b2e6ec936b93e57b611b0d904199f9908e7922b23ccea7ced536dfff95a",
+      "committed_sha256": "93525b2e6ec936b93e57b611b0d904199f9908e7922b23ccea7ced536dfff95a",
+      "matches_commit": true
+    },
+    {
+      "path": "so007_bootstrap_time_only.py",
+      "sha256": "fc56eef25ee4e5d92c44fc9e88e3f63aa0f873fa2da2c21199f7e15f52fd85e3",
+      "committed_sha256": "fc56eef25ee4e5d92c44fc9e88e3f63aa0f873fa2da2c21199f7e15f52fd85e3",
+      "matches_commit": true
+    },
+    {
+      "path": "so008_countdown_experiment.py",
+      "sha256": "475894ca150a8df38e3ef790e7842fe8cb01afe8a8429b6c6d7d9cf5d22992e5",
+      "committed_sha256": "475894ca150a8df38e3ef790e7842fe8cb01afe8a8429b6c6d7d9cf5d22992e5",
+      "matches_commit": true
+    },
+    {
+      "path": "so008_extract_features.py",
+      "sha256": "9a22f2eb496af2f6e78586c6d44deeea3a8814dc0eb1b8a8d3b43872992d4792",
+      "committed_sha256": "9a22f2eb496af2f6e78586c6d44deeea3a8814dc0eb1b8a8d3b43872992d4792",
+      "matches_commit": true
+    },
+    {
+      "path": "so012_seen_unseen.py",
+      "sha256": "d3834eff5d6024104fe3003645df06725761397c9130c69ae67daca57bb1b0eb",
+      "committed_sha256": "d3834eff5d6024104fe3003645df06725761397c9130c69ae67daca57bb1b0eb",
+      "matches_commit": true
+    },
+    {
+      "path": "so015_feature_ablation.py",
+      "sha256": "e0320d6dcdb32de66fbd2ec9cf42966ef6903482c98704964f4c5ed3639eb817",
+      "committed_sha256": "e0320d6dcdb32de66fbd2ec9cf42966ef6903482c98704964f4c5ed3639eb817",
+      "matches_commit": true
+    },
+    {
+      "path": "so016_extract_features.py",
+      "sha256": "4c774980ca3f61f730f16b536946ad7eb7f3a1e1e9083010815654aba241f14e",
+      "committed_sha256": "4c774980ca3f61f730f16b536946ad7eb7f3a1e1e9083010815654aba241f14e",
+      "matches_commit": true
+    },
+    {
+      "path": "so020_latent_onset_filter.py",
+      "sha256": "897f64a0bf7a89507f166e789471e5faa63cb148ade96fcd743da0100909ddc4",
+      "committed_sha256": "897f64a0bf7a89507f166e789471e5faa63cb148ade96fcd743da0100909ddc4",
+      "matches_commit": true
+    },
+    {
+      "path": "so021_extract_postonset.py",
+      "sha256": "1ee304a2e3f4dde35eda830761b4317a77e00102a57b60104572a1d269f05e5d",
+      "committed_sha256": "1ee304a2e3f4dde35eda830761b4317a77e00102a57b60104572a1d269f05e5d",
+      "matches_commit": true
+    },
+    {
+      "path": "so021_post_onset.py",
+      "sha256": "2433597208b232766b5c27629846dae985fdfd0dcbbe353d44064345c05e22ab",
+      "committed_sha256": "2433597208b232766b5c27629846dae985fdfd0dcbbe353d44064345c05e22ab",
+      "matches_commit": true
+    },
+    {
+      "path": "so022_event_recency.py",
+      "sha256": "b4a2f941a0c1a015b18418878cd4e41b602a60839ce23abaa24b73e8d25c04ae",
+      "committed_sha256": "b4a2f941a0c1a015b18418878cd4e41b602a60839ce23abaa24b73e8d25c04ae",
+      "matches_commit": true
+    },
+    {
+      "path": "so022_extract_events.py",
+      "sha256": "b0e6eed51d0869336758eaef33458900d3acc542300d53543dfbe8342f6040da",
+      "committed_sha256": "b0e6eed51d0869336758eaef33458900d3acc542300d53543dfbe8342f6040da",
+      "matches_commit": true
+    }
+  ],
+  "all_scripts_match_commit": true,
+  "extra": {
+    "features": {
+      "path": "C:\\bch\\features\\muse_bandpower_v1.npz",
+      "sha256": "4cb880353325b1ab7d86b1a0f1bdf270f0babc7bd3028434a98a40cd63cdf0cc",
+      "bytes": 8612694
+    },
+    "extra": {
+      "path": "C:\\bch\\features\\muse_extra_v1.npz",
+      "sha256": "0433851371065686af26de3923d1bc2ca4e4cf8642630db545fb20226072d55b",
+      "bytes": 6993476
+    },
+    "post": {
+      "path": "C:\\bch\\features\\muse_postonset_v1.npz",
+      "sha256": "50f992e5e45a0b71877cd57b73600932efe7d44cd190d71cfb8cfe053b2e806f",
+      "bytes": 6225191
+    },
+    "events": {
+      "path": "C:\\bch\\features\\muse_events_v1.npz",
+      "sha256": "af5ecfda95f0ce863bdb2909f8b422edfa7a74463ddffdcc486b9a67a2aee640",
+      "bytes": 1614850
+    },
+    "seed": 33
+  }
+}
