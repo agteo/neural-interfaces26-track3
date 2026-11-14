@@ -103,6 +103,8 @@ REGISTRY: dict[int, dict] = {
     26: dict(title="Epoch phase (-t mod 30) on the SO-023 model, with epoch-aligned and near/far stacking candidates",
              script="so026_phase.py", prereq="so021_extract_postonset.py",
              test_args=["--test"]),
+    27: dict(title="Phase recalibration table (prediction bin x (-t) mod 30) on SO-026's saved out-of-fold predictions",
+             script="so027_phase_table.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
