@@ -408,4 +408,33 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   [300,600] and off the grid); with the table 43.19. A post-hoc hybrid (lattice where the bag predicts far) never
   beats the pick.
   - **Conclusion:** no clean package is projected below 40 s; under the user's bar, no upload. Next number: SO-029.
+- **Third review (Fable, read-only):** the remaining error is adjacent-bin confusion spread over all recording types;
+  removing ~1.5 s needs a new detector with conditional AUC around 0.86. Seen-sleeper history: dead even with oracle
+  identity (at most +0.25). Raw-signal deep nets: not recommended. Only candidate: an external pretrained stager.
+- **Gate for the external stager (exploratory; YASA 0.8.1 pretrained on NSRR, separate venv, scripts in the
+  session scratchpad): FAIL.** Causal staging (each 30 s epoch from the prefix up to its end), AF8-TP9 and AF7-TP10.
+  - Raw AUC is real (1 - P(W) for y < 40: 0.81), but given the current prediction it adds almost nothing:
+    conditional AUC for y < 90 is 0.56 (bar 0.8; y < 40 0.59, y >= 300 0.51).
+  - Quick gains are negative: table with a stager axis 42.87 against 42.38; a stacker with the YASA columns 42.85
+    against 42.83 without them.
+  - **Conclusion:** no clean route to a projected sealed score below 40 has been found. Best clean package:
+    `nearfar_bag` + table, CV 42.38 (repeat 1), projected about 41.3.
+
+### 2026-11-16
+
+- **Gate for causal spindle / slow-wave events (exploratory; AASM N2 rule; scripts and log in
+  `experiments/exploratory/2026-11-16-external-detectors/`): FAIL.** YASA `spindles_detect` / `sw_detect` on
+  [t-15, t) per 5 s window, counting events starting in the window's own 5 s; context columns: counts over the last
+  15/30/60 s, cumulative, rate excess, time since last event, events in the epoch's second half. Windows match the
+  feature cache row for row (80,975).
+  - Spindles do rise towards onset (per window: 0.143 for y < 40, 0.051 for y >= 300), but given the bag prediction
+    the best column (cumulative spindles) has conditional AUC 0.55 for y < 90 (bar 0.8); the rest 0.47-0.54.
+  - Slow waves run the other way (0.005 for y < 40, 0.328 for y >= 300): most likely frontal eye movements and
+    blinks detected as slow waves, i.e. a wake marker the model already has.
+  - Quick gains (cross-fitted, 3 seeds): table 42.38; stacker + table 42.83; stacker + events + table 43.26
+    (-0.43 [-0.87, -0.04] against the stacker without events).
+  - The red joblib `_count_physical_cores` traceback printed at start-up is a harmless warning (missing `wmic`).
+  - **Conclusion:** second external detector that finds real sleep signal already captured by the current features.
+    Best clean package unchanged: `nearfar_bag` + table, CV 42.38, projected about 41.3; no upload under the bar.
+    Next number: SO-029.
 
