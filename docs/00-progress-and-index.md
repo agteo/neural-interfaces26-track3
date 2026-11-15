@@ -61,7 +61,7 @@ table and the log at the end of every working session.
 | SO-025 | More state scores built like the N2 score (continuous `depth` from pre- and post-onset windows; `nearfar`) on `post_n2score` | **completed** (stage 0 + screen) | stage 0: far-contrast AUC N2 0.61, depth 0.67, nearfar 0.68 (not redundant); repeat 1: control 44.53 (reproduces SO-021 fold by fold); **`n2_depth` 44.33 (+0.20 [−0.07, +0.46])**; `n2_nearfar` 44.12 (+0.41 [+0.12, +0.70]); the far bins barely move (≤ 0.06 s) | screen FAIL (needs ≥ 0.3 s); nearfar below the 0.5 s bar for its own experiment; better far-side AUC does not reach the regressor's far-bin error | [SO-025](../experiments/configs/SO-025.md) |
 | SO-026 | Epoch phase `(-t) mod 30` on `post_n2score` (86% of onsets sit on the 30 s scoring grid), with epoch-aligned and near/far stacking candidates | **completed (screen) — FAIL** | `n2_phase` 44.15 (+0.38 [+0.18, +0.58]); `n2_phase_nearfar` 43.85; shifted 44.64 | screen ≥ 0.5 s; full: CI > 0 and ≥ 0.5 s, ≥ 0.3 s on repeats 2-3, shifted-phase downside ≤ 1.5 s; stacking variant joins if ≥ 0.3 s over `n2_phase` (family-wise CI > 0) | [SO-026](../experiments/configs/SO-026.md) |
 | SO-027 | Phase recalibration table (prediction bin × `(-t) mod 30`, cross-fitted on sleepers) on SO-026's saved predictions; no training | **completed — PASS** | control + table 42.86 (+1.66 [+1.21, +2.12]); wrong phase 45.58; near/far + table 42.54 | gain ≥ 1.0 s, interval lower end > 0.5 s, both protocols > 0 | [SO-027](../experiments/configs/SO-027.md) |
-| SO-028 | Lattice (onset-epoch) classifier and seed-bagging vs near/far + phase table: the sub-40 attempt | **planned** (record and script 2026-11-15) | — | screen: best of 3 candidates ≤ 41.1; full: ≤ 41.0 (projected sealed < 40), repeats 2-3 ≤ 41.2, family-wise gain > 0 over near/far + table | [SO-028](../experiments/configs/SO-028.md) |
+| SO-028 | Lattice (onset-epoch) classifier and seed-bagging vs near/far + phase table: the sub-40 attempt | **completed (screen) — FAIL** | best `nearfar_bag+table` 42.38 (projected sealed 41.3); `lattice` 48.37; `lattice+table` 43.19 | screen: best of 3 candidates ≤ 41.1; full: ≤ 41.0 (projected sealed < 40), repeats 2-3 ≤ 41.2, family-wise gain > 0 over near/far + table | [SO-028](../experiments/configs/SO-028.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -403,4 +403,9 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - **SO-028 planned** (record and `scripts/so028_lattice.py`): a 21-class classifier over the 30 s lattice
   (median of its distribution), a 3-seed bag, and the table on each, against near/far + table. Bar: 3-repeat CV
   ≤ 41.0 (projected sealed < 40 with the observed 1.04 s offset). Next number: SO-029.
+- **SO-028 screen: FAIL.** Best candidate `nearfar_bag+table` 42.38 (bar 41.1; projected sealed 41.3), +0.16 over
+  near/far + table. The lattice classifier is far worse (48.37; [40,90) and [90,300) much worse, better only in
+  [300,600] and off the grid); with the table 43.19. A post-hoc hybrid (lattice where the bag predicts far) never
+  beats the pick.
+  - **Conclusion:** no clean package is projected below 40 s; under the user's bar, no upload. Next number: SO-029.
 

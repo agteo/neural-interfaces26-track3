@@ -1,0 +1,63 @@
+SO-028  lattice classifier and seed-bagging vs near/far + table (screen run)
+540 recordings / 203 subjects / 80975 windows; 1 x 5-fold CV per protocol, 5 inner folds; 21 lattice classes
+CHECK: the lattice holds the true target exactly in 100.0% of on-grid windows (49.3% off the grid)
+
+resume cache C:\bch\resume\so028_16a6542a9338737b: 0 folds already saved (re-run the same command after a freeze to continue; stage 2 reuses stage 1)
+  timing: one outer fold (score fits + 3 regressors + lattice classifier) took 681 s; 10 folds are about 113 min
+  repeat 1/1 protocol U fold 1/5 (681 s)
+  repeat 1/1 protocol U fold 2/5 (1372 s)
+  repeat 1/1 protocol U fold 3/5 (2067 s)
+  repeat 1/1 protocol U fold 4/5 (2757 s)
+  repeat 1/1 protocol U fold 5/5 (3457 s)
+  repeat 1/1 protocol S fold 1/5 (4152 s)
+  repeat 1/1 protocol S fold 2/5 (4845 s)
+  repeat 1/1 protocol S fold 3/5 (5529 s)
+  repeat 1/1 protocol S fold 4/5 (6210 s)
+  repeat 1/1 protocol S fold 5/5 (6993 s)
+CHECK: 10 n2_phase_nearfar folds equal SO-026's saved folds to 1e-06 s -> OK
+REPRODUCTION n2_phase_nearfar repeat-1 macro: 43.8507 vs 43.8507 (SO-026 screen) -> OK
+
+W-bMAE in seconds (lower is better), all repeats of this run; projected sealed = macro - 1.04
+  variant                      unseen     seen    macro  sealed?
+  n2_phase_nearfar              44.55    43.15    43.85    42.81
+  nearfar_bag                   44.45    42.99    43.72    42.68
+  lattice                       50.29    46.45    48.37    47.33 *
+  lattice_shifted               53.34    49.57    51.45    50.41
+  n2_phase_nearfar+table        43.24    41.84    42.54    41.50  (comparator)
+  nearfar_bag+table             43.09    41.66    42.38    41.34 *
+  lattice+table                 44.05    42.33    43.19    42.15 *
+  * pre-registered candidates
+
+Per repeat, macro
+  repeat 1: n2_phase_nearfar+table 42.54  lattice 48.37  lattice+table 43.19  nearfar_bag+table 42.38
+
+Gain (s; positive = better), 95% sleeper-level bootstrap CI; candidates also family-wise (3)
+  comparison                                                   unseen                   seen                  macro
+  lattice vs n2_phase_nearfar+table             -7.04 [-10.73, -3.81]  -4.62 [ -7.21, -2.18]  -5.83 [ -8.77, -3.12]
+    (family-wise)                               -7.04 [-11.45, -3.23]  -4.62 [ -7.87, -1.66]  -5.83 [ -9.34, -2.63]
+  lattice+table vs n2_phase_nearfar+table       -0.81 [ -1.95, +0.24]  -0.50 [ -1.42, +0.36]  -0.65 [ -1.53, +0.17]
+    (family-wise)                               -0.81 [ -2.22, +0.44]  -0.50 [ -1.61, +0.55]  -0.65 [ -1.73, +0.36]
+  nearfar_bag+table vs n2_phase_nearfar+table   +0.15 [ -0.07, +0.38]  +0.18 [ -0.02, +0.37]  +0.16 [ +0.02, +0.30]
+    (family-wise)                               +0.15 [ -0.13, +0.42]  +0.18 [ -0.06, +0.42]  +0.16 [ -0.01, +0.33]
+  nearfar_bag vs n2_phase_nearfar               +0.10 [ -0.10, +0.30]  +0.16 [ +0.01, +0.32]  +0.13 [ +0.00, +0.26]
+  lattice vs n2_phase_nearfar                   -5.74 [ -9.28, -2.60]  -3.30 [ -5.71, -1.05]  -4.52 [ -7.30, -1.97]
+    (family-wise)                               -5.74 [-10.12, -2.13]  -3.30 [ -6.36, -0.53]  -4.52 [ -7.90, -1.52]
+  lattice_shifted vs lattice                    -3.05 [ -3.34, -2.75]  -3.12 [ -3.44, -2.79]  -3.09 [ -3.35, -2.81]
+
+Subsets, macro
+  on-grid    (463 recs): n2_phase_nearfar+table 40.88  lattice 48.99  lattice+table 42.15  nearfar_bag+table 40.71
+  off-grid   ( 77 recs): n2_phase_nearfar+table 52.49  lattice 44.65  lattice+table 49.41  nearfar_bag+table 52.41
+  test split ( 40 recs): n2_phase_nearfar+table 46.47  lattice 52.51  lattice+table 46.53  nearfar_bag+table 46.50
+
+Macro W-bMAE split by true-time bin (rows add up to the totals); [0,40) mean signed error
+  variant                        [0,40)    [40,90)   [90,300)  [300,600]   [0,40) bias
+  n2_phase_nearfar                 9.74       9.05      13.24      11.82      +13.8
+  nearfar_bag                      9.66       9.02      13.21      11.82      +13.8
+  lattice                          9.99      13.06      16.79       8.53      +13.9
+  lattice_shifted                 12.66      13.38      16.87       8.54      +15.6
+  n2_phase_nearfar+table           7.02       9.37      14.28      11.87       +8.9
+  nearfar_bag+table                6.97       9.32      14.25      11.84       +8.9
+  lattice+table                    7.97       9.52      13.85      11.85      +10.2
+
+STAGE 1 screen (repeat 1): best candidate nearfar_bag+table 42.38 (need <= 41.1; projected sealed 41.34)
+  -> STOP: no clean path below 40 from this design
