@@ -61,6 +61,7 @@ table and the log at the end of every working session.
 | SO-025 | More state scores built like the N2 score (continuous `depth` from pre- and post-onset windows; `nearfar`) on `post_n2score` | **completed** (stage 0 + screen) | stage 0: far-contrast AUC N2 0.61, depth 0.67, nearfar 0.68 (not redundant); repeat 1: control 44.53 (reproduces SO-021 fold by fold); **`n2_depth` 44.33 (+0.20 [−0.07, +0.46])**; `n2_nearfar` 44.12 (+0.41 [+0.12, +0.70]); the far bins barely move (≤ 0.06 s) | screen FAIL (needs ≥ 0.3 s); nearfar below the 0.5 s bar for its own experiment; better far-side AUC does not reach the regressor's far-bin error | [SO-025](../experiments/configs/SO-025.md) |
 | SO-026 | Epoch phase `(-t) mod 30` on `post_n2score` (86% of onsets sit on the 30 s scoring grid), with epoch-aligned and near/far stacking candidates | **completed (screen) — FAIL** | `n2_phase` 44.15 (+0.38 [+0.18, +0.58]); `n2_phase_nearfar` 43.85; shifted 44.64 | screen ≥ 0.5 s; full: CI > 0 and ≥ 0.5 s, ≥ 0.3 s on repeats 2-3, shifted-phase downside ≤ 1.5 s; stacking variant joins if ≥ 0.3 s over `n2_phase` (family-wise CI > 0) | [SO-026](../experiments/configs/SO-026.md) |
 | SO-027 | Phase recalibration table (prediction bin × `(-t) mod 30`, cross-fitted on sleepers) on SO-026's saved predictions; no training | **completed — PASS** | control + table 42.86 (+1.66 [+1.21, +2.12]); wrong phase 45.58; near/far + table 42.54 | gain ≥ 1.0 s, interval lower end > 0.5 s, both protocols > 0 | [SO-027](../experiments/configs/SO-027.md) |
+| SO-028 | Lattice (onset-epoch) classifier and seed-bagging vs near/far + phase table: the sub-40 attempt | **planned** (record and script 2026-11-15) | — | screen: best of 3 candidates ≤ 41.1; full: ≤ 41.0 (projected sealed < 40), repeats 2-3 ≤ 41.2, family-wise gain > 0 over near/far + table | [SO-028](../experiments/configs/SO-028.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -389,3 +390,17 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   - Near/far + table 42.54 (+0.33 over the primary, interval touches zero).
   - Next: SO-028, streaming package of SO-024's all-540 model + `table.json`; upload 1 tests the sealed grid.
     Next number: SO-028.
+- **Path to sub-40 (user's bar for spending an upload).** Exploratory, on SO-026's repeat-1 predictions:
+  - Table only below a threshold: control 42.72 (T = 120), near/far 42.40; the [90,300) cost stays.
+  - Fable (read-only): better calibrators, time splits, stackers and averaging all land at 42.5-43.1. The table is
+    already the Bayes-optimal decision for the bin weights.
+  - **Found, not used: a start-of-recording artifact.** In 416 recordings sample 0 is exactly 0 (or x[1] = -x[0]),
+    all on the grid; a classifier on the first 30 s flags the cropped (onset >= 914 s) recordings (AUC 0.95).
+    Routing them gives CV about 41.1. Not used: it infers the cropping that the organizers deliberately hide
+    (duration and endpoint are not passed to the model), so it risks disqualification at audit. Decision
+    (user, 2026-11-15): do not use it and do not ask the organizers.
+  - The best clean package (near/far + table) projects to 40.8-41.4 sealed: short of the bar.
+- **SO-028 planned** (record and `scripts/so028_lattice.py`): a 21-class classifier over the 30 s lattice
+  (median of its distribution), a 3-seed bag, and the table on each, against near/far + table. Bar: 3-repeat CV
+  ≤ 41.0 (projected sealed < 40 with the observed 1.04 s offset). Next number: SO-029.
+

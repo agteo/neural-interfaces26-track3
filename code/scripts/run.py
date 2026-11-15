@@ -105,6 +105,8 @@ REGISTRY: dict[int, dict] = {
              test_args=["--test"]),
     27: dict(title="Phase recalibration table (prediction bin x (-t) mod 30) on SO-026's saved out-of-fold predictions",
              script="so027_phase_table.py", test_args=["--test"]),
+    28: dict(title="Lattice (onset-epoch) classifier and seed-bagging vs near/far + phase table: the sub-40 attempt",
+             script="so028_lattice.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
