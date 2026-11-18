@@ -107,6 +107,9 @@ REGISTRY: dict[int, dict] = {
              script="so027_phase_table.py", test_args=["--test"]),
     28: dict(title="Lattice (onset-epoch) classifier and seed-bagging vs near/far + phase table: the sub-40 attempt",
              script="so028_lattice.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    29: dict(title="Causal GRU over the feature stream (pre- and post-onset, two heads) blended with near/far + table",
+             script="so029_gru_stream.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
