@@ -68,6 +68,7 @@ table and the log at the end of every working session.
 | SO-032 | Streaming package of the GRU + phase table | planned (scripts tested) | | W-bMAE diff < 0.1 s, contract, no look-ahead, <= 10 ms | [SO-032](../experiments/configs/SO-032.md) |
 | SO-033 | Streaming package of `nearfar_bag` + phase table (boosted fallback after SO-032 failed sealed) | **completed** | replays `all` 36.36760 = offline, `train` 46.34733 = offline (SO-024 `train` 47.77); 4.7-5.7 ms; uploaded, sealed pending | trees = sklearn, W-bMAE diff < 0.1 s (0.2 amended), contract, <= 10 ms, replay | [SO-033](../experiments/configs/SO-033.md) |
 | SO-034 | Start-cut CV: SO-024 construction with and without start-cut augmentation (Nov 16 sealed update) | **completed (screen)** | `aug_nt` vs `ctrl`: +0.07 at D = 0, +4.51 at D = 180, +8.16 at D = 360 (intervals > 0 at 180/360); rule check 3 failed by 0.10 s (seen, D = 0) | gain >= 0.5 at D = 180 and 360 (interval > 0), D = 0 loss <= 0.7, neither group worse | [SO-034](../experiments/configs/SO-034.md) |
+| SO-035 | Streaming package of SO-034 `aug_nt` (start-cut augmented trees, no time columns), train and all | **completed** | replays `all` 39.13915 = offline 39.1390, `train` 47.36118 = offline (SO-024 `train` 47.77); 2.8-3.6 ms; sealed not yet uploaded | trees = sklearn, streaming = batch, contract, <= 10 ms, replay | [SO-035](../experiments/configs/SO-035.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
