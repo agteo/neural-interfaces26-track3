@@ -452,4 +452,18 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   scored 43.38 sealed, so a gain shift does not distinguish them. Untested candidates: a sealed-set property that the recurrent
   state or the table's phase turns against us; evaluator-side differences. **No further GRU uploads until the cause is found.**
   SO-031 (blend) cancelled with it (the blend contains the same GRU). Next number: SO-033.
+- **Sealed submission 4: SO-033 `all` (near/far bag + phase table): macro 44.64** (W-bMAE 43.28, bMAE 116.59, MAE 219.36; 296.7 s), the best on the
+  leaderboard now. **The leaderboard shows different numbers for the earlier uploads than this index recorded** (screenshot 2026-11-19 16:58):
+  SO-018 **58.30** (recorded 46.32 on 2026-11-10), SO-024 **45.69** (recorded 43.38 on 2026-11-13), SO-032 72.16, SO-033 44.64. The sealed set or its
+  scoring has evidently changed since those uploads (cause unknown; to be confirmed by the user); earlier sealed numbers and the 1.04 s CV-to-sealed
+  offset derived from them are stale. On the current numbers SO-033 is +1.05 s better than SO-024 (CV predicted +2.04); CV-to-sealed offsets are now
+  +1.27 (SO-024) and +2.26 (SO-033); SO-018 moved by +12 s. The top of the leaderboard is below 34.
+- **Sealed regime changed (organizers' pages, read 2026-11-19 by a subagent; to be verified on Codabench).** Nov 13: all Track 3 sealed
+  submissions rerun after a technical update (explains SO-018 58.30, SO-024 45.69). Nov 16: "the opening minutes of each sealed recording ... are no longer
+  delivered to the model"; elapsed time is measured from the first delivered window. Track 3 sealed quota now 3/day, 12 total. Nov 13 FAQ: exploiting
+  annotation/packaging regularities is checked at audit (the 30 s phase table is a possible audit risk). Top sealed scores 32.0-33.1; documented sealed
+  baselines EEGNet 54.40, Chambon 50.98. **Our CV (streams from the true start) and the 1.04 s offset are stale.**
+  Exploratory (`experiments/exploratory/2026-11-19-stream-cut/`): cutting the first D s of the public test streams leaves SO-024/SO-033 stable and
+  breaks the GRU (41 -> 61 at D = 360) and the time-heavy SO-017, as sealed did. Also exploratory in `2026-11-19-region-split/`: region-held-out
+  split (GRU beats trees both ways), guarded blend, wrong-phase table (trees 44.67 vs 42.36 true phase). Next: SO-034, start-cut CV and augmentation.
 
