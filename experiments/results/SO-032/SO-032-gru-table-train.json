@@ -1,0 +1,29 @@
+{
+  "tag": "SO-032-gru-table-train",
+  "train_on": "train",
+  "test_mode": false,
+  "offline_test_wbmae": 40.67362026769278,
+  "n_table_cells": 174,
+  "feature_max_abs_diff": 9.5367431640625e-07,
+  "stream_prediction_max_abs_diff": 0.0,
+  "windows_checked": 994,
+  "windows_pred_off_5s": 0,
+  "max_recording_wbmae_diff": 0.0,
+  "ms_per_window": 9.074281589513982,
+  "projected_min_10x": 8.877672155074512,
+  "check_speed_pass": true,
+  "contract_ok": true,
+  "causal_ok": true,
+  "equivalence_recordings": [
+    3,
+    19,
+    39,
+    64,
+    0,
+    1,
+    126,
+    83
+  ],
+  "zip": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\submissions\\SO-032-gru-table-train.zip",
+  "zip_kb": 1163.8
+}
