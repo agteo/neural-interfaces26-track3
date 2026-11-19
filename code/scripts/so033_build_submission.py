@@ -232,7 +232,7 @@ def build_package(which, S, C, NF, X_ctrl, ph, sessions, args, base_names, extra
     say(f"   row vs cached deployed columns: max |diff| = {cache_diff:.2e}; windows off by more than {FEATURE_TOL:g}: "
         f"{n_cache_off}; NaN-pattern differences {n_nan}")
     say(f"   prediction vs batch bag + table: max |diff| = {pred_diff:.3f} s; windows off by more than 0.05 s: "
-        f"{n_pred_off} of {n_windows}; max per-recording |W-bMAE diff| = {score_diff:.4f} s (tolerance {SCORE_TOL})")
+        f"{n_pred_off} of {n_windows}; max per-recording |W-bMAE diff| = {score_diff:.4f} s (tolerance {args.score_tol})")
     speed_ok = ms <= MS_LIMIT
     say(f"   speed: {ms:.2f} ms per window; ten times the test set (~{TEST_WINDOWS_10X:,} windows) = "
         f"{ms * TEST_WINDOWS_10X / 1000 / 60:.1f} min of the 60 min budget -> {'PASS' if speed_ok else 'FAIL'} "
@@ -259,7 +259,7 @@ def build_package(which, S, C, NF, X_ctrl, ph, sessions, args, base_names, extra
                    stream_prediction_max_abs_diff=pred_diff, max_recording_wbmae_diff=score_diff, ms_per_window=ms,
                    check_speed_pass=bool(speed_ok), contract_ok=bool(contract_ok), causal_ok=bool(causal_ok),
                    equivalence_recordings=[int(c_) for c_ in chosen])
-    if not (score_diff < SCORE_TOL and contract_ok and causal_ok):
+    if not (score_diff < args.score_tol and contract_ok and causal_ok):
         raise SystemExit("streaming equivalence/contract failed; not packaging")
 
     # 5. package
@@ -296,6 +296,8 @@ def main() -> None:
     parser.add_argument("--post", type=Path, default=default_post_path())
     parser.add_argument("--seed", type=int, default=33)
     parser.add_argument("--check-recordings", type=int, default=8)
+    parser.add_argument("--score-tol", type=float, default=SCORE_TOL,
+                        help="max per-recording W-bMAE difference, streamed vs batch (a rounding flip of one table cell moves a window by 30 s)")
     parser.add_argument("--results", type=Path, default=WORKSPACE / "experiments" / "results" / "SO-033")
     parser.add_argument("--allow-uncommitted", action="store_true")
     parser.add_argument("--test", action="store_true",
