@@ -110,6 +110,9 @@ REGISTRY: dict[int, dict] = {
     29: dict(title="Causal GRU over the feature stream (pre- and post-onset, two heads) blended with near/far + table",
              script="so029_gru_stream.py", prereq="so021_extract_postonset.py",
              test_args=["--test"]),
+    30: dict(title="Confirm the GRU + phase table on 3 x 5 folds (the GRU-only package candidate)",
+             script="so030_gru_confirm.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {

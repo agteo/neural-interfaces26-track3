@@ -1,0 +1,56 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, 0.0% busy at start)
+SO-029  causal GRU over the feature stream, blended with nearfar_bag + table (screen run)
+540 recordings / 203 subjects / 80975 pre-onset + 32400 post-onset rows; 1 x 5-fold CV per protocol; networks per fold: 3, 30 epochs, 128 units
+CHECK: the first 20 outputs of 12 streams (pre- and post-onset rows) do not change when later rows are replaced -> OK
+
+resume cache C:\bch\resume\so029_a214e8d3b2160589: 0 folds already saved (re-run the same command after a freeze to continue)
+  timing: one fold (3 networks, 30 epochs) took 28 s; 10 folds are about 5 min
+  repeat 1/1 protocol U fold 1/5 (28 s)
+  repeat 1/1 protocol U fold 2/5 (54 s)
+  repeat 1/1 protocol U fold 3/5 (82 s)
+  repeat 1/1 protocol U fold 4/5 (106 s)
+  repeat 1/1 protocol U fold 5/5 (131 s)
+  repeat 1/1 protocol S fold 1/5 (156 s)
+  repeat 1/1 protocol S fold 2/5 (179 s)
+  repeat 1/1 protocol S fold 3/5 (204 s)
+  repeat 1/1 protocol S fold 4/5 (227 s)
+  repeat 1/1 protocol S fold 5/5 (251 s)
+
+REPRODUCTION nearfar_bag+table repeat-1 macro: 42.3615 vs 42.3760 (SO-028 screen) -> OK
+
+W-bMAE in seconds (lower is better), repeat 1
+  variant              unseen     seen    macro
+  gru                   46.73    42.52    44.63
+  nearfar_bag           44.45    42.99    43.72
+  blend                 43.02    40.20    41.61
+  blend3                42.89    40.68    41.79
+  blend7                43.94    40.58    42.26
+  gru+table             41.98    38.98    40.48
+  blend+table           40.54    37.96    39.25  *
+  blend3+table          40.83    38.88    39.85
+  blend7+table          40.84    37.99    39.41
+  nearfar_bag+table     43.08    41.64    42.36  (comparator)
+
+Gain over the comparator (s; positive = better), 95% sleeper-level bootstrap CI
+  comparison                                 unseen                   seen                  macro
+  gru                         -3.65 [ -6.54, -1.02]  -0.88 [ -3.21, +1.31]  -2.27 [ -4.65, -0.05]
+  blend                       +0.06 [ -1.42, +1.43]  +1.44 [ +0.25, +2.57]  +0.75 [ -0.48, +1.88]
+  blend3                      +0.19 [ -0.77, +1.08]  +0.97 [ +0.16, +1.72]  +0.58 [ -0.23, +1.33]
+  blend7                      -0.86 [ -2.90, +1.03]  +1.07 [ -0.58, +2.60]  +0.10 [ -1.58, +1.66]
+  gru+table                   +1.10 [ -1.06, +3.11]  +2.67 [ +1.04, +4.39]  +1.88 [ +0.16, +3.61]
+  blend+table                 +2.54 [ +1.25, +3.69]  +3.68 [ +2.73, +4.65]  +3.11 [ +2.09, +4.10]
+  blend3+table                +2.25 [ +1.46, +2.95]  +2.76 [ +2.16, +3.34]  +2.51 [ +1.88, +3.08]
+  blend7+table                +2.24 [ +0.52, +3.84]  +3.65 [ +2.40, +4.93]  +2.95 [ +1.59, +4.31]
+
+MAE per true-time bin (s) and mean signed error (prediction - truth), mean of the two protocols
+  variant                [0,40)    [40,90)   [90,300)  [300,600]   |   signed error
+  nearfar_bag              18.1       33.6       82.7      314.2   |     +13.8    +1.9   -55.1  -314.0
+  gru                      22.3       42.2       80.0      224.5   |     +17.1   +14.1   -14.7  -219.4
+  nearfar_bag+table        13.0       34.6       89.3      315.0   |      +8.9    -5.4   -59.5  -314.8
+  blend+table              12.3       32.2       85.3      277.3   |      +7.9    -6.0   -49.5  -276.5
+
+Early-onset recordings (onset <= 180 s): candidate change vs comparator (positive = worse) -2.45 s
+Subsets, macro: on-grid (463) comparator 40.70 candidate 37.44; off-grid (77) comparator 52.32 candidate 50.15; test split (40) comparator 46.47 candidate 43.27
+
+STAGE 1 screen (repeat 1): `blend+table` macro gain +3.11 s [+2.09, +4.10] (need >= 0.5 and the lower end above 0)
+  -> CONTINUE: write stage 2
