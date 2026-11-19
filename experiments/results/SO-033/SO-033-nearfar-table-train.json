@@ -1,0 +1,30 @@
+{
+  "tag": "SO-033-nearfar-table-train",
+  "train_on": "train",
+  "test_mode": false,
+  "offline_test_wbmae": 46.34733049192439,
+  "n_table_cells": 166,
+  "reg_tree_max_abs_diff": 0.0,
+  "clf_tree_max_abs_diff": 0.0,
+  "stream_cache_max_abs_diff": 9.5367431640625e-07,
+  "windows_checked": 994,
+  "windows_pred_off": 1,
+  "stream_prediction_max_abs_diff": 30.0,
+  "max_recording_wbmae_diff": 0.1127819548872182,
+  "ms_per_window": 4.647098088548453,
+  "check_speed_pass": true,
+  "contract_ok": true,
+  "causal_ok": true,
+  "equivalence_recordings": [
+    3,
+    19,
+    39,
+    64,
+    0,
+    1,
+    126,
+    83
+  ],
+  "zip": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\submissions\\SO-033-nearfar-table-train.zip",
+  "zip_kb": 259.7
+}

@@ -1,0 +1,44 @@
+SO-033  streaming package of `nearfar_bag` + phase table (SO-028 / SO-027): 540 recordings, 80975 pre-onset windows + 32400 post-onset windows (classifier training only), 240 columns
+
+=== SO-033-nearfar-table-train: trained on 500 recordings ===
+1. two classifiers (100, 100 trees) and 5 inner folds by sleeper each: 137 s
+2. regressor seed 33 (150 trees) (208 s)
+2. regressor seed 1033 (150 trees) (279 s)
+2. regressor seed 2033 (150 trees) (359 s)
+3. table: 166 cells, fitted on 500 recordings' out-of-fold `nearfar_bag` predictions
+   offline W-bMAE on the 40 test recordings (bag + table): 46.3473
+3b. numpy trees vs scikit-learn on 2000 rows (2% NaN): regressors max |diff| = 0.00e+00, classifiers 0.00e+00 -> OK
+4. streaming on 8 recordings (994 windows, one at a time):
+   row vs cached deployed columns: max |diff| = 9.54e-07; windows off by more than 0.001: 0; NaN-pattern differences 0
+   prediction vs batch bag + table: max |diff| = 30.000 s; windows off by more than 0.05 s: 1 of 994; max per-recording |W-bMAE diff| = 0.1128 s (tolerance 0.2)
+   speed: 4.65 ms per window; ten times the test set (~58,700 windows) = 4.5 min of the 60 min budget -> PASS (limit 10 ms)
+   deepcopy + reset_state contract (24 windows, three runs identical): OK
+   no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
+5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train.zip (260 KB)
+   replay it with the competition's own evaluator (expected W-bMAE about the offline value, 46.3473):
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train\submission.py" --no-plot
+
+=== SO-033-nearfar-table-all: trained on 540 recordings ===
+1. two classifiers (100, 100 trees) and 5 inner folds by sleeper each: 189 s
+2. regressor seed 33 (150 trees) (276 s)
+2. regressor seed 1033 (150 trees) (352 s)
+2. regressor seed 2033 (150 trees) (436 s)
+3. table: 166 cells, fitted on 540 recordings' out-of-fold `nearfar_bag` predictions
+   offline W-bMAE on the 40 test recordings (bag + table): 36.3676
+   sanity: in-sample 36.3676 < the train package's 46.3473 -> OK
+3b. numpy trees vs scikit-learn on 2000 rows (2% NaN): regressors max |diff| = 0.00e+00, classifiers 0.00e+00 -> OK
+4. streaming on 8 recordings (994 windows, one at a time):
+   row vs cached deployed columns: max |diff| = 9.54e-07; windows off by more than 0.001: 0; NaN-pattern differences 0
+   prediction vs batch bag + table: max |diff| = 0.000 s; windows off by more than 0.05 s: 0 of 994; max per-recording |W-bMAE diff| = 0.0000 s (tolerance 0.2)
+   speed: 5.65 ms per window; ten times the test set (~58,700 windows) = 5.5 min of the 60 min budget -> PASS (limit 10 ms)
+   deepcopy + reset_state contract (24 windows, three runs identical): OK
+   no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
+5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all.zip (259 KB)
+   replay it with the competition's own evaluator (expected W-bMAE about the offline value, 36.3676):
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all\submission.py" --no-plot
+
+Summary (speed measured here; the Benchopt replay is next)
+  train offline test W-bMAE 46.3473  4.65 ms per window  speed PASS  max recording W-bMAE diff 0.1128
+  all   offline test W-bMAE 36.3676  5.65 ms per window  speed PASS  max recording W-bMAE diff 0.0000
