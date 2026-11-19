@@ -66,6 +66,7 @@ table and the log at the end of every working session.
 | SO-030 | Confirm the GRU + phase table on 3 x 5 folds | **completed — rule 3 failed by 0.15 s; relaxed by the user to package** | `gru+table` 40.79 (projected sealed 39.75); unseen 42.15, seen 39.42 | 3-repeat <= 41.0 pass; repeats 2-3 <= 41.2 pass; each group <= 42.0 fail | [SO-030](../experiments/configs/SO-030.md) |
 | SO-031 | Blend (GRU + nearfar_bag) + table, 3 x 5 folds | planned (nearfar_bag repeats 2-3 on the CPU) | | 3-repeat <= 40.0, repeats 2-3 <= 40.2, groups <= 41.0, gain over gru+table >= 0.5 | [SO-031](../experiments/configs/SO-031.md) |
 | SO-032 | Streaming package of the GRU + phase table | planned (scripts tested) | | W-bMAE diff < 0.1 s, contract, no look-ahead, <= 10 ms | [SO-032](../experiments/configs/SO-032.md) |
+| SO-033 | Streaming package of `nearfar_bag` + phase table (boosted fallback after SO-032 failed sealed) | planned (scripts tested) | | trees = sklearn, W-bMAE diff < 0.1 s, contract, <= 10 ms, replay | [SO-033](../experiments/configs/SO-033.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,

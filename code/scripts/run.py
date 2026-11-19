@@ -118,6 +118,8 @@ REGISTRY: dict[int, dict] = {
              test_args=["--test"]),
     32: dict(title="Streaming package of the GRU + phase table (train and all), speed and equivalence checks",
              script="so032_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    33: dict(title="Streaming package of nearfar_bag + phase table (SO-028 / SO-027), train and all",
+             script="so033_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
