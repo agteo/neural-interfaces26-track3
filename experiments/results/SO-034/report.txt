@@ -1,0 +1,39 @@
+SO-034  start-cut CV: 540 recordings, 80975 windows; D = 0 layout equals SO-024's 233 columns -> OK
+resume cache C:\bch\resume\so034_c12d3a7cfd0e02be: 0 folds saved (re-run after a freeze)
+  protocol U fold 1/5 (440 s)
+  protocol U fold 2/5 (877 s)
+  protocol U fold 3/5 (1327 s)
+  protocol U fold 4/5 (1892 s)
+  protocol U fold 5/5 (2655 s)
+  protocol S fold 1/5 (3183 s)
+  protocol S fold 2/5 (3615 s)
+  protocol S fold 3/5 (4048 s)
+  protocol S fold 4/5 (4502 s)
+  protocol S fold 5/5 (4973 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    ctrl      45.17   43.89   44.53
+    aug_t     44.98   43.99   44.48
+    aug_nt    44.92   43.99   44.45
+  D = 180 s
+    ctrl      46.63   44.92   45.77
+    aug_t     41.79   40.81   41.30
+    aug_nt    41.64   40.88   41.26
+  D = 360 s
+    ctrl      47.65   45.69   46.67
+    aug_t     38.82   38.34   38.58
+    aug_nt    38.67   38.35   38.51
+
+Gain over ctrl (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 aug_t   macro +0.05 [-0.57, +0.75]  unseen [-0.55, +1.08]  seen [-0.71, +0.57]
+  D =   0 aug_nt  macro +0.07 [-0.54, +0.78]  unseen [-0.49, +1.13]  seen [-0.72, +0.59]
+  D = 180 aug_t   macro +4.47 [+2.95, +5.99]  unseen [+3.19, +6.51]  seen [+2.61, +5.59]
+  D = 180 aug_nt  macro +4.51 [+3.00, +6.02]  unseen [+3.34, +6.65]  seen [+2.54, +5.54]
+  D = 360 aug_t   macro +8.09 [+5.28, +8.62]  unseen [+5.80, +9.37]  seen [+4.67, +7.92]
+  D = 360 aug_nt  macro +8.16 [+5.32, +8.68]  unseen [+5.91, +9.48]  seen [+4.65, +7.95]
+
+Decision rule (SO-034 record)
+  aug_t: 1 gain >= 0.5 with lower end > 0 at D = 180 and 360: PASS; 2 D = 0 loss <= 0.7: PASS; 3 neither group worse at any D: FAIL
+  aug_nt: 1 gain >= 0.5 with lower end > 0 at D = 180 and 360: PASS; 2 D = 0 loss <= 0.7: PASS; 3 neither group worse at any D: FAIL
+  -> no variant passes: ctrl stays; the result is the validation protocol and the degradation curve
