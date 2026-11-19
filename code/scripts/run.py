@@ -113,6 +113,11 @@ REGISTRY: dict[int, dict] = {
     30: dict(title="Confirm the GRU + phase table on 3 x 5 folds (the GRU-only package candidate)",
              script="so030_gru_confirm.py", prereq="so021_extract_postonset.py",
              test_args=["--test"]),
+    31: dict(title="Confirm the blend (GRU + nearfar_bag) + phase table on 3 x 5 folds (nearfar_bag repeats 2-3 on the CPU)",
+             script="so031_blend_confirm.py", prereq="so021_extract_postonset.py",
+             test_args=["--test"]),
+    32: dict(title="Streaming package of the GRU + phase table (train and all), speed and equivalence checks",
+             script="so032_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
