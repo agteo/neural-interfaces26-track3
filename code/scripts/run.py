@@ -120,6 +120,8 @@ REGISTRY: dict[int, dict] = {
              script="so032_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
     33: dict(title="Streaming package of nearfar_bag + phase table (SO-028 / SO-027), train and all",
              script="so033_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    34: dict(title="Start-cut CV: SO-024 construction with and without start-cut augmentation (Nov 16 sealed update)",
+             script="so034_startcut.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
