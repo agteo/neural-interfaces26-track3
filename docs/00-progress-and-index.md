@@ -442,3 +442,13 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
     Best clean package unchanged: `nearfar_bag` + table, CV 42.38, projected about 41.3; no upload under the bar.
     Next number: SO-029.
 
+### 2026-11-19 (evening)
+- **Sealed submission 3: SO-032 `all` (GRU + phase table): W-bMAE macro 72.16**, the worst of all uploads (SO-018 46.32, SO-024 43.38).
+  CV projected about 39.75; the public-test replay matched offline (26.5691 in-sample; the `train` package 40.67, out-of-sample,
+  against 47.77 for SO-024's `train` package). Only the headline number is visible to us (not on the leaderboard).
+  Cause not known. Checked: the GRU is sensitive to input gain (public test, 20 recordings, `train` package: 38.94 as shipped,
+  49.84 at x1.5, 45.36 at x0.67), but the SO-024 trees are too (48.27 -> 71.41 at x1.5, 46.04 at x0.67), and the trees
+  scored 43.38 sealed, so a gain shift does not distinguish them. Untested candidates: a sealed-set property that the recurrent
+  state or the table's phase turns against us; evaluator-side differences. **No further GRU uploads until the cause is found.**
+  SO-031 (blend) cancelled with it (the blend contains the same GRU). Next number: SO-033.
+
