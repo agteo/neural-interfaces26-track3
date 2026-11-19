@@ -122,6 +122,8 @@ REGISTRY: dict[int, dict] = {
              script="so033_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
     34: dict(title="Start-cut CV: SO-024 construction with and without start-cut augmentation (Nov 16 sealed update)",
              script="so034_startcut.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    35: dict(title="Streaming package of SO-034 aug_nt (start-cut augmented, no time columns), train and all",
+             script="so035_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
