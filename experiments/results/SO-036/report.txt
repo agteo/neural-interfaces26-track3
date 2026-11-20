@@ -1,0 +1,41 @@
+SO-036  start-cut CV of the near/far scorer: 540 recordings, 80975 windows; first 231 columns equal SO-034's aug_nt layout -> OK
+resume cache C:\bch\resume\so036_ea8395df05789e58: 6 folds saved (re-run after a freeze)
+  protocol U fold 1/5 (0 s)
+  protocol U fold 2/5 (0 s)
+  protocol U fold 3/5 (0 s)
+  protocol U fold 4/5 (0 s)
+  protocol U fold 5/5 (0 s)
+  protocol S fold 1/5 (0 s)
+  protocol S fold 2/5 (763 s)
+  protocol S fold 3/5 (1531 s)
+  protocol S fold 4/5 (2298 s)
+  protocol S fold 5/5 (3069 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    ref          44.92   43.99   44.45
+    aug_nf       44.83   43.51   44.17
+    aug_nfbag    44.69   43.52   44.11
+  D = 180 s
+    ref          41.64   40.88   41.26
+    aug_nf       41.54   40.45   41.00
+    aug_nfbag    41.34   40.44   40.89
+  D = 360 s
+    ref          38.67   38.35   38.51
+    aug_nf       38.57   38.06   38.31
+    aug_nfbag    38.42   37.95   38.19
+
+REPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+
+Gain over ref (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 aug_nf     macro +0.28 [+0.05, +0.52]  unseen [-0.18, +0.36]  seen [+0.14, +0.81]
+  D =   0 aug_nfbag  macro +0.35 [+0.13, +0.56]  unseen [+0.00, +0.46]  seen [+0.15, +0.78]
+  D = 180 aug_nf     macro +0.26 [+0.05, +0.48]  unseen [-0.16, +0.37]  seen [+0.11, +0.73]
+  D = 180 aug_nfbag  macro +0.37 [+0.16, +0.57]  unseen [+0.07, +0.52]  seen [+0.13, +0.74]
+  D = 360 aug_nf     macro +0.19 [-0.04, +0.37]  unseen [-0.14, +0.32]  seen [-0.04, +0.52]
+  D = 360 aug_nfbag  macro +0.32 [+0.08, +0.47]  unseen [+0.00, +0.43]  seen [+0.05, +0.61]
+
+Decision rule (SO-036 record)
+  aug_nf: 1 gain >= 0.5 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than ref by more than 0.3 at any D: PASS
+  aug_nfbag: 1 gain >= 0.5 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than ref by more than 0.3 at any D: PASS
+  -> no variant passes: SO-035's construction (ref) stays
