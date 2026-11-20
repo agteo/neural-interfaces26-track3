@@ -1,0 +1,76 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, 36.0% busy at start)
+SO-039  blend-weight sweep (cut-trained GRU + SO-035 trees): 540 recordings, 80975 windows; 3 networks per variant and fold, 30 epochs, 128 units
+resume cache C:\bch\resume\so039_3100d8269583af1c: 0 folds saved
+  protocol U fold 1/5 (346 s)
+  protocol U fold 2/5 (701 s)
+  protocol U fold 3/5 (1056 s)
+  protocol U fold 4/5 (1407 s)
+  protocol U fold 5/5 (1777 s)
+  protocol S fold 1/5 (2140 s)
+  protocol S fold 2/5 (2495 s)
+  protocol S fold 3/5 (2862 s)
+  protocol S fold 4/5 (3223 s)
+  protocol S fold 5/5 (3583 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    tree          44.92   43.99   44.45
+    gru_aug_nt    44.12   40.77   42.44
+    blend_w3      42.82   41.26   42.04
+    blend_w4      42.48   40.70   41.59
+    blend_w5      42.33   40.29   41.31
+    blend_w6      42.37   40.05   41.21
+    blend_w7      42.56   39.98   41.27
+    blend_w8      42.93   40.08   41.51
+    blend_w10     44.12   40.77   42.44
+  D = 180 s
+    tree          41.64   40.88   41.26
+    gru_aug_nt    41.94   38.98   40.46
+    blend_w3      40.15   38.86   39.50
+    blend_w4      39.96   38.47   39.22
+    blend_w5      39.93   38.22   39.08
+    blend_w6      40.05   38.10   39.08
+    blend_w7      40.32   38.12   39.22
+    blend_w8      40.74   38.27   39.50
+    blend_w10     41.94   38.98   40.46
+  D = 360 s
+    tree          38.67   38.35   38.51
+    gru_aug_nt    38.63   36.14   37.38
+    blend_w3      37.25   36.36   36.81
+    blend_w4      37.06   35.96   36.51
+    blend_w5      37.00   35.68   36.34
+    blend_w6      37.08   35.52   36.30
+    blend_w7      37.29   35.48   36.38
+    blend_w8      37.62   35.57   36.60
+    blend_w10     38.63   36.14   37.38
+
+REPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+REPRODUCTION of SO-037 `blend_aug_nt` (w = 0.5): max |diff| = 0.000 s -> OK
+
+Gain over w = 0.5 (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 gru_aug_nt  macro -1.13 [-2.15, -0.19]
+  D =   0 blend_w3    macro -0.73 [-1.09, -0.35]
+  D =   0 blend_w4    macro -0.28 [-0.46, -0.08]
+  D =   0 blend_w6    macro +0.10 [-0.10, +0.29]
+  D =   0 blend_w7    macro +0.04 [-0.36, +0.42]
+  D =   0 blend_w8    macro -0.19 [-0.80, +0.38]
+  D =   0 blend_w10   macro -1.13 [-2.15, -0.19]
+  D = 180 gru_aug_nt  macro -1.38 [-2.22, -0.61]
+  D = 180 blend_w3    macro -0.43 [-0.73, -0.08]
+  D = 180 blend_w4    macro -0.14 [-0.29, +0.03]
+  D = 180 blend_w6    macro -0.00 [-0.17, +0.15]
+  D = 180 blend_w7    macro -0.14 [-0.49, +0.16]
+  D = 180 blend_w8    macro -0.42 [-0.94, +0.03]
+  D = 180 blend_w10   macro -1.38 [-2.22, -0.61]
+  D = 360 gru_aug_nt  macro -1.04 [-1.54, -0.27]
+  D = 360 blend_w3    macro -0.47 [-0.65, -0.14]
+  D = 360 blend_w4    macro -0.17 [-0.27, -0.02]
+  D = 360 blend_w6    macro +0.04 [-0.09, +0.16]
+  D = 360 blend_w7    macro -0.04 [-0.30, +0.21]
+  D = 360 blend_w8    macro -0.26 [-0.61, +0.15]
+  D = 360 blend_w10   macro -1.04 [-1.54, -0.27]
+
+Decision rule (SO-039 record)
+  best w by mean macro at D = 180/360 (excluding 0.5): blend_w6; gain over 0.5: D=0 +0.10, D=180 -0.00, D=360 +0.04
+  1 gain >= 0.3 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than 0.5 by more than 0.3 at any D: PASS
+  -> w = 0.5 stays
