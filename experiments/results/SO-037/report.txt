@@ -1,0 +1,66 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, 34.0% busy at start)
+SO-037  start-cut CV of the GRU (+ blend with SO-035's trees): 540 recordings, 80975 windows; 3 networks per variant and fold, 30 epochs, 128 units
+resume cache C:\bch\resume\so037_29deeddfccc8e8bd: 0 folds saved
+  protocol U fold 1/5 (330 s)
+  protocol U fold 2/5 (663 s)
+  protocol U fold 3/5 (1005 s)
+  protocol U fold 4/5 (1337 s)
+  protocol U fold 5/5 (1638 s)
+  protocol S fold 1/5 (1917 s)
+  protocol S fold 2/5 (2197 s)
+  protocol S fold 3/5 (2480 s)
+  protocol S fold 4/5 (2759 s)
+  protocol S fold 5/5 (3039 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    tree          44.92   43.99   44.45
+    gru_ctrl      47.07   41.63   44.35
+    gru_aug       44.04   40.54   42.29
+    gru_aug_nt    44.12   40.77   42.44
+    blend_ctrl    42.80   40.05   41.43
+    blend_aug     42.20   40.25   41.23
+    blend_aug_nt   42.33   40.29   41.31
+  D = 180 s
+    tree          41.64   40.88   41.26
+    gru_ctrl      78.43   68.10   73.26
+    gru_aug       42.25   38.89   40.57
+    gru_aug_nt    41.94   38.98   40.46
+    blend_ctrl    54.10   49.09   51.60
+    blend_aug     40.05   38.15   39.10
+    blend_aug_nt   39.93   38.22   39.08
+  D = 360 s
+    tree          38.67   38.35   38.51
+    gru_ctrl      87.01   79.88   83.44
+    gru_aug       39.16   36.17   37.66
+    gru_aug_nt    38.63   36.14   37.38
+    blend_ctrl    55.74   52.39   54.07
+    blend_aug     37.18   35.72   36.45
+    blend_aug_nt   37.00   35.68   36.34
+
+REPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+
+Gain over tree (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 gru_ctrl    macro +0.10 [-2.56, +2.40]  unseen [-5.40, +0.76]  seen [+0.00, +4.52]
+  D =   0 gru_aug     macro +2.16 [+0.43, +3.77]  unseen [-1.21, +2.68]  seen [+1.72, +5.12]
+  D =   0 gru_aug_nt  macro +2.01 [+0.17, +3.74]  unseen [-1.25, +2.65]  seen [+1.29, +5.03]
+  D =   0 blend_ctrl  macro +3.03 [+1.77, +4.17]  unseen [+0.54, +3.53]  seen [+2.84, +4.97]
+  D =   0 blend_aug   macro +3.23 [+2.40, +3.97]  unseen [+1.70, +3.60]  seen [+2.92, +4.52]
+  D =   0 blend_aug_nt macro +3.14 [+2.26, +3.98]  unseen [+1.59, +3.50]  seen [+2.76, +4.59]
+  D = 180 gru_ctrl    macro -32.00 [-38.98, -24.58]  unseen [-44.94, -28.12]  seen [-33.89, -20.31]
+  D = 180 gru_aug     macro +0.69 [-1.15, +2.26]  unseen [-2.70, +1.22]  seen [+0.23, +3.48]
+  D = 180 gru_aug_nt  macro +0.80 [-0.86, +2.24]  unseen [-2.26, +1.41]  seen [+0.36, +3.28]
+  D = 180 blend_ctrl  macro -10.34 [-13.94, -6.70]  unseen [-16.60, -8.31]  seen [-11.65, -4.80]
+  D = 180 blend_aug   macro +2.16 [+1.22, +2.92]  unseen [+0.51, +2.48]  seen [+1.87, +3.45]
+  D = 180 blend_aug_nt macro +2.19 [+1.33, +2.89]  unseen [+0.71, +2.56]  seen [+1.87, +3.35]
+  D = 360 gru_ctrl    macro -44.94 [-46.29, -30.66]  unseen [-49.99, -32.98]  seen [-43.35, -27.84]
+  D = 360 gru_aug     macro +0.84 [-0.58, +1.93]  unseen [-2.10, +1.11]  seen [+0.62, +3.04]
+  D = 360 gru_aug_nt  macro +1.13 [-0.24, +2.11]  unseen [-1.36, +1.35]  seen [+0.65, +3.08]
+  D = 360 blend_ctrl  macro -15.56 [-17.14, -9.52]  unseen [-18.87, -10.47]  seen [-15.86, -8.29]
+  D = 360 blend_aug   macro +2.06 [+1.11, +2.37]  unseen [+0.42, +2.05]  seen [+1.64, +2.82]
+  D = 360 blend_aug_nt macro +2.17 [+1.23, +2.44]  unseen [+0.70, +2.10]  seen [+1.64, +2.89]
+
+Decision rule (SO-037 record)
+  blend_aug: 1 gain >= 0.5 with lower end > 0 at D = 180 and 360: PASS; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than tree by more than 0.3 at any D: PASS
+  blend_aug_nt: 1 gain >= 0.5 with lower end > 0 at D = 180 and 360: PASS; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than tree by more than 0.3 at any D: PASS
+  -> CANDIDATE: blend_aug, blend_aug_nt
