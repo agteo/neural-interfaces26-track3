@@ -130,6 +130,8 @@ REGISTRY: dict[int, dict] = {
              script="so037_gru_cut.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
     38: dict(title="Streaming package of SO-037 blend_aug_nt (cut-trained GRU + SO-035 trees), train and all",
              script="so038_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    39: dict(title="Start-cut CV: blend-weight sweep of the cut-trained GRU with SO-035 trees",
+             script="so039_blend_weight.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {

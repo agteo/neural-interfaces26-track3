@@ -1,0 +1,331 @@
+"""SO-039: blend-weight sweep for the cut-trained GRU of SO-037 (gru_aug_nt) with SO-035's trees, under the start-cut CV.
+
+SO-037 fixed the blend at 0.5 GRU + 0.5 tree (SO-029's weight); the GRU alone scored better than the tree (42.44 / 40.46 / 37.38 vs
+44.45 / 41.26 / 38.51 at D = 0 / 180 / 360), so a larger GRU weight may help. Same folds, same trees, same three networks per fold
+as SO-037's gru_aug_nt (reproduction checked); the predictions are blended with GRU weight w in {0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0}.
+Decision rule (fixed before the run): the best w (lowest mean macro W-bMAE over D = 180 and 360) replaces 0.5 only if
+  1 it beats w = 0.5 by >= 0.3 s at both D = 180 and D = 360 (a margin, since w is picked on the same folds), and
+  2 at D = 0 it is no worse than w = 0.5 by more than 0.3 s, and
+  3 neither group (unseen / seen) is worse than w = 0.5 by more than 0.3 s at any D.
+Otherwise 0.5 stays.
+
+    python scripts/run.py so039 --test
+    python scripts/run.py so039
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root: benchmark_utils
+import so015_feature_ablation as ab  # noqa: E402
+import so021_post_onset as s21  # noqa: E402
+import so024_build_submission as b24  # noqa: E402
+import so025_state_scores as s25  # noqa: E402
+import so029_gru_stream as s29  # noqa: E402
+import so034_startcut as s34  # noqa: E402
+from provenance import require_committed, write_provenance  # noqa: E402
+from so005_explore_targets import CAP_S, WIN_S, default_data_dir, window_weights  # noqa: E402
+from so008_extract_features import default_feature_path  # noqa: E402
+from so016_extract_features import default_extra_path  # noqa: E402
+from so020_latent_onset_filter import fold_stream  # noqa: E402
+from so021_extract_postonset import default_post_path  # noqa: E402
+
+TREE = "tree"
+GRUS = ["gru_aug_nt"]
+WEIGHTS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0]
+BLENDS = [f"blend_w{int(round(w * 10))}" for w in WEIGHTS]
+VARIANTS = [TREE] + GRUS + BLENDS
+REF_BLEND = "blend_w5"
+EVAL_D = s34.EVAL_D
+N_AUG, D_MAX_AUG = s34.N_AUG, s34.D_MAX_AUG
+P_UNCUT = 1.0 / 3.0
+GROUP_TOL = 0.3
+RES = s34.RES
+HP = dict(s29.HP)
+
+
+# ------------------------------------------------------------------ GRU with start cuts
+def make_net(d_in, hp, device):
+    return s29.Net(d_in, hp["hidden"], hp["dropout"]).to(device)
+
+
+def batch_tensors(F_inst, t_c, tgt, seqs, recs, D_of, use_time, device):
+    xs, ys = [], {k: [] for k in ("y", "wl", "lab", "cw")}
+    for r in recs:
+        rows = seqs[r]
+        m = int(round(D_of[r] / WIN_S))
+        rows = rows[m:]
+        x = F_inst[rows]
+        if use_time:
+            x = torch.cat([x, torch.log(t_c[rows] - float(D_of[r]))[:, None]], dim=1)
+        xs.append(x)
+        for k in ys:
+            ys[k].append(tgt[k][rows])
+    pad = lambda a: nn.utils.rnn.pad_sequence(a, batch_first=True)  # noqa: E731
+    return (pad(xs),) + tuple(pad(ys[k]) for k in ("y", "wl", "lab", "cw"))
+
+
+def train_net(F_inst, t_c, tgt, seqs, tr_recs, seed, hp, device, mode, onset):
+    torch.manual_seed(seed)
+    gen = np.random.default_rng(seed)
+    use_time = mode != "aug_nt"
+    net = make_net(F_inst.shape[1] + int(use_time), hp, device)
+    opt = torch.optim.AdamW(net.parameters(), lr=hp["lr"], weight_decay=hp["weight_decay"])
+    recs = np.asarray(tr_recs)
+    for _ in range(hp["epochs"]):
+        net.train()
+        order = gen.permutation(recs)
+        D_of = np.zeros(len(onset))
+        if mode != "ctrl":
+            d = gen.integers(0, D_MAX_AUG // int(WIN_S) + 1, len(onset)) * WIN_S
+            d = np.where(gen.random(len(onset)) < P_UNCUT, 0.0, d)
+            D_of = np.where(d < onset - 2 * WIN_S, d, 0.0)
+        for b in range(0, len(order), hp["batch"]):
+            x, y, wl, lab, cw = batch_tensors(F_inst, t_c, tgt, seqs, order[b:b + hp["batch"]], D_of, use_time, device)
+            x = x + hp["noise"] * torch.randn_like(x)
+            cd, n2 = net(x)
+            l1 = (wl * (cd - y).abs()).sum() / wl.sum().clamp_min(1e-9)
+            m = (lab >= 0).float() * cw
+            bce = (m * nn.functional.binary_cross_entropy_with_logits(n2, lab.clamp_min(0), reduction="none")).sum()
+            loss = l1 / hp["l1_scale"] + hp["n2_weight"] * bce / m.sum().clamp_min(1e-9)
+            opt.zero_grad()
+            loss.backward()
+            nn.utils.clip_grad_norm_(net.parameters(), hp["clip"])
+            opt.step()
+    return net.eval(), use_time
+
+
+@torch.no_grad()
+def gru_predict(net, use_time, F_inst, S_t, rows_pre, D, device):
+    """Countdown outputs for the pre-onset rows of one recording after removing its first D s (rows t <= D)."""
+    keep = S_t > D + 1e-9
+    x = F_inst[rows_pre[torch.tensor(keep, device=device)]]
+    if use_time:
+        t = torch.tensor((S_t[keep] - D).astype(np.float32), device=device)
+        x = torch.cat([x, torch.log(t)[:, None]], dim=1)
+    return net(x[None])[0][0].cpu().numpy()
+
+
+# ------------------------------------------------------------------ one fold
+def fold_scores(S, C, tgt, seqs, extra_feat, extra_names, fold, k, proto, rep, seed, n_inner, hp, device, n_eeg) -> dict:
+    te_rec, tr_rec = fold == k, fold != k
+    te_pre, tr_pre = te_rec[S.rec], tr_rec[S.rec]
+    # --- trees: SO-034 `aug_nt`, reproduced
+    rng = np.random.default_rng([seed, 21, rep, "US".index(proto), k])
+    inner = s21.inner_folds(proto, tr_rec, S.subject_idx, n_inner, rng)
+    tr_c, te_c = tr_rec[C["rec"]], te_rec[C["rec"]]
+    fn, usable = s25.scorers(C, None, None, [], seed + rep)["n2"]
+    s = np.zeros(len(C["rec"]))
+    for j in range(n_inner):
+        in_j = (inner == j)[C["rec"]]
+        if in_j.any():
+            s[in_j] = fn(np.flatnonzero(tr_c & ~in_j & usable), np.flatnonzero(in_j))
+    s[te_c] = fn(np.flatnonzero(tr_c & usable), np.flatnonzero(te_c))
+    s_pre = s[C["pre_pos"]]
+    onset = S.sessions["n2_onset"].to_numpy(float)
+    aug_rng = np.random.default_rng([seed, 34, rep, "US".index(proto), k])
+    copies = [np.zeros(S.n_rec)]
+    for _ in range(N_AUG):
+        d = aug_rng.integers(0, D_MAX_AUG // int(WIN_S) + 1, S.n_rec) * WIN_S
+        copies.append(np.where(d < onset - 2 * WIN_S, d, 0.0))
+    parts = []
+    keep_cols = [c for c in range(233) if c not in (n_eeg, n_eeg + 1)]
+    for D_r in copies:
+        kept, X, _ = s34.cut_matrix(S, extra_feat, extra_names, s_pre, D_r)
+        coef = window_weights(S.rec[kept], S.y[kept], S.n_rec)
+        keep_tr = tr_pre[kept]
+        parts.append((X[keep_tr][:, keep_cols], S.y[kept][keep_tr], coef[keep_tr]))
+    Xtr = np.concatenate([p[0] for p in parts])
+    ytr = np.concatenate([p[1] for p in parts])
+    wtr = np.concatenate([p[2] for p in parts])
+    tree_model = b24.fit_regressor(Xtr, ytr, wtr, np.ones(len(ytr), bool), seed + rep)
+
+    # --- GRUs: three trainings (uncut / cut with time / cut without time), 3 seeds each
+    F_inst = torch.tensor(s29.scale(C, tr_c).astype(np.float32), device=device)
+    t_c = torch.tensor(C["t"].astype(np.float32), device=device)
+    tr_recs = np.flatnonzero(tr_rec)
+    modes = {"gru_aug_nt": "aug_nt"}
+    nets = {v: [train_net(F_inst, t_c, tgt, seqs, tr_recs, seed + rep + off, hp, device, m, onset)
+                for off in hp["seeds"]] for v, m in modes.items()}
+
+    out = {}
+    starts = np.concatenate([[0], np.cumsum(np.bincount(S.rec, minlength=S.n_rec))])
+    for D in EVAL_D:
+        kept, X, _ = s34.cut_matrix(S, extra_feat, extra_names, s_pre, np.full(S.n_rec, float(D)))
+        coefk = window_weights(S.rec[kept], S.y[kept], S.n_rec)
+        sel = te_pre[kept]
+        rows = np.flatnonzero(kept)[sel]                       # S-row indices of the delivered test windows
+        pred = {TREE: np.clip(tree_model.predict(X[sel][:, keep_cols]), 0.0, CAP_S)}
+        for v in GRUS:
+            vec = np.full(len(S.y), np.nan)
+            for r in np.flatnonzero(te_rec):
+                sl = np.arange(starts[r], starts[r + 1])
+                keep_r = S.t[sl] > D + 1e-9
+                if not keep_r.any():
+                    continue
+                rows_pre = torch.tensor(C["pre_pos"][sl], device=device)
+                p = np.mean([gru_predict(net, ut, F_inst, S.t[sl], rows_pre, D, device) for net, ut in nets[v]], axis=0)
+                vec[sl[keep_r]] = p
+            pred[v] = np.clip(vec[rows], 0.0, CAP_S)
+        for b, w in zip(BLENDS, WEIGHTS):
+            pred[b] = np.clip(w * pred["gru_aug_nt"] + (1.0 - w) * pred[TREE], 0.0, CAP_S)
+        rec_k = S.rec[kept][sel]
+        n_win = np.bincount(rec_k, minlength=S.n_rec)
+        for v in VARIANTS:
+            per = np.bincount(rec_k, weights=coefk[sel] * np.abs(pred[v] - S.y[kept][sel]), minlength=S.n_rec)
+            out[f"{v}|{D}"] = np.where(n_win > 0, per, np.nan)[te_rec]
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", type=Path, default=default_data_dir())
+    parser.add_argument("--features", type=Path, default=default_feature_path())
+    parser.add_argument("--extra", type=Path, default=default_extra_path())
+    parser.add_argument("--post", type=Path, default=default_post_path())
+    parser.add_argument("--out", type=Path, default=RES / "SO-039")
+    parser.add_argument("--folds", type=int, default=5)
+    parser.add_argument("--inner", type=int, default=5)
+    parser.add_argument("--boot", type=int, default=5000)
+    parser.add_argument("--seed", type=int, default=33)
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    parser.add_argument("--ignore-busy", action="store_true")
+    parser.add_argument("--allow-uncommitted", action="store_true")
+    parser.add_argument("--test", action="store_true")
+    args = parser.parse_args()
+    hp = dict(HP)
+    if args.test:
+        ab.FAST.update(step=8, iter_cap=10)
+        hp.update(epochs=2, hidden=32, seeds=(0,))
+        args.folds, args.inner, args.boot = 2, 2, 100
+        args.device = "cpu" if args.device == "auto" else args.device
+        args.out, args.allow_uncommitted = ab.TEST_ROOT / "SO-039", True
+        print(f"TEST MODE: output goes to {args.out}; not a result.", flush=True)
+    require_committed(args.allow_uncommitted)
+    args.out.mkdir(parents=True, exist_ok=True)
+    lines: list[str] = []
+
+    def say(t: str = "") -> None:
+        lines.append(t)
+        print(t, flush=True)
+
+    S = ab.load_setup(args.data, args.features)
+    e = np.load(args.extra, allow_pickle=False)
+    assert np.array_equal(e["rec"], S.rec) and np.allclose(e["t"], S.t)
+    extra_names = [str(x) for x in e["names"]]
+    z = np.load(args.post, allow_pickle=False)
+    P = {k: z[k] for k in ("rec", "t", "tau", "feat", "feat_extra")}
+    assert [str(x) for x in z["names"]] == list(S.base_names) and [str(x) for x in z["names_extra"]] == extra_names
+    C = s21.build_combined(S, extra_names, e["feat"], P)
+    assert np.allclose(C["t"][C["pre_pos"]], S.t), "combined pre-onset rows do not line up with the windows"
+    n_eeg = S.X_eeg.shape[1]
+    device = s29.pick_device(args.device, args.ignore_busy, say)
+
+    is_post = C["is_post"]
+    y_c = np.where(is_post, 0.0, C["y"]).astype(np.float32)
+    wl_c = np.where(is_post, 0.0, C["w"] / S.w.mean()).astype(np.float32)
+    tgt = {k: torch.tensor(v, device=device) for k, v in
+           dict(y=y_c, wl=wl_c, lab=C["lab"].astype(np.float32), cw=C["cw"].astype(np.float32)).items()}
+    bounds = np.concatenate([[0], np.flatnonzero(np.diff(C["rec"])) + 1, [len(C["rec"])]])
+    seqs = {r: torch.tensor(np.arange(bounds[r], bounds[r + 1]), device=device) for r in range(S.n_rec)}
+    say(f"SO-039  blend-weight sweep (cut-trained GRU + SO-035 trees): {S.n_rec} recordings, {len(S.y)} windows; "
+        f"{len(hp['seeds'])} networks per variant and fold, {hp['epochs']} epochs, {hp['hidden']} units")
+
+    h = hashlib.blake2b(digest_size=8)
+    h.update(s29.resume_key(S, C, args.folds, args.seed, hp).encode())
+    h.update(repr((VARIANTS, EVAL_D, N_AUG, D_MAX_AUG, P_UNCUT, ab.FAST["step"], ab.FAST["iter_cap"])).encode())
+    cache = ab.RESUME_ROOT / ("so039_" + h.hexdigest())
+    cache.mkdir(parents=True, exist_ok=True)
+    say(f"resume cache {cache}: {len(list(cache.glob('r*_f*.npz')))} folds saved")
+
+    res = {f"{v}|{D}": {p: np.full(S.n_rec, np.nan) for p in "US"} for v in VARIANTS for D in EVAL_D}
+    t0 = time.time()
+    for rep, fold_sets in fold_stream(S, 1, args.folds, args.seed):
+        for proto in "US":
+            fold = fold_sets[proto]
+            for k in range(args.folds):
+                path = cache / f"r{rep}_{proto}_f{k}.npz"
+                te = fold == k
+                if path.exists():
+                    with np.load(path) as zf:
+                        part = {key: zf[key] for key in zf.files}
+                else:
+                    part = fold_scores(S, C, tgt, seqs, e["feat"], extra_names, fold, k, proto, rep, args.seed,
+                                       args.inner, hp, device, n_eeg)
+                    np.savez(path, **part)
+                for key, v in part.items():
+                    res[key][proto][te] = v
+                say(f"  protocol {proto} fold {k + 1}/{args.folds} ({time.time() - t0:.0f} s)")
+
+    def macro(key, sel=None):
+        sel = np.ones(S.n_rec, bool) if sel is None else sel
+        u = float(np.nanmean(res[key]["U"][sel]))
+        s_ = float(np.nanmean(res[key]["S"][S.eligible & sel]))
+        return u, s_, (u + s_) / 2
+
+    summary: dict = {"absolute": {}, "gain": {}}
+    say("\nW-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)")
+    for D in EVAL_D:
+        say(f"  D = {D} s")
+        for v in VARIANTS:
+            u, s_, m = macro(f"{v}|{D}")
+            summary["absolute"][f"{v}|{D}"] = dict(unseen=u, seen=s_, macro=m)
+            say(f"    {v:11s} {u:7.2f} {s_:7.2f} {m:7.2f}")
+    if not args.test:
+        old = json.loads((RES / "SO-034" / "summary.json").read_text())["absolute"]
+        worst = max(abs(summary["absolute"][f"{TREE}|{D}"]["macro"] - old[f"aug_nt|{D}"]["macro"]) for D in EVAL_D)
+        say(f"\nREPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = {worst:.2e} s -> "
+            f"{'OK' if worst < 1e-6 else 'MISMATCH (look for a change of draws or settings)'}")
+        summary["reproduction_max_abs_diff"] = worst
+        old37 = json.loads((RES / "SO-037" / "summary.json").read_text())["absolute"]
+        worst37 = max(abs(summary["absolute"][f"{REF_BLEND}|{D}"]["macro"] - old37[f"blend_aug_nt|{D}"]["macro"]) for D in EVAL_D)
+        say(f"REPRODUCTION of SO-037 `blend_aug_nt` (w = 0.5): max |diff| = {worst37:.3f} s -> "
+            f"{'OK' if worst37 < 0.05 else 'MISMATCH (GPU nondeterminism above 0.05 s or a change of settings)'}")
+        summary["reproduction_so037_max_abs_diff"] = worst37
+
+    boot = ab.make_boot(S, args.boot, args.seed)
+    say("\nGain over w = 0.5 (s; positive = better), 95% sleeper-level bootstrap interval")
+    for D in EVAL_D:
+        for v in VARIANTS[1:]:
+            if v == REF_BLEND:
+                continue
+            d = {p: np.nan_to_num(res[f"{REF_BLEND}|{D}"][p] - res[f"{v}|{D}"][p]) for p in "US"}
+            g = boot(d["U"], d["S"])
+            gm = g["macro"]
+            summary["gain"][f"{v}|{D}"] = dict(macro=macro(f"{REF_BLEND}|{D}")[2] - macro(f"{v}|{D}")[2], ci=[float(x) for x in gm["ci"]])
+            say(f"  D = {D:3d} {v:11s} macro {macro(f'{REF_BLEND}|{D}')[2] - macro(f'{v}|{D}')[2]:+.2f} [{gm['ci'][0]:+.2f}, {gm['ci'][1]:+.2f}]")
+
+    say("\nDecision rule (SO-039 record)")
+    cand = [b for b in BLENDS if b != REF_BLEND]
+    best = min(cand, key=lambda v: np.mean([macro(f"{v}|{D}")[2] for D in (180, 360)]))
+    gain = {D: macro(f"{REF_BLEND}|{D}")[2] - macro(f"{best}|{D}")[2] for D in EVAL_D}
+    c1 = all(gain[D] >= 0.3 for D in (180, 360))
+    c2 = gain[0] >= -0.3
+    c3 = all(macro(f"{best}|{D}")[i] <= macro(f"{REF_BLEND}|{D}")[i] + 0.3 for D in EVAL_D for i in (0, 1))
+    ok = bool(c1 and c2 and c3)
+    say(f"  best w by mean macro at D = 180/360 (excluding 0.5): {best}; gain over 0.5: " + ", ".join(f"D={D} {gain[D]:+.2f}" for D in EVAL_D))
+    say(f"  1 gain >= 0.3 at D = 180 and 360: {'PASS' if c1 else 'FAIL'}; 2 D = 0 loss <= 0.3: {'PASS' if c2 else 'FAIL'}; "
+        f"3 neither group worse than 0.5 by more than 0.3 at any D: {'PASS' if c3 else 'FAIL'}")
+    summary["rule"] = {best: ok}
+    say("  -> " + (f"{best} replaces w = 0.5" if ok else "w = 0.5 stays"))
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=2))
+    (args.out / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_provenance(args.out, extra={"features": args.features, "extra": args.extra, "post": args.post, "seed": args.seed})
+    print(f"outputs: {args.out}")
+    if args.test:
+        shutil.rmtree(cache, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()
