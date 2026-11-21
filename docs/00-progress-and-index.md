@@ -79,6 +79,7 @@ table and the log at the end of every working session.
 | SO-043 | Start-cut CV: cut-trained GRU with N2 and near/far score inputs in the 0.5/0.5 blend | **completed** | blend_sc 41.38/39.16/36.64 vs 41.31/39.08/36.34 (gain -0.07/-0.08/-0.30); rule fails; SO-038 network stays | reproduction of SO-034 exact | [SO-043](../experiments/configs/SO-043.md) |
 | SO-044 | Start-cut CV: the stack, near/far-scored tree bag + six-network GRU, 0.5/0.5 | **completed** | blend_nf_s6 40.89/38.66/36.11 vs 41.31/39.08/36.34 (gain +0.42/+0.42/+0.23); rule fails narrowly (D = 360 < 0.4); packaged anyway as SO-045 | reproductions of SO-034 and SO-036 exact | [SO-044](../experiments/configs/SO-044.md) |
 | SO-045 | Streaming package of the SO-044 stack (6 GRUs + near/far-scored tree bag), train and all | **completed** | replay `all` 31.062114 = offline 31.0624; 6.3 ms per window; `train` offline 43.45 (SO-038 44.08); sealed pending | trees exact | [SO-045](../experiments/configs/SO-045.md) |
+| SO-046 | SO-045 with twelve GRUs instead of six (all package only) | **completed** | replay `all` 31.017449 = offline 31.0177; 8.63 ms per window; sealed pending | trees exact | [SO-046](../experiments/configs/SO-046.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,

@@ -1,0 +1,36 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, 0.0% busy at start)
+SO-046  streaming package of SO-044's stack (twelve cut-trained GRUs + near/far-scored tree bag): 540 recordings, 80975 pre-onset windows + 32400 post-onset windows (classifier training only), 237 columns (trees), 53 (GRUs)
+
+=== SO-046-stack12-all: trained on 540 recordings ===
+1. classifiers (N2 100 trees, near/far 100 trees) and 5 inner folds by sleeper: 151 s
+   training rows: 192845 (3 copies: uncut + 2 cut, D up to 600 s), 237 columns, bag of 3
+   GRU seed 33 trained with random start cuts (694 s)
+   GRU seed 1033 trained with random start cuts (705 s)
+   GRU seed 2033 trained with random start cuts (716 s)
+   GRU seed 3033 trained with random start cuts (727 s)
+   GRU seed 4033 trained with random start cuts (739 s)
+   GRU seed 5033 trained with random start cuts (750 s)
+   GRU seed 6033 trained with random start cuts (762 s)
+   GRU seed 7033 trained with random start cuts (775 s)
+   GRU seed 8033 trained with random start cuts (787 s)
+   GRU seed 9033 trained with random start cuts (800 s)
+   GRU seed 10033 trained with random start cuts (812 s)
+   GRU seed 11033 trained with random start cuts (824 s)
+2. regressor bag (150 trees each) trained; offline W-bMAE on the 40 test recordings with the deployed scores, blend: 31.0177 (trees alone 38.6181)
+   check 5 (sanity): in-sample 31.0177 < the train package's out-of-sample 43.4547 -> OK
+3. numpy trees vs scikit-learn on 3000 rows (2% NaN injected): regressors max |diff| = 0.00e+00 s, classifiers max |diff| = 0.00e+00 -> OK
+4. streaming on 8 recordings (994 windows, one at a time):
+   A. logic, streamed row vs batch on the same float32 windows: max |feature diff| = 4.44e-16, windows with a different NaN pattern = 0
+   B. rounding, streamed vs offline model on the cached float64 features: max |feature diff| = 9.54e-07; windows with a feature off by more than 0.001: 0 of 994; NaN-pattern differences 0
+      max |prediction diff| = 0.160 s; windows off by more than 0.5 s: 0; max per-recording |W-bMAE diff| = 0.0128 s
+   A OK (feature tolerance 0.001); B OK (per-recording W-bMAE tolerance 0.1 s)
+   speed: 8.63 ms per window in total; classifier + score state alone 0.10 ms; ten times the test set (~58,700 windows) would take 8.4 min of the 60 min budget -> check 6 PASS (limits 10 ms total, 4 ms added)
+   deepcopy + reset_state contract (24 windows, three runs identical; reset clears the score state): OK
+   no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
+5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-046-stack12-all.zip (4885 KB): submission.py, trees.npz, gru.pt, scaler.npz, config.json at the ZIP root
+   replay it with the competition's own evaluator (expected W-bMAE = the offline value above, 31.0177):
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-046-stack12-all"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-046-stack12-all\submission.py" --no-plot
+
+Summary of the record's checks (6 = speed, measured here; 7 = the Benchopt replay, run by the user)
+  all   offline test W-bMAE 31.0177  trees max diff 0.0e+00  8.63 ms per window (0.10 ms added)  check 6 PASS
