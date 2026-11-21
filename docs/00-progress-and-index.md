@@ -75,6 +75,8 @@ table and the log at the end of every working session.
 | SO-039 | Start-cut CV: blend-weight sweep of the cut-trained GRU with SO-035 trees (w = 0.3 to 1.0) | **completed** | macro D = 0/180/360: w 0.5 41.31/39.08/36.34, w 0.6 41.21/39.08/36.30, GRU alone 42.44/40.46/37.38; rule fails (best gain +0.10/0.00/+0.04), w = 0.5 stays | reproduction of SO-034 and SO-037 exact | [SO-039](../experiments/configs/SO-039.md) |
 | SO-040 | Start-cut CV: 6-network average of the cut-trained GRU in the 0.5/0.5 blend | **completed** | macro D = 0/180/360: blend_s6 41.00/38.80/36.20 vs 3-network 41.31/39.08/36.34 (gain +0.31/+0.27/+0.14); rule fails (needs 0.3 at 180 and 360); 3-network blend stays | reproduction of SO-034 exact | [SO-040](../experiments/configs/SO-040.md) |
 | SO-041 | Start-cut CV: 256-unit and 50-epoch cut-trained GRU in the 0.5/0.5 blend | **completed** | blend_h256 41.23/39.05/36.49 (no change), blend_e50 41.90/39.51/36.60 (worse); rule fails for both; 128 units / 30 epochs stays | reproduction of SO-034 exact | [SO-041](../experiments/configs/SO-041.md) |
+| SO-042 | Start-cut CV: time-free trees with 4 cut copies and D up to 900 s | queued | rule in experiments/configs/SO-042.md | | [SO-042](../experiments/configs/SO-042.md) |
+| SO-043 | Start-cut CV: cut-trained GRU with N2 and near/far score inputs in the 0.5/0.5 blend | queued | rule in experiments/configs/SO-043.md | | [SO-043](../experiments/configs/SO-043.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,

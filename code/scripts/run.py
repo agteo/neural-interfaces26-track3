@@ -136,6 +136,10 @@ REGISTRY: dict[int, dict] = {
              script="so040_gru_seeds.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
     41: dict(title="Start-cut CV: larger (256 units) and longer-trained (50 epochs) cut-trained GRU blended with SO-035 trees",
              script="so041_gru_capacity.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    42: dict(title="Start-cut CV: time-free trees with 4 cut copies and a wider cut range (D up to 900 s)",
+             script="so042_cutaug_tune.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    43: dict(title="Start-cut CV: cut-trained GRU with N2 and near/far score inputs, blended with SO-035 trees",
+             script="so043_gru_scores.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
