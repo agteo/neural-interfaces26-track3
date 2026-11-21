@@ -1,0 +1,41 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, 0.0% busy at start)
+SO-043  start-cut CV of GRU variants blended with SO-035 trees: 540 recordings, 80975 windows; 3 networks per variant and fold, 30 epochs, 128 units
+resume cache C:\bch\resume\so043_6b158394afd1a23b: 0 folds saved
+  protocol U fold 1/5 (250 s)
+  protocol U fold 2/5 (509 s)
+  protocol U fold 3/5 (763 s)
+  protocol U fold 4/5 (1020 s)
+  protocol U fold 5/5 (1280 s)
+  protocol S fold 1/5 (1539 s)
+  protocol S fold 2/5 (1799 s)
+  protocol S fold 3/5 (2061 s)
+  protocol S fold 4/5 (2320 s)
+  protocol S fold 5/5 (2579 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    tree          44.92   43.99   44.45
+    blend_ref     42.33   40.29   41.31
+    gru_sc        43.91   40.89   42.40
+    blend_sc      42.29   40.48   41.38
+  D = 180 s
+    tree          41.64   40.88   41.26
+    blend_ref     39.93   38.22   39.08
+    gru_sc        41.98   38.98   40.48
+    blend_sc      40.03   38.28   39.16
+  D = 360 s
+    tree          38.67   38.35   38.51
+    blend_ref     37.00   35.68   36.34
+    gru_sc        39.15   36.65   37.90
+    blend_sc      37.27   36.02   36.64
+
+REPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+
+Gain over SO-037 `blend_aug_nt` (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 blend_sc    macro -0.07 [-0.34, +0.22]  unseen [-0.30, +0.40]  seen [-0.54, +0.18]
+  D = 180 blend_sc    macro -0.08 [-0.38, +0.26]  unseen [-0.47, +0.29]  seen [-0.43, +0.33]
+  D = 360 blend_sc    macro -0.30 [-0.46, -0.04]  unseen [-0.51, +0.05]  seen [-0.56, -0.02]
+
+Decision rule (SO-043 record)
+  blend_sc: 1 gain >= 0.3 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than SO-037 `blend_aug_nt` by more than 0.3 at any D: FAIL
+  -> no variant passes: SO-037 `blend_aug_nt` stays

@@ -1,0 +1,39 @@
+SO-042  start-cut CV: 540 recordings, 80975 windows; D = 0 layout equals SO-024's 233 columns -> OK
+resume cache C:\bch\resume\so042_180c0e1bc58af9a4: 0 folds saved (re-run after a freeze)
+  protocol U fold 1/5 (127 s)
+  protocol U fold 2/5 (259 s)
+  protocol U fold 3/5 (385 s)
+  protocol U fold 4/5 (520 s)
+  protocol U fold 5/5 (647 s)
+  protocol S fold 1/5 (771 s)
+  protocol S fold 2/5 (894 s)
+  protocol S fold 3/5 (1019 s)
+  protocol S fold 4/5 (1141 s)
+  protocol S fold 5/5 (1264 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    ref       44.92   43.99   44.45
+    n4        44.81   44.08   44.44
+    n4w900    44.74   43.97   44.35
+  D = 180 s
+    ref       41.64   40.88   41.26
+    n4        41.49   40.83   41.16
+    n4w900    41.51   40.78   41.14
+  D = 360 s
+    ref       38.67   38.35   38.51
+    n4        38.50   38.34   38.42
+    n4w900    38.76   38.28   38.52
+
+Gain over ref = SO-034 aug_nt (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 n4      macro +0.01 [-0.23, +0.29]  unseen [-0.20, +0.46]  seen [-0.38, +0.21]
+  D =   0 n4w900  macro +0.10 [-0.13, +0.34]  unseen [-0.12, +0.50]  seen [-0.26, +0.31]
+  D = 180 n4      macro +0.10 [-0.08, +0.30]  unseen [-0.12, +0.44]  seen [-0.19, +0.30]
+  D = 180 n4w900  macro +0.12 [-0.16, +0.43]  unseen [-0.24, +0.53]  seen [-0.21, +0.44]
+  D = 360 n4      macro +0.09 [-0.09, +0.25]  unseen [-0.08, +0.38]  seen [-0.21, +0.22]
+  D = 360 n4w900  macro -0.01 [-0.21, +0.21]  unseen [-0.35, +0.20]  seen [-0.24, +0.37]
+
+Decision rule (SO-042 record)
+  n4: 1 gain >= 0.3 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than ref by more than 0.3 at any D: PASS
+  n4w900: 1 gain >= 0.3 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than ref by more than 0.3 at any D: PASS
+  -> no variant passes: SO-035's construction (2 copies, D up to 600) stays
