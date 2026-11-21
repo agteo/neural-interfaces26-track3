@@ -1,0 +1,55 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, 0.0% busy at start)
+SO-044  start-cut CV of GRU variants blended with SO-035 trees: 540 recordings, 80975 windows; 3 networks per variant and fold, 30 epochs, 128 units
+resume cache C:\bch\resume\so044_f43f2ed17e78d1f8: 0 folds saved
+  protocol U fold 1/5 (624 s)
+  protocol U fold 2/5 (1262 s)
+  protocol U fold 3/5 (1913 s)
+  protocol U fold 4/5 (2787 s)
+  protocol U fold 5/5 (3563 s)
+  protocol S fold 1/5 (4714 s)
+  protocol S fold 2/5 (5793 s)
+  protocol S fold 3/5 (6726 s)
+  protocol S fold 4/5 (7469 s)
+  protocol S fold 5/5 (8211 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    tree          44.92   43.99   44.45
+    tree_nf       44.69   43.52   44.11
+    blend_ref     42.33   40.29   41.31
+    gru_s3        44.12   40.77   42.44
+    gru_s6        42.97   40.05   41.51
+    blend_nf_s3   42.24   40.15   41.20
+    blend_nf_s6   41.84   39.94   40.89
+  D = 180 s
+    tree          41.64   40.88   41.26
+    tree_nf       41.34   40.44   40.89
+    blend_ref     39.93   38.22   39.08
+    gru_s3        41.94   38.98   40.46
+    gru_s6        41.02   38.33   39.67
+    blend_nf_s3   39.81   38.07   38.94
+    blend_nf_s6   39.50   37.82   38.66
+  D = 360 s
+    tree          38.67   38.35   38.51
+    tree_nf       38.42   37.95   38.19
+    blend_ref     37.00   35.68   36.34
+    gru_s3        38.63   36.14   37.38
+    gru_s6        38.11   35.74   36.93
+    blend_nf_s3   36.91   35.59   36.25
+    blend_nf_s6   36.75   35.47   36.11
+
+REPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+REPRODUCTION of SO-036 `aug_nfbag` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+
+Gain over SO-037 `blend_aug_nt` (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 blend_nf_s3 macro +0.11 [+0.01, +0.22]  unseen [-0.03, +0.21]  seen [-0.01, +0.30]
+  D =   0 blend_nf_s6 macro +0.42 [+0.21, +0.65]  unseen [+0.23, +0.75]  seen [+0.10, +0.63]
+  D = 180 blend_nf_s3 macro +0.14 [+0.03, +0.24]  unseen [-0.00, +0.24]  seen [+0.00, +0.30]
+  D = 180 blend_nf_s6 macro +0.42 [+0.21, +0.63]  unseen [+0.18, +0.70]  seen [+0.14, +0.65]
+  D = 360 blend_nf_s3 macro +0.09 [-0.02, +0.17]  unseen [-0.02, +0.19]  seen [-0.07, +0.20]
+  D = 360 blend_nf_s6 macro +0.23 [+0.06, +0.34]  unseen [+0.06, +0.38]  seen [-0.03, +0.38]
+
+Decision rule (SO-044 record)
+  blend_nf_s3: 1 gain >= 0.4 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than SO-037 `blend_aug_nt` by more than 0.3 at any D: PASS
+  blend_nf_s6: 1 gain >= 0.4 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than SO-037 `blend_aug_nt` by more than 0.3 at any D: PASS
+  -> no variant passes: SO-037 `blend_aug_nt` stays

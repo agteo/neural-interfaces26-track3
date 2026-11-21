@@ -142,6 +142,8 @@ REGISTRY: dict[int, dict] = {
              script="so043_gru_scores.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
     44: dict(title="Start-cut CV: the stack - near/far-scored tree bag + six-network cut-trained GRU, 0.5/0.5",
              script="so044_stack_cv.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
+    45: dict(title="Streaming package of the SO-044 stack (six cut-trained GRUs + near/far-scored tree bag), train and all",
+             script="so045_build_submission.py", prereq="so021_extract_postonset.py", test_args=["--test"]),
 }
 # Experiments that are not our scripts (organizer commands / packaging).
 MANUAL = {
