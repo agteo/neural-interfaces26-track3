@@ -1,0 +1,44 @@
+device: cuda (NVIDIA GeForce RTX 4060 Ti, ?% busy at start)
+SO-040  start-cut CV of GRU variants blended with SO-035 trees: 540 recordings, 80975 windows; 3 networks per variant and fold, 30 epochs, 128 units
+resume cache C:\bch\resume\so040_d03a9a9505f87741: 0 folds saved
+  protocol U fold 1/5 (297 s)
+  protocol U fold 2/5 (598 s)
+  protocol U fold 3/5 (895 s)
+  protocol U fold 4/5 (1187 s)
+  protocol U fold 5/5 (1498 s)
+  protocol S fold 1/5 (1822 s)
+  protocol S fold 2/5 (2134 s)
+  protocol S fold 3/5 (2410 s)
+  protocol S fold 4/5 (2685 s)
+  protocol S fold 5/5 (2927 s)
+
+W-bMAE (s), repeat 1, held-out streams cut by D (unseen / seen / macro)
+  D = 0 s
+    tree          44.92   43.99   44.45
+    gru_s3        44.12   40.77   42.44
+    gru_s6        42.97   40.05   41.51
+    blend_s3      42.33   40.29   41.31
+    blend_s6      41.93   40.08   41.00
+  D = 180 s
+    tree          41.64   40.88   41.26
+    gru_s3        41.94   38.98   40.46
+    gru_s6        41.02   38.33   39.67
+    blend_s3      39.93   38.22   39.08
+    blend_s6      39.62   37.99   38.80
+  D = 360 s
+    tree          38.67   38.35   38.51
+    gru_s3        38.63   36.14   37.38
+    gru_s6        38.11   35.74   36.93
+    blend_s3      37.00   35.68   36.34
+    blend_s6      36.84   35.56   36.20
+
+REPRODUCTION of SO-034 `aug_nt` macro at D = 0/180/360: max |diff| = 0.00e+00 s -> OK
+
+Gain over the 3-network blend (s; positive = better), 95% sleeper-level bootstrap interval
+  D =   0 blend_s6    macro +0.31 [+0.15, +0.48]  unseen [+0.19, +0.63]  seen [+0.03, +0.40]
+  D = 180 blend_s6    macro +0.27 [+0.12, +0.43]  unseen [+0.11, +0.53]  seen [+0.06, +0.41]
+  D = 360 blend_s6    macro +0.14 [+0.02, +0.23]  unseen [+0.00, +0.27]  seen [-0.04, +0.25]
+
+Decision rule (SO-040 record)
+  blend_s6: 1 gain >= 0.3 with lower end > 0 at D = 180 and 360: FAIL; 2 D = 0 loss <= 0.3: PASS; 3 neither group worse than the 3-network blend by more than 0.3 at any D: PASS
+  -> no variant passes: the 3-network blend stays
