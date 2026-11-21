@@ -1,0 +1,60 @@
+{
+  "tag": "SO-045-stack-train",
+  "train_on": "train",
+  "n_features": 237,
+  "test_mode": false,
+  "offline_test_wbmae": 43.45471875911692,
+  "offline_test_wbmae_trees_only": 46.66163845501666,
+  "parity_with_so017": "n/a",
+  "plausibility_ok": true,
+  "score_spread": {
+    "all windows": {
+      "oof_mean": -2.246757317886054,
+      "oof_sd": 2.0213321534693796,
+      "held_mean": -1.957963928633787,
+      "held_sd": 2.1163711339768736,
+      "sd_ratio": 1.047017992735321
+    },
+    "remaining < 90 s": {
+      "oof_mean": 0.36900334910186244,
+      "oof_sd": 2.172740263970392,
+      "held_mean": 0.5418542358442111,
+      "held_sd": 2.158914130013059,
+      "sd_ratio": 0.9936365454322335
+    },
+    "remaining >= 90 s": {
+      "oof_mean": -2.602879999683338,
+      "oof_sd": 1.7149269043791067,
+      "held_mean": -2.3042045046642996,
+      "held_sd": 1.862367781966253,
+      "sd_ratio": 1.0859750215654396
+    }
+  },
+  "reg_tree_max_abs_diff": 0.0,
+  "clf_tree_max_abs_diff": 0.0,
+  "stream_logic_max_abs_diff": 4.440892098500626e-16,
+  "stream_cache_max_abs_diff": 9.5367431640625e-07,
+  "windows_checked": 994,
+  "windows_cache_feature_off": 0,
+  "windows_pred_off": 0,
+  "stream_prediction_max_abs_diff": 0.006161608326010537,
+  "max_recording_wbmae_diff": 0.002094606187881709,
+  "ms_per_window": 6.482639838825741,
+  "ms_added": 0.13484848474917904,
+  "projected_min_10x": 6.342182642317851,
+  "check6_pass": true,
+  "contract_ok": true,
+  "causal_ok": true,
+  "equivalence_recordings": [
+    3,
+    19,
+    39,
+    64,
+    0,
+    1,
+    126,
+    83
+  ],
+  "zip": "C:\\Users\\alext\\Documents\\BCI\\neural-interfaces26-track3\\submissions\\SO-045-stack-train.zip",
+  "zip_kb": 2572.9
+}
