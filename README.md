@@ -10,6 +10,7 @@ starting a long job.
 
 **Start here:**
 
+- What did we build and what did we learn? → [`docs/10-project-summary.md`](docs/10-project-summary.md)
 - Where are we and what is next? → [`docs/00-progress-and-index.md`](docs/00-progress-and-index.md)
 - What do I type next? → [`docs/05-next-session-runbook.md`](docs/05-next-session-runbook.md)
 
@@ -28,6 +29,7 @@ neural-interfaces26-track3/
 │   ├── 06-crash-recovery.md      what to do after a freeze / forced shutdown
 │   ├── 07-reproducibility-and-script-policy.md   one script per experiment, provenance
 │   ├── 08-experiment-quick-reference.md          SO-NNN numbers, how to run each
+│   ├── 10-project-summary.md     final write-up: result, model, lessons, risks
 │   └── explained/                plain-language series 001-005 (start here to learn)
 ├── experiments/
 │   ├── README.md                 how experiments are named and recorded

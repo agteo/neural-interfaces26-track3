@@ -15,6 +15,7 @@ table and the log at the end of every working session.
 | [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
 | [08 Experiment quick reference](08-experiment-quick-reference.md) | refer to experiments by number; `run.py list / show / soNNN` |
 | [07 Reproducibility and script policy](07-reproducibility-and-script-policy.md) | one script per experiment, freeze rule, provenance files, retroactive provenance, checklist |
+| [10 Project summary](10-project-summary.md) | final write-up: result, model, sealed-score timeline, lessons, risks, how to reproduce |
 | [09 Retro: teacher-student distillation](09-retro-teacher-student-distillation.md) | what went wrong in the SO-011 setup, a checklist for the next attempt, what is still open |
 | [explained/](explained/README.md) | plain-language series 001–006: setup, task and metric, baselines and lessons, countdown predictor, submissions and rules, evaluation protocols and glossary |
 
@@ -78,8 +79,8 @@ table and the log at the end of every working session.
 | SO-042 | Start-cut CV: time-free trees with 4 cut copies and D up to 900 s | **completed** | macro D = 0/180/360: ref 44.45/41.26/38.51, n4 44.44/41.16/38.42, n4w900 44.35/41.14/38.52; gains +0.0 to +0.12, intervals include 0; rule fails, SO-035 construction stays | | [SO-042](../experiments/configs/SO-042.md) |
 | SO-043 | Start-cut CV: cut-trained GRU with N2 and near/far score inputs in the 0.5/0.5 blend | **completed** | blend_sc 41.38/39.16/36.64 vs 41.31/39.08/36.34 (gain -0.07/-0.08/-0.30); rule fails; SO-038 network stays | reproduction of SO-034 exact | [SO-043](../experiments/configs/SO-043.md) |
 | SO-044 | Start-cut CV: the stack, near/far-scored tree bag + six-network GRU, 0.5/0.5 | **completed** | blend_nf_s6 40.89/38.66/36.11 vs 41.31/39.08/36.34 (gain +0.42/+0.42/+0.23); rule fails narrowly (D = 360 < 0.4); packaged anyway as SO-045 | reproductions of SO-034 and SO-036 exact | [SO-044](../experiments/configs/SO-044.md) |
-| SO-045 | Streaming package of the SO-044 stack (6 GRUs + near/far-scored tree bag), train and all | **completed** | replay `all` 31.062114 = offline 31.0624; 6.3 ms per window; `train` offline 43.45 (SO-038 44.08); sealed pending | trees exact | [SO-045](../experiments/configs/SO-045.md) |
-| SO-046 | SO-045 with twelve GRUs instead of six (all package only) | **completed** | replay `all` 31.017449 = offline 31.0177; 8.63 ms per window; sealed pending | trees exact | [SO-046](../experiments/configs/SO-046.md) |
+| SO-045 | Streaming package of the SO-044 stack (6 GRUs + near/far-scored tree bag), train and all | **completed** | replay `all` 31.062114 = offline 31.0624; 6.3 ms per window; `train` offline 43.45 (SO-038 44.08); **sealed 38.01** | trees exact | [SO-045](../experiments/configs/SO-045.md) |
+| SO-046 | SO-045 with twelve GRUs instead of six (all package only) | **completed** | replay `all` 31.017449 = offline 31.0177; 8.63 ms per window; **sealed 38.00 (best)** | trees exact | [SO-046](../experiments/configs/SO-046.md) |
 
 Reference scores published by the organizers (NeuralBench 0.4.0, public Muse
 split, W-bMAE in seconds, lower is better): constant 60.7, EEGNet 60.6,
@@ -479,4 +480,10 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   Exploratory (`experiments/exploratory/2026-11-19-stream-cut/`): cutting the first D s of the public test streams leaves SO-024/SO-033 stable and
   breaks the GRU (41 -> 61 at D = 360) and the time-heavy SO-017, as sealed did. Also exploratory in `2026-11-19-region-split/`: region-held-out
   split (GRU beats trees both ways), guarded blend, wrong-phase table (trees 44.67 vs 42.36 true phase). Next: SO-034, start-cut CV and augmentation.
+
+### 2026-11-21 to 2026-11-22
+- SO-038 sealed **38.77** (first sub-40). SO-039–SO-043 (blend weight, six networks, GRU size/epochs, more cut copies, score inputs to the GRU): all fail their rules, SO-038 a local optimum.
+- SO-044 (start-cut CV of the stack, near/far-scored tree bag + six GRUs): +0.42 / +0.42 / +0.23 s at D = 0 / 180 / 360, rule failed narrowly at D = 360; SO-045 packaged it anyway (six sealed uploads remained).
+- SO-045 (6 GRUs) sealed **38.01**; SO-046 (12 GRUs, `all` only, 8.63 ms per window) sealed **38.00**, the best of the project. Tracks 1 and 2 closed by the user; Track 3 is the last active track.
+- Project summary written: [10](10-project-summary.md). Nothing is running; the sealed submissions are done unless the user reopens the track.
 
