@@ -1,5 +1,7 @@
 # Neural Interfaces 2026 — Track 3 (Sleep Onset)
 
+**Write-up:** [Three EEG decoding challenges: what worked and what didn't](https://alexteo.com/blog/eeg-decoding-challenges-2026.html) · [technical notes for all three tracks](https://alexteo.com/blog/eeg-decoding-challenges-2026-annex.html)
+
 ## About this repository
 
 My entry for Track 3 (sleep onset) of the
