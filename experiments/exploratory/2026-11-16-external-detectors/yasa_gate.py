@@ -18,7 +18,7 @@ import so027_phase_table as t27  # noqa: E402
 from so005_explore_targets import default_data_dir  # noqa: E402
 from so008_extract_features import default_feature_path  # noqa: E402
 
-SCR = Path(r"C:\Users\alext\AppData\Local\Temp\claude\995606d944009b2e\43204f12-de13-4299-91e4-f25ef5064c34\scratchpad")
+SCR = Path(__file__).resolve().parent / "scratchpad"  # cached detector outputs (not committed)
 S = ab.load_setup(default_data_dir(), default_feature_path())
 Y = np.load(SCR / "yasa_causal.npz")
 z = np.load(Path.cwd().parent / "experiments/results/SO-028/oof_predictions-screen.npz")

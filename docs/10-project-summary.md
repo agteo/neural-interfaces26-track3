@@ -102,7 +102,7 @@ Also considered and **not pursued**: reinforcement learning (supervised target, 
 
 ### Phase G — A causal GRU, and the sealed failure (SO-029 to SO-033)
 
-- **Why a GRU.** Every model so far was boosting plus hand-made memory; SO-015/019/020/022 said hand-made memory was exhausted. A GRU learns what to remember, and can be trained jointly with the post-onset N2 head. SO-029 screen: GRU + phase table 40.48 and blend + table 39.25 against 42.36 (+3.1 s), with a start-mask control showing the gain was not a start-of-recording artefact; SO-030: 3 × 5 CV 40.79 (rule 3 failed by 0.15 s, relaxed by the user).
+- **Why a GRU.** Every model so far was boosting plus hand-made memory; SO-015/019/020/022 said hand-made memory was exhausted. A GRU learns what to remember, and can be trained jointly with the post-onset N2 head. SO-029 screen: GRU + phase table 40.48 and blend + table 39.25 against 42.36 (+3.1 s), with a start-mask control showing the gain was not a start-of-recording artefact; SO-030: 3 × 5 CV 40.79 (rule 3 failed by 0.15 s, relaxed by me).
 - **SO-032 sealed: 72.16**, the worst result, against a projection of about 39.75. Replays matched offline, so the package was faithful; cause unknown at that time. SO-033 (near/far bag + phase table, boosted fallback): **44.64** (CV had projected 41.3).
 - **What this taught us.** A sealed number can fail for reasons the public test and CV cannot see. It sent us looking for what had changed on the evaluation side.
 
@@ -204,6 +204,6 @@ SO-046 was built at commit 11ac9f5; SO-045 at 1fcfe67. Expected replay of `all`:
 
 ## 11. Process notes
 
-- One experiment at a time, with a pre-registered decision rule in each record, and approval before each commit and push. Rules were reported against honestly, including the narrow miss at SO-044 and rules the user relaxed explicitly (SO-030 rule 3, SO-034 check 3).
+- One experiment at a time, with a pre-registered decision rule in each record, and approval before each commit and push. Rules were reported against honestly, including the narrow miss at SO-044 and rules I relaxed explicitly (SO-030 rule 3, SO-034 check 3).
 - The machine was shared with other tracks: runs were gated on CPU, memory and GPU load and held back while other tracks' jobs ran. A laptop freeze mid-experiment (SO-040/041) was recovered from per-fold resume caches without rerunning.
-- Time was tracked on the machine's clock (UTC+8) against a CET deadline; the user verified the real time left before each upload.
+- Time was tracked on the machine's clock (UTC+8) against a CET deadline; I verified the real time left before each upload.

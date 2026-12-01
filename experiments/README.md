@@ -11,7 +11,7 @@ Decision vocabulary: `promote`, `investigate`, `reject`, `readiness only`.
 The status table lives in
 [`../docs/00-progress-and-index.md`](../docs/00-progress-and-index.md); keep it
 in sync. Run outputs themselves (checkpoints, caches, raw job files) stay under
-`C:\Users\alext\Documents\BCI\results` and are not copied here — only small
+`C:\BCI\results` and are not copied here — only small
 metric summaries and resolved configurations belong in these records.
 
 ## Index

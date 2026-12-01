@@ -43,7 +43,7 @@ No extra folder level; no additional Python modules.
 **Retaining the checkpoint (route B).** NeuralBench deletes its temporary best
 checkpoint on exit unless `delete_checkpoints_on_exit=False` is set in the run
 configuration. The plain CLI does not expose this, so full training runs go
-through a small Python run script (see [05](05-next-session-runbook.md), step 8).
+through a small Python run script.
 Copy the checkpoint, resolved config, metrics, and environment report into the
 experiment record before relying on it.
 

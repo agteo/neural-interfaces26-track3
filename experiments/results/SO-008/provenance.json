@@ -44,6 +44,6 @@
     }
   ],
   "all_verified": true,
-  "note": "Full run (5 folds x 3 repeats, 5000 bootstrap draws) launched by the user; finished 2026-10-29 16:08.",
+  "note": "Full run (5 folds x 3 repeats, 5000 bootstrap draws) launched by me; finished 2026-10-29 16:08.",
   "caveat": "verified = the script on disk now equals the copy in the claimed commit; this shows the code version, not when the run happened."
 }

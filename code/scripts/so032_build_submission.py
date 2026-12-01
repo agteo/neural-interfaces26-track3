@@ -307,7 +307,7 @@ def main() -> None:
     summaries = {}
     for which in ("train", "all"):
         summaries[which] = build_package(which, S, C, tgt_d, seqs_d, device, hp, S.sessions, args, say, other)
-    say("\nSummary (speed check measured here; the Benchopt replay is run by the user)")
+    say("\nSummary (speed check measured here; the Benchopt replay is run by me)")
     for which, s in summaries.items():
         say(f"  {which:5s} offline test W-bMAE {s['offline_test_wbmae']:.4f}  {s['ms_per_window']:.2f} ms per window  "
             f"speed {'PASS' if s['check_speed_pass'] else 'FAIL'}  max recording W-bMAE diff "

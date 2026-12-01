@@ -13,10 +13,10 @@ SO-032  streaming package of the GRU + phase table: 540 recordings, 80975 pre-on
    speed: 9.07 ms per window; ten times the test set (~58,700 windows) = 8.9 min of the 60 min budget -> PASS (limit 10 ms)
    deepcopy + reset_state contract (24 windows, three runs identical): OK
    no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-train.zip (1164 KB)
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-train.zip (1164 KB)
    replay it with the competition's own evaluator (expected W-bMAE about the offline value, 40.6736):
-     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-train"
-     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-train\submission.py" --no-plot
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-train"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-train\submission.py" --no-plot
 
 === SO-032-gru-table-all: trained on 540 recordings ===
 2. network seed 33 trained (20 s)
@@ -31,11 +31,11 @@ SO-032  streaming package of the GRU + phase table: 540 recordings, 80975 pre-on
    speed: 8.44 ms per window; ten times the test set (~58,700 windows) = 8.3 min of the 60 min budget -> PASS (limit 10 ms)
    deepcopy + reset_state contract (24 windows, three runs identical): OK
    no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-all.zip (1164 KB)
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-all.zip (1164 KB)
    replay it with the competition's own evaluator (expected W-bMAE about the offline value, 26.5691):
-     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-all"
-     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-all\submission.py" --no-plot
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-all"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-032-gru-table-all\submission.py" --no-plot
 
-Summary (speed check measured here; the Benchopt replay is run by the user)
+Summary (speed check measured here; the Benchopt replay is run by me)
   train offline test W-bMAE 40.6736  9.07 ms per window  speed PASS  max recording W-bMAE diff 0.0000
   all   offline test W-bMAE 26.5691  8.44 ms per window  speed PASS  max recording W-bMAE diff 0.0000

@@ -1,8 +1,26 @@
 # Neural Interfaces 2026 — Track 3 (Sleep Onset)
 
-Workspace for the sleep-onset track of the Neural Interfaces 2026 challenge:
-predict, from a stream of five-second four-channel Muse EEG windows, how many
-seconds remain until the first N2 sleep epoch (capped at 600 s).
+## About this repository
+
+My entry for Track 3 (sleep onset) of the
+[Neural Interfaces 2026 challenge](https://neural-interfaces26.github.io/), part of the Brain and
+Body Workshop at NeurIPS 2026. From a stream of 5-second windows of four-channel Muse
+headband EEG, the model predicts how many seconds remain until the person falls asleep
+(the first N2 sleep epoch, capped at 600 s).
+
+**Result:** sealed macro W-bMAE of 38.00 s (lower is better). Always guessing the best
+constant scores 60.7 s, and the organisers' sealed EEGNet baseline about 54 s. The leaders
+were at about 32–33 s, and I finished outside the top 100.
+
+**How this was done:** on one home PC with an Nvidia RTX 4060 Ti (16 GB). I used Claude and ChatGPT agents as research assistants: they helped
+write the experiment and training scripts and keep these notes. Where the notes mention
+a "review" or "review pass", that was an AI model checking the evidence and suggesting
+next steps. "I" in the notes is me; "we" is me working with those assistants.
+
+No datasets, checkpoints or submission files are included. The datasets keep their own
+licences, so download them from the original sources.
+
+## Working notes
 
 Everything runs on one Windows machine (RTX 4060 Ti, 16 GB VRAM, 15.7 GB RAM).
 Track 1 experiments may be running on the same GPU, so check `nvidia-smi` before
@@ -12,7 +30,6 @@ starting a long job.
 
 - What did we build and what did we learn? → [`docs/10-project-summary.md`](docs/10-project-summary.md)
 - Where are we and what is next? → [`docs/00-progress-and-index.md`](docs/00-progress-and-index.md)
-- What do I type next? → [`docs/05-next-session-runbook.md`](docs/05-next-session-runbook.md)
 
 ## Layout
 
@@ -25,7 +42,6 @@ neural-interfaces26-track3/
 │   ├── 02-task-data-and-metric-primer.md
 │   ├── 03-research-roadmap.md
 │   ├── 04-submission-playbook.md
-│   ├── 05-next-session-runbook.md
 │   ├── 06-crash-recovery.md      what to do after a freeze / forced shutdown
 │   ├── 07-reproducibility-and-script-policy.md   one script per experiment, provenance
 │   ├── 08-experiment-quick-reference.md          SO-NNN numbers, how to run each

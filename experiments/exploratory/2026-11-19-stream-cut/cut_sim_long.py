@@ -10,7 +10,7 @@ import so009_build_submission as so009, so015_feature_ablation as ab
 from so005_explore_targets import default_data_dir
 from so008_extract_features import default_feature_path
 S = ab.load_setup(default_data_dir(), default_feature_path())
-root = Path(r"C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions")
+root = Path(r"C:\BCI\neural-interfaces26-track3\submissions")
 pk = {"SO-017 trees (time+extra)": "SO-017-eeg-time-extra-train", "SO-024 trees+N2 score": "SO-024-n2score-train",
       "SO-033 near/far+phase+table": "SO-033-nearfar-table-train", "SO-032 GRU+table": "SO-032-gru-table-train"}
 def load(d):

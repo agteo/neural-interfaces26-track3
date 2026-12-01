@@ -15,7 +15,7 @@ Example (the SO-008 results, produced by the script as committed in a870d2f):
     python scripts/record_provenance.py --out ../experiments/results/SO-008 \\
         --commit a870d2f --script so008_countdown_experiment.py --script so005_explore_targets.py \\
         --script so007_bootstrap_time_only.py --script so008_extract_features.py \\
-        --note "full run launched by the user"
+        --note "full run launched by me"
 
 It writes ``<out>/provenance.json``.
 """

@@ -9,8 +9,8 @@ SO-017  streaming submission 'SO-017-eeg-time-extra-train': 227 features, traine
    A OK (feature tolerance 0.001); B OK (per-recording W-bMAE tolerance 0.05 s)
    speed: 4.15 ms per window (the 24 new features alone: 1.66 ms); ten times the test set (~58,700 windows) would take 4.1 min of the 60 min budget -> rule 5 PASS (limit 10 ms per window)
    deepcopy + reset_state contract (12 windows, three runs identical): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-017-eeg-time-extra-train.zip (63 KB): submission.py, trees.npz, config.json at the ZIP root
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-017-eeg-time-extra-train.zip (63 KB): submission.py, trees.npz, config.json at the ZIP root
 
 Next: replay it with the competition's own evaluator (expected W-bMAE = the offline test value above, 53.35):
-  . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-017-eeg-time-extra-train"
-  benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-017-eeg-time-extra-train\submission.py" --no-plot
+  . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-017-eeg-time-extra-train"
+  benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-017-eeg-time-extra-train\submission.py" --no-plot

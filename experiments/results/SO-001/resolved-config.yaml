@@ -3,7 +3,7 @@ csv_config: null
 wandb_config: null
 infra:
   cluster: null
-  folder: C:\Users\alext\Documents\BCI\results
+  folder: C:\BCI\results
   slurm_partition: ''
   timeout_min: 1440
   gpus_per_node: 1
@@ -38,10 +38,10 @@ lightning_optimizer_config:
 data:
   study:
     source:
-      path: C:\Users\alext\Documents\BCI\data
+      path: C:\BCI\data
       infra:
         backend: Cached
-        folder: C:\Users\alext\Documents\BCI\cache
+        folder: C:\BCI\cache
       name: Interaxon2026Muse
     split:
       name: Chain
@@ -68,7 +68,7 @@ data:
   neuro:
     infra:
       cluster: null
-      folder: C:\Users\alext\Documents\BCI\cache
+      folder: C:\BCI\cache
       keep_in_ram: true
       slurm_partition: ''
       timeout_min: 180

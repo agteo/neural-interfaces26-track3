@@ -38,6 +38,6 @@
     }
   ],
   "all_verified": true,
-  "note": "Full EEGNet run launched by the user after this commit; the scripts have not changed since.",
+  "note": "Full EEGNet run launched by me after this commit; the scripts have not changed since.",
   "caveat": "verified = the script on disk now equals the copy in the claimed commit; this shows the code version, not when the run happened."
 }

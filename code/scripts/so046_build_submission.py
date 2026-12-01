@@ -446,7 +446,7 @@ def main() -> None:
     other["train_wbmae"] = 43.4547   # SO-045 `train` (6 GRUs) offline test W-bMAE: the sanity reference; only `all` is built here
     for which in ("all",):
         summaries[which] = build_package(which, S, C, X_ctrl, sessions, args, base_names, extra_names, say, other, tgt_d, seqs_d, device, hp)
-    say("\nSummary of the record's checks (6 = speed, measured here; 7 = the Benchopt replay, run by the user)")
+    say("\nSummary of the record's checks (6 = speed, measured here; 7 = the Benchopt replay, run by me)")
     for which, s in summaries.items():
         say(f"  {which:5s} offline test W-bMAE {s['offline_test_wbmae']:.4f}  trees max diff "
             f"{max(s['reg_tree_max_abs_diff'], s['clf_tree_max_abs_diff']):.1e}  "

@@ -1,5 +1,5 @@
 ﻿python :   File 
-"C:\Users\alext\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\context.py", 
+"%LOCALAPPDATA%\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\context.py", 
 line 257, in _count_physical_cores
 At line:1 char:414
 + ... cratchpad"; python -W ignore "$s\events_gate.py" *> "$s\events_gate.l ...
@@ -9,12 +9,12 @@ At line:1 char:414
  
     cpu_info = subprocess.run(
                ^^^^^^^^^^^^^^^
-  File "C:\Users\alext\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+  File "%LOCALAPPDATA%\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
     with Popen(*popenargs, **kwargs) as process:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\alext\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+  File "%LOCALAPPDATA%\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
     self._execute_child(args, executable, preexec_fn, close_fds,
-  File "C:\Users\alext\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+  File "%LOCALAPPDATA%\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
     hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 spindles per window: mean 0.069; y<40 0.143, 40-90 0.109, >=300 0.051

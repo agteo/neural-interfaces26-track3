@@ -1,8 +1,8 @@
-2026-10-29 14:10:00,332 INFO run_so001: Record folder: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z
-2026-10-29 14:10:00,332 INFO run_so001: Experiment folder: C:\Users\alext\Documents\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e
-2026-10-29 14:10:00,332 INFO run_so001: Resolved configuration: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z\resolved-config.yaml
+2026-10-29 14:10:00,332 INFO run_so001: Record folder: C:\BCI\results\SO-001\20261029T061000Z
+2026-10-29 14:10:00,332 INFO run_so001: Experiment folder: C:\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e
+2026-10-29 14:10:00,332 INFO run_so001: Resolved configuration: C:\BCI\results\SO-001\20261029T061000Z\resolved-config.yaml
 2026-10-29 14:10:00,333 INFO run_so001: Starting a fresh run
-2026-10-29 14:10:00,378 INFO neuralbench.main: UID folder: C:\Users\alext\Documents\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e
+2026-10-29 14:10:00,378 INFO neuralbench.main: UID folder: C:\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e
 2026-10-29 14:10:02,244 INFO neuralbench.data: Dataset summary:
                                           index  subject  n2_onset  timeline
 study             split type                                                
@@ -79,6 +79,6 @@ Estimated Total Size (MB): 1.13
 2026-10-29 14:26:01,100 INFO crashsafe: Resume checkpoint written after epoch 12 -> slot-0.ckpt
 2026-10-29 14:26:01,220 INFO neuralbench.main: Best epoch: 5
 2026-10-29 14:27:18,042 INFO run_so001: Run finished in 17.3 min (this invocation)
-2026-10-29 14:27:18,075 INFO run_so001: Metrics: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z\metrics.json
-2026-10-29 14:27:18,077 INFO run_so001: Checkpoint: C:\Users\alext\Documents\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e\best.ckpt -> C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z\best.ckpt
-2026-10-29 14:27:18,077 INFO run_so001: Record folder: C:\Users\alext\Documents\BCI\results\SO-001\20261029T061000Z
+2026-10-29 14:27:18,075 INFO run_so001: Metrics: C:\BCI\results\SO-001\20261029T061000Z\metrics.json
+2026-10-29 14:27:18,077 INFO run_so001: Checkpoint: C:\BCI\results\neuralbench.main.Experiment.run,1\seed=33,brain_model_output_size=1,task_name=_sleep_onset_stream,brain_model_config.name=EEGNet,delete_checkpoints_on_exit=False,...629-1564f63e\best.ckpt -> C:\BCI\results\SO-001\20261029T061000Z\best.ckpt
+2026-10-29 14:27:18,077 INFO run_so001: Record folder: C:\BCI\results\SO-001\20261029T061000Z

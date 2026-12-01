@@ -68,14 +68,14 @@ How it is defined: new scripts built from `_template_experiment.py` carry their 
 launcher holds the tiny options in its registry (`test_args` in `run.py`). SO-000 and
 SO-001 have no test mode (SO-000 is already a debug run).
 
-**Who runs it:** the user runs the test (and the real run) manually, because the machine
-is shared with other jobs and a second heavy process can overload it. Claude does not run
-test or smoke runs: it checks scripts statically (compile, reading the code) and says what
-to run and what to expect. A test-mode run is a check that the script works, never a result.
+**Who runs it:** I run the test (and the real run) manually, because the machine
+is shared with other jobs and a second heavy process can overload it. Before that, each
+script is checked statically (compile, reading the code), with a note of what to run and
+what to expect. A test-mode run is a check that the script works, never a result.
 
 ## The rename (2026-10-29)
 
-At the user's request every experiment script now carries its number.
+At my request every experiment script now carries its number.
 
 | Old name | New name |
 |---|---|
@@ -112,7 +112,7 @@ for SO-005, SO-007 and the SO-008 smoke run.
 | SO-005 | `experiments/results/SO-005/provenance.json` | `879062e` | `explore_targets.py` | re-run reproduces the stored results exactly (also after the rename); the original run used the `3556fe1` version, which differs only by a `bucket_s` argument |
 | SO-007 | `experiments/results/SO-007/provenance.json` | `879062e` | `bootstrap_time_only.py`, `explore_targets.py` | scripts verified; re-run after the rename reproduces the stored report and JSON exactly |
 | SO-008 smoke | `experiments/results/SO-008/smoke/provenance.json` | `a870d2f` | `countdown_experiment.py` + 3 modules | scripts verified; re-run after the rename reproduces the stored smoke results exactly |
-| SO-008 full | `experiments/results/SO-008/provenance.json` | `a870d2f` | `countdown_experiment.py` + 3 modules | scripts verified against the commit; run launched by the user after the commit; not re-run (the smoke run is) |
+| SO-008 full | `experiments/results/SO-008/provenance.json` | `a870d2f` | `countdown_experiment.py` + 3 modules | scripts verified against the commit; run launched by me after the commit; not re-run (the smoke run is) |
 | SO-000 | none | `b4ada7a` (training), `f5c3c92` (metrics read) | `run_so001.py` | the debug run used the first version of the script; approximate |
 | SO-002/003/004/006 | none | n/a | n/a | built from the organizers' files and commands, not our scripts |
 

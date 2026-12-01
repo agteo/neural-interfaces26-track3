@@ -14,10 +14,10 @@ SO-033  streaming package of `nearfar_bag` + phase table (SO-028 / SO-027): 540 
    speed: 4.65 ms per window; ten times the test set (~58,700 windows) = 4.5 min of the 60 min budget -> PASS (limit 10 ms)
    deepcopy + reset_state contract (24 windows, three runs identical): OK
    no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train.zip (260 KB)
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train.zip (260 KB)
    replay it with the competition's own evaluator (expected W-bMAE about the offline value, 46.3473):
-     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train"
-     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train\submission.py" --no-plot
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-train\submission.py" --no-plot
 
 === SO-033-nearfar-table-all: trained on 540 recordings ===
 1. two classifiers (100, 100 trees) and 5 inner folds by sleeper each: 189 s
@@ -34,10 +34,10 @@ SO-033  streaming package of `nearfar_bag` + phase table (SO-028 / SO-027): 540 
    speed: 5.65 ms per window; ten times the test set (~58,700 windows) = 5.5 min of the 60 min budget -> PASS (limit 10 ms)
    deepcopy + reset_state contract (24 windows, three runs identical): OK
    no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all.zip (259 KB)
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all.zip (259 KB)
    replay it with the competition's own evaluator (expected W-bMAE about the offline value, 36.3676):
-     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all"
-     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all\submission.py" --no-plot
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-033-nearfar-table-all\submission.py" --no-plot
 
 Summary (speed measured here; the Benchopt replay is next)
   train offline test W-bMAE 46.3473  4.65 ms per window  speed PASS  max recording W-bMAE diff 0.1128

@@ -94,7 +94,7 @@ solvers are not resumable.
 ## Reproduce the basics from scratch
 
 ```powershell
-cd C:\Users\alext\Documents\BCI\neural-interfaces26-track3\2026-competition
+cd C:\BCI\neural-interfaces26-track3\2026-competition
 uv venv --python 3.12 .venv
 .\.venv\Scripts\Activate.ps1
 uv pip install --torch-backend=auto torch torchvision torchaudio

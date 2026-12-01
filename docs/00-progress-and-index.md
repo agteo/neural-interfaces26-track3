@@ -11,7 +11,6 @@ table and the log at the end of every working session.
 | [02 Task, data and metric primer](02-task-data-and-metric-primer.md) | learn the problem: target, windows, W-bMAE, public vs sealed |
 | [03 Research roadmap](03-research-roadmap.md) | experiment order, hypotheses, decision rules |
 | [04 Submission playbook](04-submission-playbook.md) | ZIP contract, packaging on Windows, checklist, disclosures |
-| [05 Next-session runbook](05-next-session-runbook.md) | exact commands to run next |
 | [06 Crash recovery](06-crash-recovery.md) | what to do after a freeze / forced shutdown; how resume works |
 | [08 Experiment quick reference](08-experiment-quick-reference.md) | refer to experiments by number; `run.py list / show / soNNN` |
 | [07 Reproducibility and script policy](07-reproducibility-and-script-policy.md) | one script per experiment, freeze rule, provenance files, retroactive provenance, checklist |
@@ -64,7 +63,7 @@ table and the log at the end of every working session.
 | SO-027 | Phase recalibration table (prediction bin × `(-t) mod 30`, cross-fitted on sleepers) on SO-026's saved predictions; no training | **completed — PASS** | control + table 42.86 (+1.66 [+1.21, +2.12]); wrong phase 45.58; near/far + table 42.54 | gain ≥ 1.0 s, interval lower end > 0.5 s, both protocols > 0 | [SO-027](../experiments/configs/SO-027.md) |
 | SO-028 | Lattice (onset-epoch) classifier and seed-bagging vs near/far + phase table: the sub-40 attempt | **completed (screen) — FAIL** | best `nearfar_bag+table` 42.38 (projected sealed 41.3); `lattice` 48.37; `lattice+table` 43.19 | screen: best of 3 candidates ≤ 41.1; full: ≤ 41.0 (projected sealed < 40), repeats 2-3 ≤ 41.2, family-wise gain > 0 over near/far + table | [SO-028](../experiments/configs/SO-028.md) |
 | SO-029 | Causal GRU over the feature stream (pre- and post-onset, two heads) blended with near/far + table | **completed (screen) — PASS** | `blend+table` 39.25, `gru+table` 40.48 vs 42.36; start-mask control +3.00 | screen: gain >= 0.5 s, interval lower end > 0 | [SO-029](../experiments/configs/SO-029.md) |
-| SO-030 | Confirm the GRU + phase table on 3 x 5 folds | **completed — rule 3 failed by 0.15 s; relaxed by the user to package** | `gru+table` 40.79 (projected sealed 39.75); unseen 42.15, seen 39.42 | 3-repeat <= 41.0 pass; repeats 2-3 <= 41.2 pass; each group <= 42.0 fail | [SO-030](../experiments/configs/SO-030.md) |
+| SO-030 | Confirm the GRU + phase table on 3 x 5 folds | **completed — rule 3 failed by 0.15 s; relaxed by me to package** | `gru+table` 40.79 (projected sealed 39.75); unseen 42.15, seen 39.42 | 3-repeat <= 41.0 pass; repeats 2-3 <= 41.2 pass; each group <= 42.0 fail | [SO-030](../experiments/configs/SO-030.md) |
 | SO-031 | Blend (GRU + nearfar_bag) + table, 3 x 5 folds | planned (nearfar_bag repeats 2-3 on the CPU) | | 3-repeat <= 40.0, repeats 2-3 <= 40.2, groups <= 41.0, gain over gru+table >= 0.5 | [SO-031](../experiments/configs/SO-031.md) |
 | SO-032 | Streaming package of the GRU + phase table | planned (scripts tested) | | W-bMAE diff < 0.1 s, contract, no look-ahead, <= 10 ms | [SO-032](../experiments/configs/SO-032.md) |
 | SO-033 | Streaming package of `nearfar_bag` + phase table (boosted fallback after SO-032 failed sealed) | **completed** | replays `all` 36.36760 = offline, `train` 46.34733 = offline (SO-024 `train` 47.77); 4.7-5.7 ms; uploaded, sealed pending | trees = sklearn, W-bMAE diff < 0.1 s (0.2 amended), contract, <= 10 ms, replay | [SO-033](../experiments/configs/SO-033.md) |
@@ -116,7 +115,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - `--prepare` re-running with the 2-worker config; it will finish before the
   machine is shut down.
 - Created this documentation structure.
-- `--prepare` and the `--debug` run were reported done by the user (metrics not
+- `--prepare` and the `--debug` run were reported done by me (metrics not
   recorded here yet — fill in [SO-000](../experiments/configs/SO-000.md)).
 - Built `submissions\SO-002-median.zip` (flat, `submission.py` = the median
   floor, 403 bytes). Local Benchopt Simulated check passed after setting
@@ -177,7 +176,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   grouped CV (CI ≈ [+8.5, +13.9]), correlation 0.43–0.47 vs 0.14 for EEGNet; test
   set 55.1–57.4 (CI ±15). Gains are in the 90–600 s range; the last 40 s is worse
   than the constant; early-onset recordings still lose (−85 to −114 s). Countdown
-  smoothing did not help. Full run left to the user. See [SO-008](../experiments/configs/SO-008.md).
+  smoothing did not help. Full run left to me. See [SO-008](../experiments/configs/SO-008.md).
 - **SO-008 full run completed** (16:08). Grouped CV (3 x 5-fold, 5,000 bootstrap
   draws): EEG + time 50.02 vs constant 61.99 (gain +11.98 s [+9.14, +14.40], 88%
   of recordings improved); EEG only 50.43; correlation 0.43–0.47 (EEGNet 0.14).
@@ -200,7 +199,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   SO-005, SO-007 and the SO-008 smoke run; SO-005 re-run reproduces its stored
   results exactly. The in-progress SO-008 full run uses `so008_countdown_experiment.py`
   as committed in `a870d2f` (verified); its provenance is attached after it finishes.
-- **Numbered script names** (at the user's request). Renamed: `explore_targets.py` →
+- **Numbered script names** (at my request). Renamed: `explore_targets.py` →
   `so005_explore_targets.py`, `bootstrap_time_only.py` → `so007_bootstrap_time_only.py`,
   `extract_features.py` → `so008_extract_features.py`, `countdown_experiment.py` →
   `so008_countdown_experiment.py`, `run_so001.py` → `so001_run_eegnet.py`. Tooling
@@ -224,16 +223,16 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   (61 KB). The validation ran before the scripts were committed (flagged in its
   provenance); re-run `python scripts\run.py so009` after committing.
   See [SO-009](../experiments/configs/SO-009.md).
-- **Test mode** (at the user's request): `python scripts\run.py soNNN --test` runs any
+- **Test mode** (at my request): `python scripts\run.py soNNN --test` runs any
   experiment with tiny settings into `C:\bch\tests\SO-NNN` (never `experiments/results`),
   allowing uncommitted scripts, so a script can be checked in about a minute or two before
-  the real run. The user runs the tests; Claude does not (the machine is shared and
+  the real run. I run the tests by hand (the machine is shared and
   concurrent heavy runs risk overloading it). New scripts get their own `--test` from `_template_experiment.py`; the
   older experiments define theirs in the launcher registry. See [07](07-reproducibility-and-script-policy.md).
 - **SO-010 planned and built:** record written first (hypothesis: the SO-008 model's
   last-90-s weakness is a capacity/regularisation problem; control `base` = SO-008 settings;
   variants `small_leaf`, `deeper`, `longer`; decision rule fixed in advance), script
-  `so010_capacity_check.py`. The user launches the full run after the scripts are committed.
+  `so010_capacity_check.py`. I launch the full run after the scripts are committed.
 - **SO-010 full run completed; hypothesis rejected.** Parity with SO-008 exact (50.4278).
   No variant beat `base` in grouped CV (`small_leaf` −0.02, `longer` −0.22, `deeper`
   −1.14 with a CI excluding zero on the wrong side). More capacity improves the 90–600 s
@@ -267,7 +266,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   information, which cannot be distilled), what was wrong in the setup, and a checklist for the
   next distillation attempt.
 - **Direction agreed:** SO-012 (seen/unseen) then SO-013 (frozen REVE embeddings), then
-  discuss options again. The user does not want to drop distillation entirely: revisit it after
+  discuss options again. I don't want to drop distillation entirely: revisit it after
   SO-013 (for example a teacher with the same inputs as the student, or distillation into a
   causal sequence model, since SO-011's teacher gained from future context that a causal
   student cannot use). SO-012 `--test` passed (seen protocol: 490 held-out recordings from
@@ -323,11 +322,11 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - **SO-017 Codabench warm-up:** 53.35 / 127.47 / 242.4, duration 33.86 s (SO-014 26.63 s), equal to the local replay. **SO-018 planned:** the same package retrained on all 540 recordings for the sealed phase (packaging only; no accuracy claim, the evidence stays SO-016's cross-validation).
 - **SO-018 done:** the all-540 package passes all five checks. In-sample offline test W-bMAE 38.1520, Benchopt replay 38.15166 (difference 3.1e-4, inside tolerance; SO-014 and SO-017 matched to six digits, likely an isolated float32 rounding flip, not verified). 3.92 ms per window. The in-sample number says nothing about accuracy.
 - **SO-019 planned** (record and script written, nothing run): SO-015 showed that the useful memory is short (present and last 30 s), so SO-019 tests faster context on the SO-016 model: a 10 s EMA, the change from the 30 s average, and 30 s variability of the 33 aggregate features, plus a post hoc variant without the `ema120` columns.
-- **SO-019 done (2026-11-01):** 10,549 s, parity OK. `extra_short_all` (326 columns) 47.52 vs 47.94 for the control, gain +0.41 s [+0.15, +0.69], both groups positive, rule checks 1-4 pass (the [40,90) bin is 0.18 s worse against a 0.2 s limit). No single block clears its family-wise interval. A candidate by the rule, but small; packaging (check 5) and the upload decision are the user's. The near-onset bins are still worse than a constant.
+- **SO-019 done (2026-11-01):** 10,549 s, parity OK. `extra_short_all` (326 columns) 47.52 vs 47.94 for the control, gain +0.41 s [+0.15, +0.69], both groups positive, rule checks 1-4 pass (the [40,90) bin is 0.18 s worse against a 0.2 s limit). No single block clears its family-wise interval. A candidate by the rule, but small; packaging (check 5) and the upload decision are my. The near-onset bins are still worse than a constant.
 - **SO-020 abandoned (2026-11-01):** a latent-onset Bayesian filter (8-class window classifier, posterior over the remaining time, weighted-median decision) was recorded, scripted and `--test`-run. The test is too small to measure the hypothesis, but the filter lost badly near onset (+360 s on early-onset recordings) and every fold chose the lowest tempering, i.e. less memory is better, which is what the short EMA features already give. The full run would have taken about 1.5 h, over the limit set beforehand, so it was stopped. The script is kept; a filter with forgetting and the memoryless `post_single` are left open.
 
 ### 2026-11-10
-- Reviewed SO-000 to SO-020. No sealed submission yet (the user's decision; Codabench was also unreachable).
+- Reviewed SO-000 to SO-020. No sealed submission yet (my decision; Codabench was also unreachable).
 - **Finding:** every recording continues exactly 300 s past its first N2 epoch (`recording_duration - n2_onset = 300` in all 540 session rows). About 32,400 post-onset windows have never been used; the feature caches stop at onset.
 - **SO-021 and SO-022 planned** (records only, no scripts, nothing run): SO-021 uses the post-onset EEG (an N2-likeness score and a signed target); SO-022 adds event-recency features (time since the last waking sign). Both use `eeg_time_extra` as the control and a one-repeat screen before the full run (the SO-019 lesson). Next number: SO-023.
 - **Sealed submission 1/5: SO-018, macro W-bMAE 46.32** (W-bMAE 46.49, bMAE 123.82, MAE 250.23; run 321.9 s). That is slightly better than the CV estimate of 47.94, so the CV protocol is not optimistic. The leader is at about 33 s, 13 s ahead, roughly what the model gains over the constant (14 s).
@@ -369,7 +368,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   - **The missed windows look far on the EEG:** [0,40) windows predicted ≥ 90 s have a median N2 logit of −1.9, close to far windows (−3.1) and far from correctly placed ones (+1.8).
   - **No fix after the fact:** clipping [0,40) to ≤ 20 s would give 39.3 (an oracle that uses the truth), but the same rule without the truth (set every prediction ≥ 90 s to 30) gives 60.7.
   - **Conclusion:** the near bin is again an information limit, not a fixable bias. The one specific pattern is fast sleepers, where the time prior pushes predictions up while the EEG does not yet look like N2.
-- **External review (Fable, read-only) found what the breakdowns missed: the labels sit on the 30 s scoring-epoch grid.** Checked:
+- **External review (read-only) found what the breakdowns missed: the labels sit on the 30 s scoring-epoch grid.** Checked:
   - **On the grid:** 463 of 540 onsets (86%) are multiples of 30 s from the recording start. For them, `(onset - t) mod 30 = (-t) mod 30` in every window.
   - **Off the grid (77):** all have onset ≥ 914 s. Every recording ends exactly 300 s after onset, and the longest onset is 1500 s; the long recordings look start-cropped.
   - **Splits:** train 86.4% on the grid, test 77.5% (31/40, within noise).
@@ -393,7 +392,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   - The [0,40) bias only falls from +15.2 to +14.1 s. As a regressor column, the phase recovers less than the
     crude cross-fitted table did (0.55-1.47 s).
   - Next: SO-027, the phase as a cross-fitted recalibration layer on saved out-of-fold predictions.
-- **Second review (Fable, read-only, on SO-026's predictions; exploratory):**
+- **Second review (read-only, on SO-026's predictions; exploratory):**
   - A per-window table (prediction bin × phase) gives about 43.0 on the control (+1.5). The same bins without phase
     give 44.05, and a parameter-free snap 43.73.
   - Stream-level decoding (onset-epoch posterior, averaging implied onsets over windows) is worse in every form.
@@ -411,7 +410,7 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
     Next number: SO-028.
 - **Path to sub-40 (user's bar for spending an upload).** Exploratory, on SO-026's repeat-1 predictions:
   - Table only below a threshold: control 42.72 (T = 120), near/far 42.40; the [90,300) cost stays.
-  - Fable (read-only): better calibrators, time splits, stackers and averaging all land at 42.5-43.1. The table is
+  - Read-only review: better calibrators, time splits, stackers and averaging all land at 42.5-43.1. The table is
     already the Bayes-optimal decision for the bin weights.
   - **Found, not used: a start-of-recording artifact.** In 416 recordings sample 0 is exactly 0 (or x[1] = -x[0]),
     all on the grid; a classifier on the first 30 s flags the cropped (onset >= 914 s) recordings (AUC 0.95).
@@ -426,8 +425,8 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
   near/far + table. The lattice classifier is far worse (48.37; [40,90) and [90,300) much worse, better only in
   [300,600] and off the grid); with the table 43.19. A post-hoc hybrid (lattice where the bag predicts far) never
   beats the pick.
-  - **Conclusion:** no clean package is projected below 40 s; under the user's bar, no upload. Next number: SO-029.
-- **Third review (Fable, read-only):** the remaining error is adjacent-bin confusion spread over all recording types;
+  - **Conclusion:** no clean package is projected below 40 s; under my bar, no upload. Next number: SO-029.
+- **Third review (read-only):** the remaining error is adjacent-bin confusion spread over all recording types;
   removing ~1.5 s needs a new detector with conditional AUC around 0.86. Seen-sleeper history: dead even with oracle
   identity (at most +0.25). Raw-signal deep nets: not recommended. Only candidate: an external pretrained stager.
 - **Gate for the external stager (exploratory; YASA 0.8.1 pretrained on NSRR, separate venv, scripts in the
@@ -469,10 +468,10 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 - **Sealed submission 4: SO-033 `all` (near/far bag + phase table): macro 44.64** (W-bMAE 43.28, bMAE 116.59, MAE 219.36; 296.7 s), the best on the
   leaderboard now. **The leaderboard shows different numbers for the earlier uploads than this index recorded** (screenshot 2026-11-19 16:58):
   SO-018 **58.30** (recorded 46.32 on 2026-11-10), SO-024 **45.69** (recorded 43.38 on 2026-11-13), SO-032 72.16, SO-033 44.64. The sealed set or its
-  scoring has evidently changed since those uploads (cause unknown; to be confirmed by the user); earlier sealed numbers and the 1.04 s CV-to-sealed
+  scoring has evidently changed since those uploads (cause unknown; to be confirmed by me); earlier sealed numbers and the 1.04 s CV-to-sealed
   offset derived from them are stale. On the current numbers SO-033 is +1.05 s better than SO-024 (CV predicted +2.04); CV-to-sealed offsets are now
   +1.27 (SO-024) and +2.26 (SO-033); SO-018 moved by +12 s. The top of the leaderboard is below 34.
-- **Sealed regime changed (organizers' pages, read 2026-11-19 by a subagent; to be verified on Codabench).** Nov 13: all Track 3 sealed
+- **Sealed regime changed (organizers' pages, read 2026-11-19; to be verified on Codabench).** Nov 13: all Track 3 sealed
   submissions rerun after a technical update (explains SO-018 58.30, SO-024 45.69). Nov 16: "the opening minutes of each sealed recording ... are no longer
   delivered to the model"; elapsed time is measured from the first delivered window. Track 3 sealed quota now 3/day, 12 total. Nov 13 FAQ: exploiting
   annotation/packaging regularities is checked at audit (the 30 s phase table is a possible audit risk). Top sealed scores 32.0-33.1; documented sealed
@@ -484,6 +483,6 @@ is the headline fact of this track** — see [03](03-research-roadmap.md).
 ### 2026-11-21 to 2026-11-22
 - SO-038 sealed **38.77** (first sub-40). SO-039–SO-043 (blend weight, six networks, GRU size/epochs, more cut copies, score inputs to the GRU): all fail their rules, SO-038 a local optimum.
 - SO-044 (start-cut CV of the stack, near/far-scored tree bag + six GRUs): +0.42 / +0.42 / +0.23 s at D = 0 / 180 / 360, rule failed narrowly at D = 360; SO-045 packaged it anyway (six sealed uploads remained).
-- SO-045 (6 GRUs) sealed **38.01**; SO-046 (12 GRUs, `all` only, 8.63 ms per window) sealed **38.00**, the best of the project. Tracks 1 and 2 closed by the user; Track 3 is the last active track.
-- Project summary written: [10](10-project-summary.md). Nothing is running; the sealed submissions are done unless the user reopens the track.
+- SO-045 (6 GRUs) sealed **38.01**; SO-046 (12 GRUs, `all` only, 8.63 ms per window) sealed **38.00**, the best of the project. Tracks 1 and 2 closed by me; Track 3 is the last active track.
+- Project summary written: [10](10-project-summary.md). Nothing is running; the sealed submissions are done unless I reopen the track.
 

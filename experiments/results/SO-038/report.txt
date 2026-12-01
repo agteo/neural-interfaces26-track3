@@ -22,10 +22,10 @@ SO-038  streaming package of SO-037's `blend_aug_nt` (GRU + SO-035 trees, both s
    speed: 4.66 ms per window in total; classifier + score state alone 0.05 ms; ten times the test set (~58,700 windows) would take 4.6 min of the 60 min budget -> check 6 PASS (limits 10 ms total, 2 ms added)
    deepcopy + reset_state contract (24 windows, three runs identical; reset clears the score state): OK
    no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-038-blend-train.zip (1261 KB): submission.py, trees.npz, gru.pt, scaler.npz, config.json at the ZIP root
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-038-blend-train.zip (1261 KB): submission.py, trees.npz, gru.pt, scaler.npz, config.json at the ZIP root
    replay it with the competition's own evaluator (expected W-bMAE = the offline value above, 44.0800):
-     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-038-blend-train"
-     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-038-blend-train\submission.py" --no-plot
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-038-blend-train"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-038-blend-train\submission.py" --no-plot
 
 === SO-038-blend-all: trained on 540 recordings ===
 1. classifier (100 trees) and 5 inner folds by sleeper: 66 s
@@ -44,11 +44,11 @@ SO-038  streaming package of SO-037's `blend_aug_nt` (GRU + SO-035 trees, both s
    speed: 4.99 ms per window in total; classifier + score state alone 0.06 ms; ten times the test set (~58,700 windows) would take 4.9 min of the 60 min budget -> check 6 PASS (limits 10 ms total, 2 ms added)
    deepcopy + reset_state contract (24 windows, three runs identical; reset clears the score state): OK
    no look-ahead (windows 12-23 replaced by noise; predictions 0-11 unchanged): OK
-5. packaged C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-038-blend-all.zip (1261 KB): submission.py, trees.npz, gru.pt, scaler.npz, config.json at the ZIP root
+5. packaged C:\BCI\neural-interfaces26-track3\submissions\SO-038-blend-all.zip (1261 KB): submission.py, trees.npz, gru.pt, scaler.npz, config.json at the ZIP root
    replay it with the competition's own evaluator (expected W-bMAE = the offline value above, 30.8472):
-     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-038-blend-all"
-     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\Users\alext\Documents\BCI\neural-interfaces26-track3\submissions\SO-038-blend-all\submission.py" --no-plot
+     . .\scripts\env.ps1; $env:COMPET_SUBMISSION_DIR = "C:\BCI\neural-interfaces26-track3\submissions\SO-038-blend-all"
+     benchopt run tracks\sleep_onset -d Interaxon2026Muse -s "C:\BCI\neural-interfaces26-track3\submissions\SO-038-blend-all\submission.py" --no-plot
 
-Summary of the record's checks (6 = speed, measured here; 7 = the Benchopt replay, run by the user)
+Summary of the record's checks (6 = speed, measured here; 7 = the Benchopt replay, run by me)
   train offline test W-bMAE 44.0800  trees max diff 0.0e+00  4.66 ms per window (0.05 ms added)  check 6 PASS
   all   offline test W-bMAE 30.8472  trees max diff 0.0e+00  4.99 ms per window (0.06 ms added)  check 6 PASS
